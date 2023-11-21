@@ -64,13 +64,12 @@ public class LoginControlador {
     }
 
     @FXML
-    void abrirVentanaAdmin(MouseEvent event) {
+    void abrirVentanaLoginAdmin(MouseEvent event) {
         try {
         	//Elegimos la ventana a cargar y le pasamos la funcionalidad al nuevo controlador de la ventana
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
-            AdminControlador controlAdmin = new AdminControlador();
-            loader.setController(controlAdmin);
-            controlAdmin.setLoginControlador(this);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminLoginGUI.fxml"));
+            AdminLoginControlador controlAdminLogin = new AdminLoginControlador();
+            loader.setController(controlAdminLogin);
             Parent root = loader.load();
             //Aqui termina la eleccion de ventana y el nuevo controlador
             
@@ -84,7 +83,7 @@ public class LoginControlador {
             Stage nuevaStage = new Stage();
             nuevaStage.setScene(new Scene(root));
             nuevaStage.show();
-            controlAdmin.setStage(nuevaStage);
+            controlAdminLogin.setStage(nuevaStage);
             //Aqui termina la carga de la ventana
 
         } catch (IOException e) {
