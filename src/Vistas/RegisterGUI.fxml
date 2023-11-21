@@ -96,7 +96,7 @@
                   </GridPane>
                </center>
                <bottom>
-                  <JFXButton buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Registrarse" BorderPane.alignment="CENTER">
+                  <JFXButton buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Registrarse" BorderPane.alignment="CENTER" onAction="#abrirVentanaLogin">
                      <BorderPane.margin>
                         <Insets bottom="50.0" />
                      </BorderPane.margin>

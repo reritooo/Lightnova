@@ -1,23 +1,44 @@
 package controlador;
 
-/**
- * Sample Skeleton for 'firstGUI.fxml' Controller Class
- */
+import java.io.IOException;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
-public class RegisterControlador{
+public class RegisterControlador {
 
-    @FXML // ResourceBundle that was given to the FXMLLoader
-    private ResourceBundle resources;
+    @FXML
+    private Button btnRegistrar;
 
-    @FXML // URL location of the FXML file that was given to the FXMLLoader
-    private URL location;
+    private Stage stage;
+    
+    private LoginControlador loginControlador;
 
-    @FXML // This method is called by the FXMLLoader when initialization is complete
-    void initialize() {
-
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+    
+    public void setLoginControlador(LoginControlador loginControlador) {
+        this.loginControlador = loginControlador;
+    }
+    
+    @FXML
+    void abrirVentanaLogin(ActionEvent event) {
+    	try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+            loader.setController(loginControlador);
+            Parent root = loader.load();
+            loginControlador.setStage(new Stage());
+            stage.close();
+            loginControlador.getStage().setScene(new Scene(root));
+            loginControlador.getStage().show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
