@@ -1,4 +1,5 @@
 package application;
+import controlador.LoginControlador;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
@@ -12,7 +13,7 @@ public class Main extends Application {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/VIstas/LoginGUI.fxml"));
 			
-			PrimerControlador control = new PrimerControlador();
+			LoginControlador control = new LoginControlador();
 			
 			loader.setController(control);
 

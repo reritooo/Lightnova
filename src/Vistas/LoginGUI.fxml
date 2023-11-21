@@ -63,12 +63,12 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXTextField>
-                        <Label styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                        <Label fx:id="AccesoAdministrador" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" onMouseClicked="#abrirVentanaAdmin">
                            <GridPane.margin>
                               <Insets right="50.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Crear Cuenta" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                        <Label fx:id="CrearCuenta" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Crear Cuenta" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER" onMouseClicked="#abrirVentanaRegister">
                            <GridPane.margin>
                               <Insets left="50.0" />
                            </GridPane.margin>

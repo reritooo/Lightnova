@@ -1,4 +1,4 @@
-package application;
+package controlador;
 
 /**
  * Sample Skeleton for 'firstGUI.fxml' Controller Class
@@ -8,7 +8,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 
-public class PrimerControlador {
+public class RegisterControlador{
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
