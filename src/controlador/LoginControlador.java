@@ -70,6 +70,7 @@ public class LoginControlador {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminLoginGUI.fxml"));
             AdminLoginControlador controlAdminLogin = new AdminLoginControlador();
             loader.setController(controlAdminLogin);
+            controlAdminLogin.setLoginControlador(this);
             Parent root = loader.load();
             //Aqui termina la eleccion de ventana y el nuevo controlador
             
