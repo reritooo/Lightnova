@@ -204,6 +204,6 @@ public class controladorVistaPrincipal {
     	dispositivosLista.getItems().add(item);
     }
     
-
+    																																																				
 
 }
