@@ -84,8 +84,8 @@
                   </GridPane>
                </center>
                <bottom>
-                  <JFXButton fx:id="btnAccederMainAdmin" buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" onAction="#abrirVentanaAdmin" stylesheets="@../../bin/application/Login.css" text="Acceder" BorderPane.alignment="CENTER">
-                     <BorderPane.margin>
+                  <JFXButton buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" onAction="#abrirVentanaAdmin" stylesheets="@../../bin/application/Login.css" text="Acceder" BorderPane.alignment="CENTER">
+                     <BorderPane.margin
                         <Insets bottom="50.0" />
                      </BorderPane.margin>
                   </JFXButton>

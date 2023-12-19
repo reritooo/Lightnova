@@ -36,6 +36,23 @@ public class controladorVistaPrincipal {
 
     @FXML
     public ListView<String> areasLista;
+    
+    private Stage stage;
+    
+    @FXML
+	private LoginControlador loginControlador;
+    
+    public void setLoginControlador(LoginControlador loginControlador){
+		this.loginControlador = loginControlador;
+	}
+    
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+    
+    public Stage getStage() {
+        return stage;
+    }
 
     @FXML
     void addArea(ActionEvent event) {

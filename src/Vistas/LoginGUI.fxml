@@ -45,9 +45,10 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <JFXPasswordField focusColor="WHITE" labelFloat="true" promptText="Contraseña" GridPane.rowIndex="1">
+                        <JFXPasswordField fx:id="EditTextPassword" focusColor="WHITE" labelFloat="true" promptText="Contraseña" GridPane.rowIndex="1">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -55,7 +56,7 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXPasswordField>
-                        <JFXTextField focusColor="WHITE" labelFloat="true" promptText="Usuario">
+                        <JFXTextField fx:id="EditTextUsuario" focusColor="WHITE" labelFloat="true" promptText="Usuario">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -63,21 +64,22 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXTextField>
-                        <Label fx:id="AccesoAdministrador" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" onMouseClicked="#abrirVentanaLoginAdmin">
+                        <Label fx:id="AccesoAdministrador" onMouseClicked="#abrirVentanaLoginAdmin" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                            <GridPane.margin>
                               <Insets right="50.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="CrearCuenta" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Crear Cuenta" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER" onMouseClicked="#abrirVentanaRegister">
+                        <Label fx:id="CrearCuenta" onMouseClicked="#abrirVentanaRegister" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Crear Cuenta" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                            <GridPane.margin>
                               <Insets left="50.0" />
                            </GridPane.margin>
                         </Label>
+                        <Label fx:id="lblMensaje" alignment="CENTER" prefHeight="21.0" prefWidth="515.0" GridPane.rowIndex="2" />
                      </children>
                   </GridPane>
                </center>
                <bottom>
-                  <JFXButton buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER">
+                  <JFXButton fx:id="btnAccederMain" buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER" onAction="#abrirVentanaMain">
                      <BorderPane.margin>
                         <Insets bottom="50.0" />
                      </BorderPane.margin>
