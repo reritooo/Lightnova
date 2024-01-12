@@ -57,7 +57,7 @@ public class controladorVistaPrincipal {
     @FXML
     void addArea(ActionEvent event) {
     	try {
-    		FXMLLoader loaderAddArea = new FXMLLoader(getClass().getResource("/application/PantallaAddArea.fxml"));
+    		FXMLLoader loaderAddArea = new FXMLLoader(getClass().getResource("/Vistas/PantallaAddArea.fxml"));
     		
     		controladorVistaAddArea controladorAddArea = new controladorVistaAddArea();
     		loaderAddArea.setController(controladorAddArea);
@@ -85,7 +85,7 @@ public class controladorVistaPrincipal {
     @FXML
     void addDisp(ActionEvent event) {
     	try {
-    		FXMLLoader loaderAddDisp = new FXMLLoader(getClass().getResource("/application/PantallaAddDisp.fxml"));
+    		FXMLLoader loaderAddDisp = new FXMLLoader(getClass().getResource("/Vistas/PantallaAddDisp.fxml"));
     		
     		controladorVistaAddDisp controladorAddDisp = new controladorVistaAddDisp();
     		loaderAddDisp.setController(controladorAddDisp);
@@ -112,7 +112,7 @@ public class controladorVistaPrincipal {
     @FXML
     void lowModeSystem(ActionEvent event) {
     	try {
-    		FXMLLoader loaderBajoConsumo = new FXMLLoader(getClass().getResource("/application/PantallaLowMode.fxml"));
+    		FXMLLoader loaderBajoConsumo = new FXMLLoader(getClass().getResource("/Vistas/PantallaLowMode.fxml"));
     		
     		controladorLowMode controladorBajoConsumo = new controladorLowMode();
     		loaderBajoConsumo.setController(controladorBajoConsumo);
@@ -138,7 +138,7 @@ public class controladorVistaPrincipal {
     @FXML
     void masInfo(ActionEvent event) {
     	try {
-    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/application/PantallaMasInfo.fxml"));
+    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasInfo.fxml"));
     		
     		controladorMasInfo controladorMasInfo = new controladorMasInfo();
     		loaderMasInfo.setController(controladorMasInfo);
@@ -165,13 +165,12 @@ public class controladorVistaPrincipal {
     @FXML
     void shutdownSystem(ActionEvent event) {
     	try {
-    		FXMLLoader loaderApagarSistema = new FXMLLoader(getClass().getResource("/application/PantallaApagarSistema.fxml"));
+    		FXMLLoader loaderApagarSistema = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
     		
     		controladorApagarSistema controladorApagarSistema = new controladorApagarSistema();
     		loaderApagarSistema.setController(controladorApagarSistema);
     		
     		Parent vistaApagarSistema = loaderApagarSistema.load();
-    		
     		
     		
     		Stage stageApagarSistema = new Stage();
@@ -192,7 +191,7 @@ public class controladorVistaPrincipal {
     @FXML
     void updateSystem(ActionEvent event) {
     	try {
-    		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/application/PantallaActualizarApp.fxml"));
+    		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/Vistas/PantallaActualizarApp.fxml"));
     		
     		controladorActualizarApp controladorActualizarApp = new controladorActualizarApp();
     		loaderActualizarApp.setController(controladorActualizarApp);

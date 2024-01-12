@@ -31,7 +31,7 @@ public class controladorVistaPrincipalInq {
     @FXML
     void shutdownSystem(ActionEvent event) {
     	try {
-    		FXMLLoader loaderApagarSistInq = new FXMLLoader(getClass().getResource("/application/PantallaApagarSistemaInq.fxml"));
+    		FXMLLoader loaderApagarSistInq = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistemaInq.fxml"));
     		
     		controladorApagarSistInq controladorApagarSistInq = new controladorApagarSistInq();
     		loaderApagarSistInq.setController(controladorApagarSistInq);
