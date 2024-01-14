@@ -1,34 +1,54 @@
 .parent{
-	-fx-background-color: #51d1f6;
+	-fx-background-color: #176B87;
+}
+
+.textHeader{
+	-fx-text-fill: #071013;
+	-fx-font-size: 20px;
+	-fx-font-weight: bold;
+}
+
+.styleheader{
+	-fx-background-color: #DCF2F1;
+	-fx-border-color: #000000;
+	-fx-border-style: solid;
+	
 }
 
 .optionBtn{
-	-fx-background-color:#ffffff;
-	-fx-text-fill: #000000;
-	-fx-background-radius: 10px;
+	
+	-fx-background-color:#365486;
+	-fx-background-radius: 30 30 30 30;
+	-fx-text-fill: #071013;
+	-fx-font-size: 13px;
+	-fx-font-weight: bold;
 }
 
 .optionBtn:hover{
-	-fx-background-color: #000000;
-	-fx-text-fill: #ffffff;
-	-fx-border-color: #ffffff;
-	-fx-border-width: 1px;
-	-fx-border-style: solid;
-	-fx-border-radius: 10px;
+	-fx-background-color: #07f7f7;
+	-fx-background-radius: 30 30 30 30;
+}
+
+.optionBtn:pressed{
+	-fx-background-color: #75ABBC;
+	-fx-background-radius: 30 30 30 30;
 }
 
 .menuBton{
-	-fx-background-color:#ffffff;
-	-fx-text-fill: #000000;
+	-fx-background-color:#A2AEBB;
+	-fx-text-fill: #071013;
 	-fx-background-radius: 10px;
 }
-
 
 
 
 .listView{
+	/*
 	-fx-background-color: #98DEFA;
-	-fx-border-color: #000000;
+	 */
+	-fx-background-color: #7FC7D9;
+	-fx-background-radius: 10px;
+	-fx-border-color: #dfdeda;
 	-fx-border-style: solid;
 	-fx-border-radius: 10px;
 }

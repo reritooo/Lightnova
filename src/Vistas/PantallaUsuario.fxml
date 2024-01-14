@@ -66,12 +66,12 @@
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <JFXButton fx:id="shutdownButton" onAction="#shutdownSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                                    <JFXButton fx:id="lowModeButton" onAction="#lowModeSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-                                    <JFXButton fx:id="addDispButton" onAction="#addDisp" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR DISPOSITIVO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                                    <JFXButton fx:id="addAreaButton" onAction="#addArea" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR ÁREA" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
-                                    <JFXButton fx:id="masInfoButton" onAction="#masInfo" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS DATOS" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
-                                    <JFXButton fx:id="updateButton" onAction="#updateSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ACTUALIZAR" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="shutdownButton" onAction="#shutdownSystem" prefHeight="55.0" prefWidth="190.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="lowModeButton" onAction="#lowModeSystem" prefHeight="55.0" prefWidth="190.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="addDispButton" onAction="#addDisp" prefHeight="50.0" prefWidth="190.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR DISPOSITIVO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="addAreaButton" onAction="#addArea" prefHeight="55.0" prefWidth="187.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR ÁREA" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="masInfoButton" onAction="#masInfo" prefHeight="55.0" prefWidth="190.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS DATOS" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="updateButton" onAction="#updateSystem" prefHeight="55.0" prefWidth="190.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ACTUALIZAR" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
                                  </children>
                               </GridPane>
                            </children>
@@ -89,7 +89,7 @@
                   </GridPane>
                </center>
                <top>
-                  <GridPane prefHeight="52.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
+                  <GridPane prefHeight="52.0" prefWidth="1280.0" styleClass="styleheader" BorderPane.alignment="CENTER">
                     <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -99,14 +99,14 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label text="LIGHTNOVA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <Label styleClass="textHeader" stylesheets="@vistasVentanas.css" text="LIGHTNOVA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <GridPane.margin>
-                              <Insets top="30.0" />
+                              <Insets bottom="25.0" top="30.0" />
                            </GridPane.margin>
                         </Label>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+                        <ImageView fitHeight="55.0" fitWidth="53.0" pickOnBounds="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                            <GridPane.margin>
-                              <Insets right="30.0" top="30.0" />
+                              <Insets bottom="25.0" right="30.0" top="30.0" />
                            </GridPane.margin>
                            <image>
                               <Image url="@Logo_LightNova_Editado.png" />
@@ -122,7 +122,7 @@
                             </Menu>
                           </menus>
                            <GridPane.margin>
-                              <Insets left="15.0" top="30.0" />
+                              <Insets bottom="30.0" left="15.0" top="30.0" />
                            </GridPane.margin>
                         </MenuBar>
                      </children>
