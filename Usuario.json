@@ -19,5 +19,12 @@
     "apellido": "Reinoso",
     "usuario": "Matias1",
     "password": "123456"
+  },
+  {
+    "id": 1,
+    "nombre": "pruebas1",
+    "apellido": "pruebas1",
+    "usuario": "1",
+    "password": "111111"
   }
 ]

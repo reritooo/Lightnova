@@ -1,24 +1,20 @@
 [
-    {
-      "id":1;	
-      "nombre": "Area 1",
-      "propietario": "Propietario 1",
-      "numeroElementos": 3,
-      "consumoMedio": 120.5
-    },
-    {
-      "id":2;    
-      "nombre": "Area 2",
-      "propietario": "Propietario 2",
-      "numeroElementos": 4,
-      "consumoMedio": 90.2
-    },
-    {
-      "id":3;
-      "nombre": "Area 3",
-      "propietario": "Propietario 3",
-      "numeroElementos": 6,
-      "consumoMedio": 150.7
-    }
-   
- ]
+  {
+    "nombre": "Area 1",
+    "propietario": "Propietario 1",
+    "numeroElementos": 3,
+    "consumoMedio": 120.5
+  },
+  {
+    "nombre": "Area 2",
+    "propietario": "Propietario 2",
+    "numeroElementos": 4,
+    "consumoMedio": 90.2
+  },
+  {
+    "nombre": "Area 3",
+    "propietario": "Propietario 3",
+    "numeroElementos": 6,
+    "consumoMedio": 150.7
+  }
+]

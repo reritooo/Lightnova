@@ -1,18 +1,11 @@
 package pojo;
 
 public class Areas{
-	private int id;
 	private String nombre;
 	private String propietario;
 	private int numeroElementos;
 	private Double consumoMedio;
-	
-	public int getId() {
-		return id;
-	}
-	public void setId(int id) {
-		this.id = id;
-	}
+
 	public String getNombre() {
 		return nombre;
 	}

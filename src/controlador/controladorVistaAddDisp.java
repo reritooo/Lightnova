@@ -8,7 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 
-public class controladorVistaAddDisp{
+public class controladorVistaAddDisp {
 
     @FXML
     private JFXTextField inputNombreDisp;
@@ -21,27 +21,17 @@ public class controladorVistaAddDisp{
 
     @FXML
     private JFXButton addNewDispButton;
-    
-    //Añadimos el parametro del objeto que queremos introducir a ListView
-    //private String dispositivoNuevo;
-    
-    
+
     @FXML
-    public void updateListDisp(ActionEvent event) {
+    private JFXTextField inputConsumo;
+
+    @FXML
+    void updateListDisp(ActionEvent event) {
     	
-    	String dispositivoNuevo = inputNombreDisp.getText();
-    	
-    	FXMLLoader controladorVistaPrincipal = new FXMLLoader(getClass().getResource("PantallaUsuario.fxml"));
-    	
-    	controladorVistaPrincipal ControladorVistaPrincipal = controladorVistaPrincipal.getController();
-    	ControladorVistaPrincipal.setListaDisp(dispositivoNuevo);
-    	
-    	//Esta parte cierra la ventana emergente
-        Stage stage = (Stage) inputNombreDisp.getScene().getWindow();
-        stage.close();
-		
-    	
+
     }
 
 }
+
+
 
