@@ -1,23 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="300.0" prefWidth="431.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="303.0" prefWidth="593.0" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="31.0" layoutY="140.0" text="Por ahora no tienes ninguna notificación. Bandeja vacia!">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="31.0" layoutY="141.0" prefHeight="21.0" prefWidth="532.0" stylesheets="@vistasVentanas.css" text="Por ahora no tienes ninguna notificación. ¡Bandeja vacia!">
          <opaqueInsets>
             <Insets />
          </opaqueInsets>
+         <font>
+            <Font size="18.0" />
+         </font>
       </Label>
-      <Label layoutX="131.0" layoutY="35.0" text="NOTIFICACIONES">
+      <Label layoutX="214.0" layoutY="49.0" prefHeight="30.0" prefWidth="165.0" styleClass="textHeader" stylesheets="@vistasVentanas.css" text="NOTIFICACIONES">
          <font>
             <Font size="22.0" />
          </font>
       </Label>
-      <JFXButton fx:id="actualizarSistemaButton" layoutX="180.0" layoutY="255.0" onAction="#actualizarSistema" text="CERRAR" />
+      <JFXButton fx:id="actualizarSistemaButton" layoutX="261.0" layoutY="258.0" onAction="#actualizarSistema" stylesheets="@vistasVentanas.css" text="CERRAR">
+         <styleClass>
+            <String fx:value="listView" />
+            <String fx:value="menuBton" />
+            <String fx:value="optionBtn" />
+            <String fx:value="parent" />
+            <String fx:value="styleheader" />
+            <String fx:value="textHeader" />
+         </styleClass></JFXButton>
    </children>
+   <styleClass>
+      <String fx:value="listView" />
+      <String fx:value="menuBton" />
+      <String fx:value="parent" />
+      <String fx:value="styleheader" />
+   </styleClass>
 </AnchorPane>
