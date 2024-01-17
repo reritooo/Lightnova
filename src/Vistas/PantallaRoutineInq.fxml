@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="300.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="300.0" prefWidth="400.0" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label alignment="CENTER" contentDisplay="CENTER" layoutX="47.0" layoutY="90.0" text="9:00 a.m. Encender luces ">
          <opaqueInsets>
@@ -14,13 +15,28 @@
          </opaqueInsets>
       </Label>
       <Label layoutX="47.0" layoutY="120.0" text="12:30 a.m. Apagar luces" />
-      <Label layoutX="162.0" layoutY="20.0" text="RUTINA">
+      <Label layoutX="162.0" layoutY="14.0" styleClass="textHeader" stylesheets="@vistasVentanas.css" text="RUTINA">
          <font>
             <Font size="22.0" />
          </font>
       </Label>
       <Label layoutX="47.0" layoutY="150.0" text="7:30 p.m. Modo ahorro" />
       <Label layoutX="47.0" layoutY="181.0" text="11:45 p.m. Apagar luces " />
-      <JFXButton fx:id="actualizarSistemaButton" layoutX="163.0" layoutY="255.0" onAction="#actualizarSistema" text="CERRAR" />
+      <JFXButton fx:id="actualizarSistemaButton" layoutX="165.0" layoutY="255.0" onAction="#actualizarSistema" stylesheets="@vistasVentanas.css" text="CERRAR">
+         <styleClass>
+            <String fx:value="listView" />
+            <String fx:value="menuBton" />
+            <String fx:value="optionBtn" />
+            <String fx:value="parent" />
+            <String fx:value="styleheader" />
+            <String fx:value="textHeader" />
+         </styleClass></JFXButton>
    </children>
+   <styleClass>
+      <String fx:value="listView" />
+      <String fx:value="menuBton" />
+      <String fx:value="parent" />
+      <String fx:value="styleheader" />
+      <String fx:value="textHeader" />
+   </styleClass>
 </AnchorPane>
