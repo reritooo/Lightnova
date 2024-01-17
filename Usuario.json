@@ -26,5 +26,12 @@
     "apellido": "pruebas1",
     "usuario": "1",
     "password": "111111"
+  },
+  {
+    "id": 1,
+    "nombre": "Amin",
+    "apellido": "Bakali",
+    "usuario": "B7",
+    "password": "bakali"
   }
 ]
