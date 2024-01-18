@@ -14,7 +14,9 @@ import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 import pojo.Areas;
 
 public class controladorVistaAddArea {
@@ -30,8 +32,18 @@ public class controladorVistaAddArea {
 
     @FXML
     private Label labelAdvise;
+    
+    private Stage stage;
 
-    @FXML
+    public Stage getStage() {
+		return stage;
+	}
+
+	public void setStage(Stage stage) {
+		this.stage = stage;
+	}
+
+	@FXML
     void updateListArea(ActionEvent event) throws IOException {
     	//Obtener los valores de los campos de texto
     	
@@ -40,7 +52,7 @@ public class controladorVistaAddArea {
     	
     	//Comprobamos si tiene los datos ingresados
     	if(nombre.isEmpty() || propietario.isEmpty()) {
-    		labelAdvise.setText("Hola1");
+    		labelAdvise.setText("Debe rellenar correctamente los campos.");
     	}else {
     		Areas area = new Areas();
 			area.setNombre(nombre);
@@ -74,6 +86,11 @@ public class controladorVistaAddArea {
 			try (FileWriter fileWriter = new FileWriter("Areas.json")){
 				fileWriter.write(gson.toJson(jsonArray));
 				labelAdvise.setText("Registro exitoso Archivo Json guardado");
+				
+				//Cerramos la pestaña cuando se haya agregado el elemento
+				Node source = (Node) event.getSource();
+    	        stage = (Stage) source.getScene().getWindow();
+    	        stage.close();
 			}catch (Exception e) {
 				labelAdvise.setText("Error al guardar el archivo Json: " + e.getMessage());	
 			}
