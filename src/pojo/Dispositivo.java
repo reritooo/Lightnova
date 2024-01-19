@@ -4,9 +4,16 @@ public class Dispositivo{
 	private String nombre;
 	private String propietario;
 	private String area;
-	private Double consumo;
+	private String consumo;
+	private String encendido;
 	
 	
+	public String getEncendido() {
+		return encendido;
+	}
+	public void setEncendido(String encendido) {
+		this.encendido = encendido;
+	}
 	public String getNombre() {
 		return nombre;
 	}
@@ -25,10 +32,10 @@ public class Dispositivo{
 	public void setArea(String area) {
 		this.area = area;
 	}
-	public Double getConsumo() {
+	public String getConsumo() {
 		return consumo;
 	}
-	public void setConsumo(Double consumo) {
+	public void setConsumo(String consumo) {
 		this.consumo = consumo;
 	}
 	

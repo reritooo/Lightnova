@@ -1,17 +1,23 @@
 package controlador;
 
-import java.text.DecimalFormat;
-import java.text.ParsePosition;
-import java.util.function.UnaryOperator;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextFormatter;
+import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import javafx.util.converter.DoubleStringConverter;
+import pojo.Dispositivo;
 
 public class controladorVistaAddDisp {
 
@@ -30,6 +36,9 @@ public class controladorVistaAddDisp {
     @FXML
     private JFXTextField inputConsumo;
     
+    @FXML
+    private Label labelAddDisp;
+    
     private Stage stage;
 
     public Stage getStage() {
@@ -40,42 +49,76 @@ public class controladorVistaAddDisp {
 		this.stage = stage;
 	}
 	
-	@FXML
-    void initialize() {
-        // Configuración del TextFormatter para permitir solo números double en inputConsumo
-        DecimalFormat format = new DecimalFormat("#.0");
-        UnaryOperator<TextFormatter.Change> filter = change -> {
-            String newText = change.getControlNewText();
-            ParsePosition parsePosition = new ParsePosition(0);
-            try {
-                Object value = format.parse(newText, parsePosition);
 
-                if (value == null || parsePosition.getIndex() < newText.length()) {
-                    return null;
-                } else {
-                    return change;
-                }
-            } catch (Exception e) {
-                // Manejar la excepción aquí
-                return null;
-            }
-        };
-
-        TextFormatter<Double> textFormatter = new TextFormatter<>(new DoubleStringConverter(), 0.0, filter);
-        inputConsumo.setTextFormatter(textFormatter);
-    }
 
 	@FXML
-    void updateListDisp(ActionEvent event) {
+    void updateListDisp(ActionEvent event) throws IOException {
     	//Obtener los valores de los campos de texto
 		String nombre = inputNombreDisp.getText();
 		String propietario = inputNombreDisp.getText();
 		String area= inputNombreDisp.getText();
-		Double consumo = Double.parseDouble(inputConsumo.getText());
-
-    }
-
+		String consumo = inputConsumo.getText();
+		
+		
+		//Comprueba si los parametros tienen contenido
+		if(nombre.isEmpty() || propietario.isEmpty() || area.isEmpty()|| consumo.isEmpty()) {
+			labelAddDisp.setText("Debe rellenar todos los parametros");
+		}else{
+			
+			Dispositivo dispositivo = new Dispositivo();
+			dispositivo.setNombre(nombre);
+			dispositivo.setPropietario(propietario);
+			dispositivo.setArea(area);
+			dispositivo.setConsumo(consumo);
+			
+			Gson gson = new GsonBuilder().setPrettyPrinting().create();
+			JsonArray jsonArray = new JsonArray();
+			JsonObject jsonObject = new JsonObject();
+			
+			try {
+				File file = new File("Dispositivos.json");
+				if (file.exists() && file.isFile()) {
+					jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
+					if (jsonArray == null) {
+						jsonArray = new JsonArray();
+					}
+				}else {
+					labelAddDisp.setText("Error: el archivo Dispositivos.json no existe");
+					return;
+				}
+		}catch (IOException e) {
+			jsonArray = new JsonArray();
+			labelAddDisp.setText("Error al leer el archivo json: " + e.getMessage());
+		}
+			
+		//Añademos las caracteristicas al JsonObject
+		jsonObject.addProperty("nombre", dispositivo.getNombre());
+		jsonObject.addProperty("propietario", dispositivo.getPropietario());
+		jsonObject.addProperty("area", dispositivo.getArea());
+		jsonObject.addProperty("consumo", dispositivo.getConsumo());
+		
+		
+		//Añadimos el objeto al JsonArray
+		jsonArray.add(jsonObject);
+		
+		//Reescribimos el Json
+		try (FileWriter fileWriter = new FileWriter("Dispositivos.json")){
+			fileWriter.write(gson.toJson(jsonArray));
+			labelAddDisp.setText("Registro del elemento exitoso");
+			
+			//Cerramos la pestaña cuando se haya agregado el elemento
+			Node source = (Node) event.getSource();
+	        stage = (Stage) source.getScene().getWindow();
+	        stage.close();
+		}catch (Exception e) {
+			labelAddDisp.setText("Error al guardar el archivo Json: " + e.getMessage());
+		}
+		
+			
+		}
+	}
 }
+
 
 
 

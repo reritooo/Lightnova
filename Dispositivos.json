@@ -1,8 +1,14 @@
 [
   {
-    "nombre": "Disp1";
-    "propietario": "User1";
-    "area": "Area1";
-    "consumo": 20.5;
+    "nombre": "Area 1",
+    "propietario": "Propietario 1",
+    "area": "area1",
+    "consumo": "12.0"
+  },
+  {
+    "nombre": "asda",
+    "propietario": "asda",
+    "area": "asda",
+    "consumo": "asdad"
   }
-]
+]u
