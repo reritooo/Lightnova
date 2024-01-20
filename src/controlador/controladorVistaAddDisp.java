@@ -56,6 +56,11 @@ public class controladorVistaAddDisp {
 		this.stage = stage;
 	}
 	
+	private controladorVistaPrincipal controladorPrincipal;
+	
+	public void setControladorPrincipal(controladorVistaPrincipal controladorPrincipal) {
+        this.controladorPrincipal = controladorPrincipal;
+    }
 
 	@FXML
     void updateListDisp(ActionEvent event) throws IOException {
@@ -119,8 +124,7 @@ public class controladorVistaAddDisp {
 		}catch (Exception e) {
 			labelAddDisp.setText("Error al guardar el archivo Json: " + e.getMessage());
 		}
-		
-
+	
 			
 		}
 	}

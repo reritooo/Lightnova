@@ -23,6 +23,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import pojo.Areas;
 import pojo.Dispositivo;
 
 public class controladorVistaPrincipal implements Initializable {
@@ -92,9 +93,8 @@ public class controladorVistaPrincipal implements Initializable {
     	}catch(Exception e) {
     		e.printStackTrace();
     	}
-
     }
-
+    
     //Al pulsar el boton Añadir Dispositivo, nos despliega una nueva pantalla, con varios TextField
     @FXML
     void addDisp(ActionEvent event) {
@@ -122,6 +122,8 @@ public class controladorVistaPrincipal implements Initializable {
     		e.printStackTrace();
     	}
     }
+    
+
 
     @FXML
     void lowModeSystem(ActionEvent event) {
@@ -201,9 +203,12 @@ public class controladorVistaPrincipal implements Initializable {
     		e.printStackTrace();
     	}
     }
-
+    
+    //Prueba para actualizar la vista principal pulsando el boton de actualizar
     @FXML
     void updateSystem(ActionEvent event) {
+    	updateView();
+    	
     	try {
     		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/Vistas/PantallaActualizarApp.fxml"));
     		
@@ -227,8 +232,13 @@ public class controladorVistaPrincipal implements Initializable {
     	}catch(Exception e) {
     		e.printStackTrace();
     	}
+		
     }
-
+    
+    void updateView() {
+    	setListaAreas();
+    	setListaDisp();
+    }
     
 	//Metodo para agregar elementos a la ListView de Dispositivos
     public void setListaDisp() {
@@ -251,14 +261,42 @@ public class controladorVistaPrincipal implements Initializable {
     	updateListaDisp(nombresDisp);
     }
     
-    public void updateListaDisp(ObservableList<String> items) {
-    	dispositivosLista.setItems(items);
+    public void updateListaDisp(ObservableList<String> items) {    
+    	dispositivosLista.setItems(items);       
     }
 
+    
+    //Metodo para agregar elementos a la ListView de Areas
+    public void setListaAreas() {
+    	Vector<Areas> areas = new Vector<Areas>();
+    	
+    	try(Reader reader = new FileReader("Areas.json")){
+    		Gson gson = new Gson();
+    		Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
+    		areas = gson.fromJson(reader, tipoListaAreas);
+    	}catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
+    	for (Areas area: areas) {
+    		nombresAreas.add(area.getNombre());
+    	}
+    	//Actualizamos el ListView
+    	updateListaAreas(nombresAreas);
+    }
+    
+    public void updateListaAreas(ObservableList<String> items) {
+    	areasLista.setItems(items);
+    }
+    
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
+		//Generamos las vistas de la listas con el inicializador
 		setListaDisp();
+		setListaAreas();
 	}
     
     																																																				
