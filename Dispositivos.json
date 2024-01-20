@@ -22,5 +22,17 @@
     "propietario": "asda",
     "area": "asda",
     "consumo": "asdad"
+  },
+  {
+    "nombre": "Dispositivo Nuevo",
+    "propietario": "Diego Matias",
+    "area": "Area1",
+    "consumo": "12"
+  },
+  {
+    "nombre": "dsds",
+    "propietario": "sdsd",
+    "area": "Area 2",
+    "consumo": "dsd"
   }
 ]

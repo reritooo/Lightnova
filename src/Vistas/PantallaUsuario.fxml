@@ -148,6 +148,9 @@
                      </tickLabelFont>
                   </NumberAxis>
               </yAxis>
+               <GridPane.margin>
+                  <Insets right="30.0" />
+               </GridPane.margin>
             </LineChart>
          </children>
       </GridPane>

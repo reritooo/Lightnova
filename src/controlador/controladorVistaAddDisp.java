@@ -6,6 +6,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
+import java.net.URL;
+import java.util.ResourceBundle;
 import java.util.Vector;
 
 import com.google.gson.Gson;
@@ -16,17 +18,18 @@ import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import pojo.Areas;
 import pojo.Dispositivo;
 
 
-public class controladorVistaAddDisp {
+public class controladorVistaAddDisp implements Initializable {
 
     @FXML
     private JFXTextField inputNombreDisp;
@@ -45,6 +48,9 @@ public class controladorVistaAddDisp {
     
     @FXML
     private Label labelAddDisp;
+    
+    @FXML
+    private ChoiceBox<String> selectArea;
     
     private Stage stage;
 
@@ -67,19 +73,18 @@ public class controladorVistaAddDisp {
     	//Obtener los valores de los campos de texto
 		String nombre = inputNombreDisp.getText();
 		String propietario = inputOwnerName.getText();
-		String area= inputAreaDisp.getText();
-		String consumo = inputConsumo.getText();
-		
-		
+		String consumo = inputConsumo.getText();		
+		String seleccionArea = selectArea.getValue();
+        
 		//Comprueba si los parametros tienen contenido
-		if(nombre.isEmpty() || propietario.isEmpty() || area.isEmpty()|| consumo.isEmpty()) {
+		if(nombre.isEmpty() || propietario.isEmpty() || seleccionArea == null || consumo.isEmpty()) {
 			labelAddDisp.setText("Debe rellenar todos los parametros");
 		}else{
 			
 			Dispositivo dispositivo = new Dispositivo();
 			dispositivo.setNombre(nombre);
 			dispositivo.setPropietario(propietario);
-			dispositivo.setArea(area);
+			dispositivo.setArea(seleccionArea);
 			dispositivo.setConsumo(consumo);
 			
 			Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -127,6 +132,28 @@ public class controladorVistaAddDisp {
 	
 			
 		}
+	}
+	
+	public void ListaAreas() {
+		Vector<Areas> areas = new Vector<Areas>();
+		try(Reader reader = new FileReader("Areas.json")){
+			Gson gson = new Gson();
+			Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
+			
+			areas = gson.fromJson(reader, tipoListaAreas);
+		}catch (IOException e) {
+			e.printStackTrace();
+		}
+		for (Areas area: areas) {
+			selectArea.getItems().add(area.getNombre());
+		}
+		
+	}
+
+	@Override
+	public void initialize(URL arg0, ResourceBundle arg1) {
+		// TODO Auto-generated method stub
+		ListaAreas();
 	}
 
 

@@ -20,6 +20,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.LineChart;
 import javafx.scene.control.ListView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -51,6 +52,9 @@ public class controladorVistaPrincipal implements Initializable {
 
     @FXML
     public ListView<String> areasLista;
+    
+    @FXML
+    private LineChart<Double, Double> tablaConsumo;
     
     private Stage stage;
     
@@ -95,6 +99,7 @@ public class controladorVistaPrincipal implements Initializable {
     	}
     }
     
+
     //Al pulsar el boton Añadir Dispositivo, nos despliega una nueva pantalla, con varios TextField
     @FXML
     void addDisp(ActionEvent event) {
@@ -208,7 +213,7 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML
     void updateSystem(ActionEvent event) {
     	updateView();
-    	
+    	/*
     	try {
     		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/Vistas/PantallaActualizarApp.fxml"));
     		
@@ -232,6 +237,7 @@ public class controladorVistaPrincipal implements Initializable {
     	}catch(Exception e) {
     		e.printStackTrace();
     	}
+    	*/
 		
     }
     
