@@ -4,20 +4,27 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Reader;
+import java.lang.reflect.Type;
+import java.util.Vector;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import pojo.Dispositivo;
+
 
 public class controladorVistaAddDisp {
 
@@ -50,13 +57,12 @@ public class controladorVistaAddDisp {
 	}
 	
 
-
 	@FXML
     void updateListDisp(ActionEvent event) throws IOException {
     	//Obtener los valores de los campos de texto
 		String nombre = inputNombreDisp.getText();
-		String propietario = inputNombreDisp.getText();
-		String area= inputNombreDisp.getText();
+		String propietario = inputOwnerName.getText();
+		String area= inputAreaDisp.getText();
 		String consumo = inputConsumo.getText();
 		
 		
@@ -114,9 +120,12 @@ public class controladorVistaAddDisp {
 			labelAddDisp.setText("Error al guardar el archivo Json: " + e.getMessage());
 		}
 		
+
 			
 		}
 	}
+
+
 }
 
 

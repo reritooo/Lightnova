@@ -1,14 +1,32 @@
 [
   {
-    "nombre": "Area 1",
+    "nombre": "Dispositivo1",
     "propietario": "Propietario 1",
     "area": "area1",
     "consumo": "12.0"
   },
   {
-    "nombre": "asda",
+    "nombre": "Dispositivo2",
     "propietario": "asda",
     "area": "asda",
     "consumo": "asdad"
+  },
+  {
+    "nombre": "Disp3.1",
+    "propietario": "123",
+    "area": "13",
+    "consumo": "12"
+  },
+  {
+    "nombre": "sdsadadad",
+    "propietario": "adad",
+    "area": "ada",
+    "consumo": "asd"
+  },
+  {
+    "nombre": "sdsdsd",
+    "propietario": "sdsd",
+    "area": "sd",
+    "consumo": "sd"
   }
-]u
+]

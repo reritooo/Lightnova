@@ -1,17 +1,31 @@
 package controlador;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.lang.reflect.Type;
+import java.net.URL;
+import java.util.ResourceBundle;
+import java.util.Vector;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import pojo.Dispositivo;
 
-public class controladorVistaPrincipal {
+public class controladorVistaPrincipal implements Initializable {
 
     @FXML 
     public ListView<String> dispositivosLista;
@@ -214,11 +228,38 @@ public class controladorVistaPrincipal {
     		e.printStackTrace();
     	}
     }
+
     
-    //Metodo para agregar elementos a la ListView de Dispositivos
-    public void setListaDisp(String item) {
-    	dispositivosLista.getItems().add(item);
+	//Metodo para agregar elementos a la ListView de Dispositivos
+    public void setListaDisp() {
+    	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
+    	
+    	try(Reader reader = new FileReader("Dispositivos.json")){
+    		Gson gson = new Gson();
+    		Type tipoListaDispositivos = new TypeToken<Vector<Dispositivo>>(){}.getType();
+    		dispositivos = gson.fromJson(reader, tipoListaDispositivos);
+    	}catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresDisp = FXCollections.observableArrayList();
+    	for (Dispositivo dispositivo: dispositivos) {
+    		nombresDisp.add(dispositivo.getNombre());
+    	}
+    	//Actualizamos el ListView
+    	updateListaDisp(nombresDisp);
     }
+    
+    public void updateListaDisp(ObservableList<String> items) {
+    	dispositivosLista.setItems(items);
+    }
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+		setListaDisp();
+	}
     
     																																																				
 
