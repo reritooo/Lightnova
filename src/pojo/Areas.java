@@ -5,7 +5,6 @@ import java.util.List;
 public class Areas{
 	private String nombre;
 	private String propietario;
-	private int numeroElementos;
 	private Double consumoMedio;
 	private Double calidadAire;
 	private Double temperatura;
@@ -37,12 +36,7 @@ public class Areas{
 	public void setPropietario(String propietario) {
 		this.propietario = propietario;
 	}
-	public int getNumeroElementos() {
-		return numeroElementos;
-	}
-	public void setNumeroElementos(int numeroElementos) {
-		this.numeroElementos = numeroElementos;
-	}
+	
 	public Double getConsumoMedio() {
 		return consumoMedio;
 	}

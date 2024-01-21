@@ -214,7 +214,7 @@ public class controladorVistaPrincipal implements Initializable {
 	}
 	
     @FXML
-    void cerrarSesion(ActionEvent event) {
+    void cerrarSesion(ActionEvent event) {	
         try {
             // Obtén el MenuItem que desencadenó el evento
             MenuItem menuItem = (MenuItem) event.getSource();

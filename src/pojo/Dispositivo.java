@@ -2,7 +2,6 @@ package pojo;
 
 public class Dispositivo{
 	private String nombre;
-	private String propietario;
 	private String area;
 	private Double consumo;
 	private Boolean encendido;
@@ -21,12 +20,6 @@ public class Dispositivo{
 	}
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
-	}
-	public String getPropietario() {
-		return propietario;
-	}
-	public void setPropietario(String propietario) {
-		this.propietario = propietario;
 	}
 	public String getArea() {
 		return area;

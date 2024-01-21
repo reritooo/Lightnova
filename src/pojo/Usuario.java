@@ -1,11 +1,14 @@
 package pojo;
 
+import java.util.List;
+
 public class Usuario {
 	private String nombre;
 	private String apellido;
 	private String usuario;
 	private String password;
 	private String email;
+	private List<Casa> casa;
 	
 	//TODO: AÑADIR LISTA DE CASA
 	
