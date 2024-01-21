@@ -79,7 +79,7 @@ public class controladorVistaPrincipal implements Initializable {
 		//Generamos las vistas de la listas con el inicializador
 		//setListaDisp();
 		
-		//setListaAreas();
+		setListaAreas();
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento
