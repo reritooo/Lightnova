@@ -64,11 +64,6 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXTextField>
-                        <Label fx:id="AccesoAdministrador" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
-                           <GridPane.margin>
-                              <Insets right="50.0" />
-                           </GridPane.margin>
-                        </Label>
                         <Label fx:id="CrearCuenta" onMouseClicked="#abrirVentanaRegister" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Crear Cuenta" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                            <GridPane.margin>
                               <Insets left="50.0" />
@@ -79,7 +74,7 @@
                   </GridPane>
                </center>
                <bottom>
-                  <JFXButton fx:id="btnAccederMain"  onAction="#btnEntrarClicked" buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER">
+                  <JFXButton fx:id="btnAccederMain" buttonType="RAISED" onAction="#btnEntrarClicked" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER">
                      <BorderPane.margin>
                         <Insets bottom="50.0" />
                      </BorderPane.margin>
