@@ -22,21 +22,10 @@
       </Label>
       <Label layoutX="47.0" layoutY="150.0" text="7:30 p.m. Modo ahorro" />
       <Label layoutX="47.0" layoutY="181.0" text="11:45 p.m. Apagar luces " />
-      <JFXButton fx:id="actualizarSistemaButton" layoutX="165.0" layoutY="255.0" onAction="#actualizarSistema" stylesheets="@vistasVentanas.css" text="CERRAR">
-         <styleClass>
-            <String fx:value="listView" />
-            <String fx:value="menuBton" />
-            <String fx:value="optionBtn" />
-            <String fx:value="parent" />
-            <String fx:value="styleheader" />
-            <String fx:value="textHeader" />
-         </styleClass></JFXButton>
+      <JFXButton fx:id="actualizarSistemaButton" layoutX="165.0" layoutY="255.0" onAction="#actualizarSistema" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="CERRAR" />
    </children>
    <styleClass>
-      <String fx:value="listView" />
-      <String fx:value="menuBton" />
       <String fx:value="parent" />
-      <String fx:value="styleheader" />
       <String fx:value="textHeader" />
    </styleClass>
 </AnchorPane>
