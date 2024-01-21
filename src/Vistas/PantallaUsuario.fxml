@@ -52,7 +52,7 @@
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <JFXButton fx:id="shutdownButton"  prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                    <JFXButton fx:id="shutdownButton" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
@@ -60,7 +60,7 @@
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="masOpcionesButton" onAction="#masOpciones" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS OPCIONES" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                    <JFXButton fx:id="masOpcionesButton" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS OPCIONES" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
@@ -108,7 +108,7 @@
                           <menus>
                             <Menu mnemonicParsing="false" text="Menu">
                               <items>
-                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesion" />
+                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" text="Cerrar Sesion" />
                                     <MenuItem mnemonicParsing="false" text="Ajustes" />
                               </items>
                             </Menu>
@@ -117,6 +117,7 @@
                               <Insets bottom="30.0" left="15.0" top="30.0" />
                            </GridPane.margin>
                         </MenuBar>
+                        <Label fx:id="lblUsuario" prefHeight="21.0" prefWidth="298.0" GridPane.columnIndex="2" />
                      </children>
                   </GridPane>
                </top>

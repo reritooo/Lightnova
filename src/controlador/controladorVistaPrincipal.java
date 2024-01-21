@@ -22,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Modality;
@@ -47,16 +48,12 @@ public class controladorVistaPrincipal implements Initializable {
     private MenuItem cerrarSesionButton;
     
     @FXML
+    private Label lblUsuario;
+    
+    @FXML
    // private BarChart<?, ?> graficoAreas;
     
     private Stage stage;
-    
-    @FXML
-	private LoginControlador loginControlador;
-    
-    public void setLoginControlador(LoginControlador loginControlador){
-		this.loginControlador = loginControlador;
-	}
     
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -70,14 +67,19 @@ public class controladorVistaPrincipal implements Initializable {
 
     public void setDatosUsuario(JsonObject datosUsuario) {
         this.datosUsuario = datosUsuario;
+        // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
+        String nombreUsuario = datosUsuario.get("usuario").getAsString();
+        lblUsuario.setText("¡Bienvenido " + nombreUsuario + "!");
     }
+
     
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
 		//Generamos las vistas de la listas con el inicializador
 		//setListaDisp();
-		setListaAreas();
+		
+		//setListaAreas();
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento

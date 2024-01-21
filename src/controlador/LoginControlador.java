@@ -62,7 +62,6 @@ public class LoginControlador {
         JsonArray jsonArrayAdmin;
 
         // Leer Usuario.json
-     // Leer Usuario.json
         try {
             File fileUsuario = new File("Usuario.json");
             if (fileUsuario.exists() && fileUsuario.isFile()) {
@@ -102,9 +101,11 @@ public class LoginControlador {
     
     private void abrirVentanaMain(JsonObject usuario, ActionEvent event) throws IOException {
     	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaUsuario.fxml"));
-        RegisterControlador controlRegister = new RegisterControlador();
-        loader.setController(controlRegister);
+        controladorVistaPrincipal controlVistaPrincipal = new controladorVistaPrincipal();
+        loader.setController(controlVistaPrincipal);
         Parent root = loader.load();
+        
+        controlVistaPrincipal.setDatosUsuario(usuario);
         
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
@@ -113,7 +114,7 @@ public class LoginControlador {
         Stage nuevaStage = new Stage();
         nuevaStage.setScene(new Scene(root));
         nuevaStage.show();
-        controlRegister.setStage(nuevaStage);
+        controlVistaPrincipal.setStage(nuevaStage);
     }
     
     @FXML

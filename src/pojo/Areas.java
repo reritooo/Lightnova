@@ -9,7 +9,7 @@ public class Areas{
 	private Double consumoMedio;
 	private Double calidadAire;
 	private Double temperatura;
-	
+	private List<Dispositivo> Dispositivo;
 	
 	
 	public Double getTemperatura() {
@@ -24,7 +24,6 @@ public class Areas{
 	public void setCalidadAire(Double calidadAire) {
 		this.calidadAire = calidadAire;
 	}
-	private List<Dispositivo> Dispositivo;
 	
 	public String getNombre() {
 		return nombre;
