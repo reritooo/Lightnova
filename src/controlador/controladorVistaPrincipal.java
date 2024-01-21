@@ -20,9 +20,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.XYChart;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
@@ -53,9 +52,12 @@ public class controladorVistaPrincipal implements Initializable {
 
     @FXML
     public ListView<String> areasLista;
+
+    @FXML
+    private MenuItem cerrarSesionButton;
     
     @FXML
-    private BarChart<?, ?> graficoAreas;
+   // private BarChart<?, ?> graficoAreas;
     
     private Stage stage;
     
@@ -78,9 +80,10 @@ public class controladorVistaPrincipal implements Initializable {
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
 		//Generamos las vistas de la listas con el inicializador
-		setListaDisp();
+		//setListaDisp();
 		setListaAreas();
-		datosGrafico();
+		//datosGrafico();
+		/*
 		dispositivosLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento
@@ -88,6 +91,7 @@ public class controladorVistaPrincipal implements Initializable {
 		        // No limpiar la selección del ListView aqui
 		    }
 		});
+		*/
 		
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
@@ -110,7 +114,7 @@ public class controladorVistaPrincipal implements Initializable {
 		*/
 		//graficoAreas.getData().addAll(series1);
 	}
-	
+	/*
 	public void datosGrafico() {
     	graficoAreas.getData().clear();
 		
@@ -138,6 +142,7 @@ public class controladorVistaPrincipal implements Initializable {
         }
 	}
 	
+	*/
     @FXML
     void addArea(ActionEvent event) {
     	try {
@@ -275,16 +280,14 @@ public class controladorVistaPrincipal implements Initializable {
     }
     
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
-    @FXML
-    void updateSystem(ActionEvent event) {
 
-    	updateView();		
-    }
     
-    void updateView() {
+    
+    
+    void updateView(ActionEvent event) {
     	setListaAreas();
-    	setListaDisp();	
-    	datosGrafico();
+    	//setListaDisp();	
+    	//datosGrafico();
     }
     
 	//Metodo para agregar elementos a la ListView de Dispositivos
@@ -406,6 +409,23 @@ public class controladorVistaPrincipal implements Initializable {
 	        e.printStackTrace();
 	    }
 	}
-    																																																				
+	
+    @FXML
+    void cerrarSesion(ActionEvent event) {
+    	try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+			
+			LoginControlador control = new LoginControlador();
+			
+			loader.setController(control);
 
+			Parent root = loader.load();
+			
+			stage.setScene(new Scene(root));
+			stage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+    																																																				
 }
