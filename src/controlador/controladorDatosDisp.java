@@ -3,17 +3,20 @@ package controlador;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.net.URL;
+import java.util.ResourceBundle;
 
 import com.google.gson.Gson;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.stage.Stage;
 import pojo.Areas;
 import pojo.Dispositivo;
 
-public class controladorDatosDisp {
+public class controladorDatosDisp implements Initializable {
 	
 	/*
     @FXML
@@ -120,5 +123,11 @@ public class controladorDatosDisp {
             e.printStackTrace();
         }
     }
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+		setGrafica();
+	}
 
 }

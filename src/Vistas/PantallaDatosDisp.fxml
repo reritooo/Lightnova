@@ -33,7 +33,7 @@
                   <Insets right="50.0" />
                </GridPane.margin>
             </ImageView>
-            <BarChart fx:id="graficoDisp" prefHeight="378.0" prefWidth="500.0" GridPane.rowIndex="2">
+            <BarChart fx:id="graficoDisp" prefHeight="378.0" prefWidth="500.0" styleClass="chart-bar" stylesheets="@vistasVentanas.css" GridPane.rowIndex="2">
               <xAxis>
                 <CategoryAxis side="BOTTOM" />
               </xAxis>

@@ -86,7 +86,6 @@ public class controladorVistaAddDisp implements Initializable {
 			
 			Dispositivo dispositivo = new Dispositivo();
 			dispositivo.setNombre(nombre);
-			dispositivo.setPropietario(propietario);
 			dispositivo.setArea(seleccionArea);
 			dispositivo.setConsumo(consumo);
 			dispositivo.setEncendido(encendido);
@@ -113,7 +112,6 @@ public class controladorVistaAddDisp implements Initializable {
 			
 		//Añademos las caracteristicas al JsonObject
 		jsonObject.addProperty("nombre", dispositivo.getNombre());
-		jsonObject.addProperty("propietario", dispositivo.getPropietario());
 		jsonObject.addProperty("area", dispositivo.getArea());
 		jsonObject.addProperty("consumo", dispositivo.getConsumo());
 		jsonObject.addProperty("encendido", encendido);

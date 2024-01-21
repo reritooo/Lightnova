@@ -84,7 +84,6 @@ public class controladorDatosArea implements Initializable{
     public void mostrarDatosArea(Areas area) {
     	labelNombreArea.setText(area.getNombre());
     	labelPropietarioArea.setText(area.getPropietario());
-    	labelNumDispArea.setText(String.valueOf(area.getNumeroElementos()));
     	labelConsumoArea.setText(String.valueOf(area.getConsumoMedio()));
     }
     

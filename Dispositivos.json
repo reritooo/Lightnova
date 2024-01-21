@@ -1,33 +1,28 @@
 [
   {
     "nombre": "Dispositivo1",
-    "propietario": "Propietario 1",
     "area": "area1",
     "consumo": "12.0"
   },
   {
     "nombre": "Bombilla",
-    "propietario": "Matías",
     "area": "Area 2",
     "consumo": "12.0"
   },
   {
     "nombre": "Bombilla1",
-    "propietario": "Diego",
     "area": "Area 1",
     "consumo": 50.0,
     "encendido": true
   },
   {
     "nombre": "mama",
-    "propietario": "1231",
     "area": "Area 4",
     "consumo": 100.0,
     "encendido": true
   },
   {
     "nombre": "sdadad",
-    "propietario": "asdad",
     "area": "Area 4",
     "consumo": 100.0,
     "encendido": true

@@ -31,7 +31,26 @@ public class controladorMasOpciones {
 
     @FXML
     void activarBajoConsumo(ActionEvent event) {
-    	
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaLowMode.fxml"));
+			
+			controladorLowMode control = new controladorLowMode();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
     }
 
     @FXML
@@ -65,7 +84,7 @@ public class controladorMasOpciones {
     		
     		Stage primaryStage = (Stage) source.getScene().getWindow();
     		
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaDatosAreas.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaDatosArea.fxml"));
 			
 			controladorDatosArea control = new controladorDatosArea();
 			

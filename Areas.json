@@ -2,7 +2,6 @@
   {
     "nombre": "Area 1",
     "propietario": "Propietario 1",
-    "numeroElementos": 3,
     "consumoMedio": 120.5,
     "calidadAire": 125.5,
     "temperatura": 18.5 
@@ -10,7 +9,6 @@
   {
     "nombre": "Area 2",
     "propietario": "Propietario 2",
-    "numeroElementos": 4,
     "consumoMedio": 90.2,
     "calidadAire": 500.5,
     "temperatura": 31.9 
@@ -18,7 +16,6 @@
   {
     "nombre": "Area 3",
     "propietario": "Propietario 3",
-    "numeroElementos": 6,
     "consumoMedio": 150.7,
     "calidadAire": 25.5,
     "temperatura": 21.5 
@@ -26,7 +23,6 @@
   {
     "nombre": "Area 4",
     "propietario": "Diego",
-    "numeroElementos": 0,
     "consumoMedio": 20.5,
     "calidadAire": 225.5,
     "temperatura": 17.5 
@@ -34,7 +30,6 @@
   {
     "nombre": "Cuarto",
     "propietario": "Matias",
-    "numeroElementos": 0,
     "consumoMedio": 69.5,
     "calidadAire": 10.0,
     "temperatura": 20.5 

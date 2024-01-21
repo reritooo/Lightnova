@@ -10,6 +10,13 @@ public class controladorLowMode {
 
     @FXML
     private JFXButton bajoConsumoButton;
+    
+	private Stage stage;
+	
+	public void setStage(Stage stage) {
+	    this.stage = stage;
+	}
+    
 
     @FXML
     void bajoConsumo(ActionEvent event) {
