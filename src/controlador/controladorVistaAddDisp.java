@@ -52,7 +52,7 @@ public class controladorVistaAddDisp implements Initializable {
             Double calidad = Double.parseDouble(calidadText);
             Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
             guardarDispositivo(dispositivo);
-            actualizarArea(seleccionArea, consumo);
+            actualizarArea(seleccionArea, consumo, temperatura, calidad);
             cerrarVentana(event);
         } catch (NumberFormatException e) {
             labelAddDisp.setText("Error en el formato del número: " + e.getMessage());
@@ -85,7 +85,24 @@ public class controladorVistaAddDisp implements Initializable {
         }
     }
 
-    private void actualizarArea(String nombreArea, Double consumoAdicional) {
+    private void actualizarArea(String nombreArea, Double consumoAdicional, Double temperaturaAdicional, Double calidadAdicional) {
+        if (nombreArea == null || nombreArea.isEmpty()) {
+            labelAddDisp.setText("El nombre de área no puede ser nulo o vacío.");
+            return;
+        }
+        
+        if (consumoAdicional == null) {
+            consumoAdicional = 0.0;
+        }
+        
+        if (temperaturaAdicional == null) {
+            temperaturaAdicional = 0.0;
+        }
+        
+        if (calidadAdicional == null) {
+            calidadAdicional = 0.0;
+        }
+
         Vector<Areas> areas;
         try (Reader reader = new FileReader("Areas.json")) {
             Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
@@ -97,10 +114,9 @@ public class controladorVistaAddDisp implements Initializable {
 
         for (Areas area : areas) {
             if (area.getNombre().equals(nombreArea)) {
-                // Aquí puedes actualizar la temperatura y la calidad del aire como necesites
                 area.setConsumoMedio(area.getConsumoMedio() + consumoAdicional);
-                // Ejemplo: area.setTemperatura(nuevaTemperatura);
-                // Ejemplo: area.setCalidadAire(nuevaCalidadAire);
+                area.setTemperatura(area.getTemperatura() + temperaturaAdicional);
+                area.setCalidadAire(area.getCalidadAire() + calidadAdicional);
             }
         }
 
@@ -110,13 +126,13 @@ public class controladorVistaAddDisp implements Initializable {
             labelAddDisp.setText("Error al actualizar el área: " + e.getMessage());
         }
     }
-
+    
     private void cerrarVentana(ActionEvent event) {
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
         stage.close();
     }
-
+    
     public void ListaAreas() {
         Vector<Areas> areas;
         try (Reader reader = new FileReader("Areas.json")) {
