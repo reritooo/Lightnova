@@ -38,6 +38,9 @@ public class RegisterControlador {
 
     @FXML
     private JFXPasswordField EditTextPassword;
+    
+    @FXML
+    private JFXTextField EditTextEmail;
 
     @FXML
     private Label lblMensaje;
@@ -61,10 +64,11 @@ public class RegisterControlador {
         String apellido = EditTextApellido.getText();
         String usuario = EditTextUsuario.getText();
         String password = EditTextPassword.getText();
+        String email = EditTextEmail.getText();
 
         // Verificar que los campos no estén vacíos
-        if (nombre.isEmpty() || usuario.isEmpty() || apellido.isEmpty() || password.isEmpty() || password.length() < 6) {
-            lblMensaje.setText("Todos los campos deben estar llenos y la contraseña debe tener al menos 6 caracteres.");
+        if (nombre.isEmpty() || usuario.isEmpty() || apellido.isEmpty() || password.isEmpty() || password.length() < 6 ||email.isEmpty()) {
+            lblMensaje.setText("Todos los campos deben estar llenos y la contraseña + 6 caracteres.");
         } else {
             try {
                 Usuario user = new Usuario();

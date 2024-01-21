@@ -50,7 +50,7 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <JFXPasswordField fx:id="EditTextPassword" focusColor="WHITE" labelFloat="true" promptText="Contraseña" GridPane.rowIndex="4">
+                        <JFXPasswordField fx:id="EditTextPassword" focusColor="WHITE" labelFloat="true" promptText="Contraseña, debe tener más de 6 caracteres" GridPane.rowIndex="4">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -91,6 +91,14 @@
                            </font>
                         </Label>
                         <Label fx:id="lblMensaje" alignment="CENTER" prefHeight="21.0" prefWidth="523.0" GridPane.rowIndex="5" />
+                        <JFXTextField fx:id="EditTextEmail" promptText="Email" GridPane.rowIndex="5">
+                           <GridPane.margin>
+                              <Insets left="20.0" right="20.0" />
+                           </GridPane.margin>
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
                      </children>
                      <padding>
                         <Insets left="20.0" right="20.0" />
@@ -100,7 +108,7 @@
                <bottom>
                   <JFXButton buttonType="RAISED" onAction="#abrirVentanaLogin" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Registrarse" BorderPane.alignment="CENTER">
                      <BorderPane.margin>
-                        <Insets bottom="50.0" />
+                        <Insets bottom="40.0" top="10.0" />
                      </BorderPane.margin>
                   </JFXButton>
                </bottom>

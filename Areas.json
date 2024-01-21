@@ -22,5 +22,11 @@
     "propietario": "Diego",
     "numeroElementos": 0,
     "consumoMedio": 0.0
+  },
+  {
+    "nombre": "Cuarto",
+    "propietario": "Matias",
+    "numeroElementos": 0,
+    "consumoMedio": 0.0
   }
 ]

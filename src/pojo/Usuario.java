@@ -6,6 +6,9 @@ public class Usuario {
 	private String apellido;
 	private String usuario;
 	private String password;
+	private String email;
+	
+	//TODO: AÑADIR LISTA DE CASA
 	
 	public int getId() {
 		return id;
@@ -36,5 +39,11 @@ public class Usuario {
 	}
 	public void setPassword(String password) {
 		this.password = password;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 }
