@@ -44,12 +44,12 @@
                      <children>
                         <JFXListView fx:id="ListaAreas" styleClass="listView" stylesheets="@vistasListas.css" GridPane.columnIndex="1">
                            <GridPane.margin>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="40.0" />
                            </GridPane.margin>
                         </JFXListView>
                         <JFXListView fx:id="ListaDispositivos" styleClass="listView" stylesheets="@vistasListas.css" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <GridPane.margin>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="40.0" />
                            </GridPane.margin>
                         </JFXListView>
                         <JFXTextField fx:id="EditTextEmailCasa" alignment="CENTER" promptText="Email del usuario">
@@ -64,6 +64,8 @@
                         </JFXTextField>
                         <JFXButton fx:id="BtnAñadirCasa" text="Añadir Casa" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
                         <JFXButton fx:id="BtnSalirCasa" text="Salir" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                        <JFXButton fx:id="BtnAñadirArea" text="Añadir Area" onAction="#addAreas" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
+                        <JFXButton fx:id="BtnAñadirDispositivo" text="Añadir dispositivo" onAction="#addDispositivos" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
                      </children>
                   </GridPane>
                </center>

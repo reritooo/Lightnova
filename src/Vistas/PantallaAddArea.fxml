@@ -43,7 +43,7 @@
                         <Insets left="70.0" right="70.0" />
                      </GridPane.margin>
                   </JFXTextField>
-                  <JFXButton fx:id="addNewAreaButton" onAction="#updateListArea" prefHeight="63.0" prefWidth="136.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="addNewAreaButton"  prefHeight="63.0" prefWidth="136.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                   <Label fx:id="labelAdvise" prefHeight="21.0" prefWidth="287.0" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
