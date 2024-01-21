@@ -31,7 +31,7 @@ public class LoginControlador {
 	private Label lblMensaje;
 	
 	@FXML
-	private JFXTextField EditTextUsuario;
+	private JFXTextField EditTextEmail;
 	
 	@FXML
 	private JFXPasswordField EditTextPassword;
@@ -58,53 +58,69 @@ public class LoginControlador {
         return stage;
     }
     
-    private String verificarTipoUsuarioPorEmail(String email) {
+    private void verificarTipoUsuarioPorEmail(String email, String password, ActionEvent event) {
         Gson gson = new Gson();
         JsonArray jsonArrayUsuario;
         JsonArray jsonArrayAdmin;
-        
-        String mail = EditTextUsuario.getText();
-        String password = EditTextPassword.getText();
-
-        if (mail.isEmpty() || password.isEmpty() || password.length() < 6) {
-            lblMensaje.setText("Creedenciales incorrectas");
-        } else {
 
         // Leer Usuario.json
+     // Leer Usuario.json
         try {
             File fileUsuario = new File("Usuario.json");
             if (fileUsuario.exists() && fileUsuario.isFile()) {
                 jsonArrayUsuario = gson.fromJson(new FileReader(fileUsuario), JsonArray.class);
-                for (int i = 0; i < jsonArrayUsuario.size(); i++) {
-                    JsonObject usuario = jsonArrayUsuario.get(i).getAsJsonObject();
-                    if (usuario.get("email").getAsString().equals(email)) {
-                        return "usuario";
+                for (JsonElement elemento : jsonArrayUsuario) {
+                    JsonObject usuario = elemento.getAsJsonObject();
+                    if (usuario.get("email").getAsString().equals(email) && usuario.get("password").getAsString().equals(password)) {
+                        abrirVentanaMain(usuario, event);
+                        return;
                     }
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+
 
         // Leer Admin.json
         try {
             File fileAdmin = new File("Admin.json");
             if (fileAdmin.exists() && fileAdmin.isFile()) {
                 jsonArrayAdmin = gson.fromJson(new FileReader(fileAdmin), JsonArray.class);
-                for (int i = 0; i < jsonArrayAdmin.size(); i++) {
-                    JsonObject admin = jsonArrayAdmin.get(i).getAsJsonObject();
-                    if (admin.get("email").getAsString().equals(email)) {
-                        return "admin";
+                for (JsonElement elemento : jsonArrayAdmin) {
+                    JsonObject admin = elemento.getAsJsonObject();
+                    if (admin.get("email").getAsString().equals(email) && admin.get("password").getAsString().equals(password)) {
+                        abrirVentanaLoginAdmin(admin, event);
+                        return;
                     }
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
-        }
-        return "ninguno";
         
+        lblMensaje.setText("Credenciales incorrectas.");
     }
+    
+    private void abrirVentanaMain(JsonObject usuario, ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/VentanaPrincipalUsuario.fxml"));
+            Parent root = loader.load();
+
+            // Configurar el controlador para la ventana principal
+            ControladorVistaPrincipal controlador = loader.getController();
+            controlador.setDatosUsuario(usuario); // Pasar el JsonObject completo
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            lblMensaje.setText("Error al abrir la ventana principal del usuario.");
+        }
+    }
+
+
 
 
     @FXML
@@ -137,98 +153,32 @@ public class LoginControlador {
     	    }
     }
 
-    @FXML
-    void abrirVentanaLoginAdmin(MouseEvent event) {
+    private void abrirVentanaLoginAdmin(JsonObject admin, ActionEvent event) {
         try {
-        	//Elegimos la ventana a cargar y le pasamos la funcionalidad al nuevo controlador de la ventana
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminLoginGUI.fxml"));
-            AdminLoginControlador controlAdminLogin = new AdminLoginControlador();
-            loader.setController(controlAdminLogin);
-            controlAdminLogin.setLoginControlador(this);
+            // Cargar la ventana de login para administradores
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
             Parent root = loader.load();
-            //Aqui termina la eleccion de ventana y el nuevo controlador
-            
-            //Sirve pare cerrar la ventana anterior y te vale para abrir la ventana que nueva que estas abriendo
-            Node source = (Node) event.getSource();
-	        stage = (Stage) source.getScene().getWindow();
-            stage.close();
-            //Aqui termina el cerrar las ventanas
-            
-            //Carga la nueva ventana
-            Stage nuevaStage = new Stage();
-            nuevaStage.setScene(new Scene(root));
-            nuevaStage.show();
-            controlAdminLogin.setStage(nuevaStage);
-            //Aqui termina la carga de la ventana
 
+            // Mostrar la ventana de login para administradores
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
+            lblMensaje.setText("Error al abrir la ventana de login para administradores.");
         }
     }
-    
+
     @FXML
-    void abrirVentanaMain(ActionEvent event) {
-        String usuario = EditTextUsuario.getText();
+    void btnEntrarClicked(ActionEvent event) {
+        String email = EditTextEmail.getText();
         String password = EditTextPassword.getText();
 
-        if (usuario.isEmpty() || password.isEmpty() || password.length() < 6) {
-            lblMensaje.setText("Creedenciales incorrectas");
+        if (email.isEmpty() || password.isEmpty()) {
+            lblMensaje.setText("Por favor, rellene todos los campos.");
         } else {
-            try {
-                // Leer el archivo JSON
-                File file = new File("Usuario.json");
-                if (!file.exists() || !file.isFile()) {
-                    lblMensaje.setText("Error: El archivo Usuario.json no existe o no es un archivo válido.");
-                    return;
-                }
-
-                Gson gson = new GsonBuilder().create();
-                JsonArray jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
-
-                if (jsonArray == null) {
-                    lblMensaje.setText("Error al leer el archivo JSON.");
-                    return;
-                }
-
-                // Verificar credenciales
-                for (JsonElement jsonElement : jsonArray) {
-                    JsonObject jsonObject = jsonElement.getAsJsonObject();
-                    String storedUsuario = jsonObject.get("usuario").getAsString();
-                    String storedPassword = jsonObject.get("password").getAsString();
-
-                    if (usuario.equals(storedUsuario) && password.equals(storedPassword)) {
-                        // Credenciales válidas
-                        lblMensaje.setText("Inicio de sesión exitoso.");
-
-                        // Cargar la ventana principal o realizar otras acciones necesarias
-                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaUsuario.fxml"));
-                        controladorVistaPrincipal controlPantallaUsuario = new controladorVistaPrincipal();
-                        loader.setController(controlPantallaUsuario);
-                        controlPantallaUsuario.setLoginControlador(this);
-                        Parent root = loader.load();
-                        //Aqui termina la eleccion de ventana y el nuevo controlador
-                        
-                        //Sirve pare cerrar la ventana anterior y te vale para abrir la ventana que nueva que estas abriendo
-                        Node source = (Node) event.getSource();
-            	        stage = (Stage) source.getScene().getWindow();
-                        stage.close();
-                        //Aqui termina el cerrar las ventanas
-                        
-                        //Carga la nueva ventana
-                        Stage nuevaStage = new Stage();
-                        nuevaStage.setScene(new Scene(root));
-                        nuevaStage.show();
-                        controlPantallaUsuario.setStage(nuevaStage);
-
-                        return;
-                    }
-                }
-                // Credenciales inválidas
-                lblMensaje.setText("Credenciales incorrectas. Inténtelo de nuevo.");
-
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            verificarTipoUsuarioPorEmail(email, password, event);
         }
     }
+
 }
