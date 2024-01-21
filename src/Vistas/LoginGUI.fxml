@@ -56,7 +56,7 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXPasswordField>
-                        <JFXTextField fx:id="EditTextEmail" focusColor="WHITE" labelFloat="true" promptText="Usuario">
+                        <JFXTextField fx:id="EditTextEmail" focusColor="WHITE" labelFloat="true" promptText="Email">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -64,7 +64,7 @@
                               <Insets left="20.0" right="20.0" />
                            </GridPane.margin>
                         </JFXTextField>
-                        <Label fx:id="AccesoAdministrador" onMouseClicked="#abrirVentanaLoginAdmin" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <Label fx:id="AccesoAdministrador" styleClass="forgetLabel" stylesheets="@../../bin/application/Login.css" text="Acceso como administrador" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                            <GridPane.margin>
                               <Insets right="50.0" />
                            </GridPane.margin>
@@ -79,7 +79,7 @@
                   </GridPane>
                </center>
                <bottom>
-                  <JFXButton fx:id="btnAccederMain" buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER" onAction="#abrirVentanaMain">
+                  <JFXButton fx:id="btnAccederMain"  onAction="#btnEntrarClicked" buttonType="RAISED" prefHeight="31.0" prefWidth="205.0" styleClass="loginBtn" stylesheets="@../../bin/application/Login.css" text="Entrar" BorderPane.alignment="CENTER">
                      <BorderPane.margin>
                         <Insets bottom="50.0" />
                      </BorderPane.margin>

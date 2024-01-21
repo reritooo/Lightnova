@@ -5,7 +5,6 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -25,7 +24,6 @@ import javafx.stage.Stage;
 
 public class LoginControlador {
 	
-	private String loggedUserNombreUsuario;
 	
 	@FXML
 	private Label lblMensaje;
@@ -90,7 +88,7 @@ public class LoginControlador {
                 for (JsonElement elemento : jsonArrayAdmin) {
                     JsonObject admin = elemento.getAsJsonObject();
                     if (admin.get("email").getAsString().equals(email) && admin.get("password").getAsString().equals(password)) {
-                        abrirVentanaLoginAdmin(admin, event);
+                        abrirVentanaAdmin(admin, event);
                         return;
                     }
                 }
@@ -102,71 +100,53 @@ public class LoginControlador {
         lblMensaje.setText("Credenciales incorrectas.");
     }
     
-    private void abrirVentanaMain(JsonObject usuario, ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/VentanaPrincipalUsuario.fxml"));
-            Parent root = loader.load();
+    private void abrirVentanaMain(JsonObject usuario, ActionEvent event) throws IOException {
+    	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaUsuario.fxml"));
+        RegisterControlador controlRegister = new RegisterControlador();
+        loader.setController(controlRegister);
+        Parent root = loader.load();
+        
+        Node source = (Node) event.getSource();
+        stage = (Stage) source.getScene().getWindow();
+        stage.close();
 
-            // Configurar el controlador para la ventana principal
-            controladorVistaPrincipal controlador = loader.getController();
-            controlador.setDatosUsuario(usuario); // Pasar el JsonObject
-
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            lblMensaje.setText("Error al abrir la ventana principal del usuario.");
-        }
+        Stage nuevaStage = new Stage();
+        nuevaStage.setScene(new Scene(root));
+        nuevaStage.show();
+        controlRegister.setStage(nuevaStage);
     }
-
-
-
-
+    
     @FXML
-    void abrirVentanaRegister(MouseEvent event) {
-    	 try {
-    		    //Elegimos la ventana a cargar y le pasamos la funcionalidad al nuevo controlador de la ventana
-    	        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/RegisterGUI.fxml"));
-    	        RegisterControlador controlRegister = new RegisterControlador();
-    	        loader.setController(controlRegister);
-      	        controlRegister.setLoginControlador(this);
-      	        Parent root = loader.load();
-      	        //Aqui termina la eleccion de ventana y el nuevo controlador
-      	        
-      	        //Sirve pare cerrar la ventana anterior y te vale para abrir la ventana que nueva que estas abriendo
-      	        Node source = (Node) event.getSource();
-    	        stage = (Stage) source.getScene().getWindow();
-    	        stage.close();
-    	        //Aqui termina el cerrar las ventanas
-    	        
-    	        //Carga la nueva ventana
-    	        Stage nuevaStage = new Stage();
-    	        nuevaStage.setScene(new Scene(root));     
-    	        controlRegister.setStage(nuevaStage);
-    	        nuevaStage.show();
-    	        //Aqui termina la carga de la ventana
+    void abrirVentanaRegister(MouseEvent event) throws IOException {
+    	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/RegisterGUI.fxml"));
+         RegisterControlador controlRegister = new RegisterControlador();
+         loader.setController(controlRegister);
+         Parent root = loader.load();
 
-    	        
-    	 	} catch (IOException e) {
-    	        e.printStackTrace();
-    	    }
+         Node source = (Node) event.getSource();
+         stage = (Stage) source.getScene().getWindow();
+         stage.close();
+
+         Stage nuevaStage = new Stage();
+         nuevaStage.setScene(new Scene(root));
+         nuevaStage.show();
+         controlRegister.setStage(nuevaStage);
     }
 
-    private void abrirVentanaLoginAdmin(JsonObject admin, ActionEvent event) {
-        try {
-            // Cargar la ventana de login para administradores
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
-            Parent root = loader.load();
+    private void abrirVentanaAdmin(JsonObject admin, ActionEvent event) throws IOException {
+    	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
+         AdminControlador controlAdmin = new AdminControlador();
+         loader.setController(controlAdmin);
+         Parent root = loader.load();
 
-            // Mostrar la ventana de login para administradores
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            lblMensaje.setText("Error al abrir la ventana de login para administradores.");
-        }
+         Node source = (Node) event.getSource();
+         stage = (Stage) source.getScene().getWindow();
+         stage.close();
+
+         Stage nuevaStage = new Stage();
+         nuevaStage.setScene(new Scene(root));
+         nuevaStage.show();
+         controlAdmin.setStage(nuevaStage);
     }
 
     @FXML
