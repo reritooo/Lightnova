@@ -59,16 +59,14 @@ public class RegisterControlador {
 
     @FXML
     void abrirVentanaLogin(ActionEvent event) {
-        // Obtener los valores de los campos de texto y la contraseña
         String nombre = EditTextNombre.getText();
         String apellido = EditTextApellido.getText();
         String usuario = EditTextUsuario.getText();
         String password = EditTextPassword.getText();
         String email = EditTextEmail.getText();
 
-        // Verificar que los campos no estén vacíos
-        if (nombre.isEmpty() || usuario.isEmpty() || apellido.isEmpty() || password.isEmpty() || password.length() < 6 ||email.isEmpty()) {
-            lblMensaje.setText("Todos los campos deben estar llenos y la contraseña + 6 caracteres.");
+        if (nombre.isEmpty() || usuario.isEmpty() || apellido.isEmpty() || password.isEmpty() || password.length() < 6 || email.isEmpty()) {
+            lblMensaje.setText("Todos los campos deben estar llenos y la contraseña debe tener más de 6 caracteres.");
         } else {
             try {
                 Usuario user = new Usuario();
@@ -79,48 +77,82 @@ public class RegisterControlador {
                 user.setEmail(email);
 
                 Gson gson = new GsonBuilder().setPrettyPrinting().create();
-                JsonArray jsonArray = new JsonArray();
-                JsonObject jsonObject = new JsonObject();
+                JsonArray jsonArrayUsuario = new JsonArray();
+                JsonArray jsonArrayAdmin = new JsonArray();
 
+                // Leer Usuario.json
                 try {
-                    File file = new File("Usuario.json");
-                    if (file.exists() && file.isFile()) {
-                        jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
-                        if (jsonArray == null) {
-                            jsonArray = new JsonArray();
+                    File fileUsuario = new File("Usuario.json");
+                    if (fileUsuario.exists() && fileUsuario.isFile()) {
+                        jsonArrayUsuario = gson.fromJson(new FileReader(fileUsuario), JsonArray.class);
+                        if (jsonArrayUsuario == null) {
+                            jsonArrayUsuario = new JsonArray();
                         }
-                    } else {
-                        lblMensaje.setText("Error: El archivo Usuario.json no existe o no es un archivo válido.");
-                        return;  // Salir del método si el archivo no existe
                     }
                 } catch (IOException e) {
-                    jsonArray = new JsonArray();
-                    lblMensaje.setText("Error al leer el archivo JSON: " + e.getMessage());
+                    lblMensaje.setText("Error al leer el archivo Usuario.json: " + e.getMessage());
+                    return; // Salir si hay un error
                 }
 
-
-                jsonObject.addProperty("nombre", user.getNombre());
-                jsonObject.addProperty("apellido", user.getApellido());
-                jsonObject.addProperty("usuario", user.getUsuario());
-                jsonObject.addProperty("password", user.getPassword());
-                jsonObject.addProperty("email",user.getEmail());
-
-                jsonArray.add(jsonObject);
-
-                try (FileWriter fileWriter = new FileWriter("Usuario.json")) {
-                    fileWriter.write(gson.toJson(jsonArray));
-                    lblMensaje.setText("Registro exitoso. Archivo JSON guardado correctamente.");
-                } catch (Exception e) {
-                    lblMensaje.setText("Error al guardar el archivo JSON: " + e.getMessage());
+                // Leer Admin.json
+                try {
+                    File fileAdmin = new File("Admin.json");
+                    if (fileAdmin.exists() && fileAdmin.isFile()) {
+                        jsonArrayAdmin = gson.fromJson(new FileReader(fileAdmin), JsonArray.class);
+                        if (jsonArrayAdmin == null) {
+                            jsonArrayAdmin = new JsonArray();
+                        }
+                    }
+                } catch (IOException e) {
+                    lblMensaje.setText("Error al leer el archivo Admin.json: " + e.getMessage());
+                    return; // Salir si hay un error
                 }
 
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
-                loader.setController(loginControlador);
-                Parent root = loader.load();
-                loginControlador.setStage(new Stage());
-                stage.close();
-                loginControlador.getStage().setScene(new Scene(root));
-                loginControlador.getStage().show();
+                // Verificar si el email ya existe
+                boolean emailExists = false;
+                for (int i = 0; i < jsonArrayUsuario.size(); i++) {
+                    JsonObject existingUser = jsonArrayUsuario.get(i).getAsJsonObject();
+                    if (existingUser.get("email").getAsString().equals(email)) {
+                        emailExists = true;
+                        break;
+                    }
+                }
+                for (int i = 0; i < jsonArrayAdmin.size() && !emailExists; i++) {
+                    JsonObject existingAdmin = jsonArrayAdmin.get(i).getAsJsonObject();
+                    if (existingAdmin.get("email").getAsString().equals(email)) {
+                        emailExists = true;
+                        break;
+                    }
+                }
+
+                if (!emailExists) {
+                    JsonObject nuevoUsuarioJson = new JsonObject();
+                    nuevoUsuarioJson.addProperty("nombre", user.getNombre());
+                    nuevoUsuarioJson.addProperty("apellido", user.getApellido());
+                    nuevoUsuarioJson.addProperty("usuario", user.getUsuario());
+                    nuevoUsuarioJson.addProperty("password", user.getPassword());
+                    nuevoUsuarioJson.addProperty("email", user.getEmail());
+
+                    jsonArrayUsuario.add(nuevoUsuarioJson);
+
+                    try (FileWriter fileWriter = new FileWriter("Usuario.json")) {
+                        fileWriter.write(gson.toJson(jsonArrayUsuario));
+                        lblMensaje.setText("Registro exitoso. Archivo JSON guardado correctamente.");
+                    } catch (IOException e) {
+                        lblMensaje.setText("Error al guardar en Usuario.json: " + e.getMessage());
+                        return;
+                    }
+
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+                    loader.setController(loginControlador);
+                    Parent root = loader.load();
+                    loginControlador.setStage(new Stage());
+                    stage.close();
+                    loginControlador.getStage().setScene(new Scene(root));
+                    loginControlador.getStage().show();
+                } else {
+                    lblMensaje.setText("Ya existe una cuenta con ese email.");
+                }
             } catch (IOException e) {
                 e.printStackTrace();
             }
