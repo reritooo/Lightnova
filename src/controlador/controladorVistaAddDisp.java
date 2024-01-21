@@ -29,12 +29,8 @@ import javafx.stage.Stage;
 import pojo.Areas;
 import pojo.Dispositivo;
 
-<<<<<<< Updated upstream
 
 public class controladorVistaAddDisp implements Initializable {
-=======
-public class controladorVistaAddDisp {
->>>>>>> Stashed changes
 
     @FXML
     private JFXTextField inputNombreDisp;
@@ -47,7 +43,6 @@ public class controladorVistaAddDisp {
 
     @FXML
     private JFXButton addNewDispButton;
-<<<<<<< Updated upstream
  
     @FXML
     private JFXTextField inputConsumo;
@@ -72,16 +67,6 @@ public class controladorVistaAddDisp {
 	
 	public void setControladorPrincipal(controladorVistaPrincipal controladorPrincipal) {
         this.controladorPrincipal = controladorPrincipal;
-=======
-
-    @FXML
-    private JFXTextField inputConsumo;
-
-    @FXML
-    void updateListDisp(ActionEvent event) {
-    	
-
->>>>>>> Stashed changes
     }
 
 	@FXML
@@ -231,7 +216,4 @@ public class controladorVistaAddDisp {
 
 
 
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
