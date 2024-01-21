@@ -109,7 +109,7 @@ public class LoginControlador {
 
             // Configurar el controlador para la ventana principal
             controladorVistaPrincipal controlador = loader.getController();
-           // controlador.setDatosUsuario(usuario); // Pasar el JsonObject completo
+            controlador.setDatosUsuario(usuario); // Pasar el JsonObject
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));

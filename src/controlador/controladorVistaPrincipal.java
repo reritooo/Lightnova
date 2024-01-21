@@ -8,6 +8,7 @@ import java.util.ResourceBundle;
 import java.util.Vector;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 
@@ -63,6 +64,12 @@ public class controladorVistaPrincipal implements Initializable {
     
     public Stage getStage() {
         return stage;
+    }
+    
+    private JsonObject datosUsuario;
+
+    public void setDatosUsuario(JsonObject datosUsuario) {
+        this.datosUsuario = datosUsuario;
     }
     
 	@Override
