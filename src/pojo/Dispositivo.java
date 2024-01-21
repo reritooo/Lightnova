@@ -2,6 +2,7 @@ package pojo;
 
 public class Dispositivo{
 	private String nombre;
+<<<<<<< Updated upstream
 	private String area;
 	private Double consumo;
 	private Boolean encendido;
@@ -15,12 +16,28 @@ public class Dispositivo{
 		this.encendido = encendido;
 	}
 	
+=======
+	private String propietario;
+	private String area;
+	private Double consumo;
+	
+	
+>>>>>>> Stashed changes
 	public String getNombre() {
 		return nombre;
 	}
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
+<<<<<<< Updated upstream
+=======
+	public String getPropietario() {
+		return propietario;
+	}
+	public void setPropietario(String propietario) {
+		this.propietario = propietario;
+	}
+>>>>>>> Stashed changes
 	public String getArea() {
 		return area;
 	}
@@ -33,7 +50,10 @@ public class Dispositivo{
 	public void setConsumo(Double consumo) {
 		this.consumo = consumo;
 	}
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 	
 	
 }
