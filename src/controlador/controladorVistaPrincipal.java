@@ -228,9 +228,9 @@ public class controladorVistaPrincipal implements Initializable {
             // Obtén el Stage desde la Scene
             Stage primaryStage = (Stage) scene.getWindow();
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasOpciones.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
 
-            controladorMasOpciones control = new controladorMasOpciones();
+            LoginControlador control = new LoginControlador();
             
             control.setStage(primaryStage);
             loader.setController(control);
@@ -238,6 +238,8 @@ public class controladorVistaPrincipal implements Initializable {
             Parent root = loader.load();
             
             Stage nuevaStage = new Stage();
+            
+            primaryStage.close();
             nuevaStage.setScene(new Scene(root));
             nuevaStage.show();
         } catch (Exception e) {

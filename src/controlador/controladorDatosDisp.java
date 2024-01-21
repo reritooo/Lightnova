@@ -6,15 +6,16 @@ import java.io.Reader;
 
 import com.google.gson.Gson;
 
-import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
+import javafx.stage.Stage;
+import pojo.Areas;
 import pojo.Dispositivo;
 
 public class controladorDatosDisp {
-
+	
+	/*
     @FXML
     private Label labelNombreDisp;
 
@@ -32,6 +33,12 @@ public class controladorDatosDisp {
     public static controladorDatosDisp getInstancia() {
         return instancia;
     }
+    
+	private Stage stage;
+	
+	public void setStage(Stage stage) {
+	    this.stage = stage;
+	}
 
     
     public controladorDatosDisp() {
@@ -62,6 +69,7 @@ public class controladorDatosDisp {
         }
     }
 
+    
     // Función para mostrar los datos del dispositivo en las etiquetas
     public void mostrarDatosDispositivo(Dispositivo dispositivo) {
     	labelNombreDisp.setText(dispositivo.getNombre());
@@ -74,5 +82,43 @@ public class controladorDatosDisp {
 		// TODO Auto-generated method stub
 		
 	}
+	*/
+	
+
+    @FXML
+    private BarChart<?, ?> graficoDisp;
+    
+	private Stage stage;
+	
+	public void setStage(Stage stage) {
+	    this.stage = stage;
+	}
+    
+    public void setGrafica() {
+    	XYChart.Series series1 = new XYChart.Series<>();
+    	series1.setName("Consumo Total");
+    	
+		try (Reader reader = new FileReader("Dispositivos.json")) {
+            Gson gson = new Gson();
+            Dispositivo[] dispositivos = gson.fromJson(reader, Dispositivo[].class);
+            
+            
+            Double consumoTotal = 0.0;
+            for (Dispositivo dispositivo: dispositivos) {
+            	consumoTotal = consumoTotal + dispositivo.getConsumo();
+            }
+
+            series1.getData().add(new XYChart.Data<>("Consumo Total", consumoTotal));
+            graficoDisp.getData().addAll(series1);
+            System.out.println();
+            return;
+
+            // Si llegamos aquí, significa que no se encontró el dispositivo
+           
+        } catch (IOException e) {
+        	
+            e.printStackTrace();
+        }
+    }
 
 }

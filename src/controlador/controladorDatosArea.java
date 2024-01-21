@@ -13,6 +13,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 import pojo.Areas;
 
 public class controladorDatosArea implements Initializable{
@@ -48,6 +49,13 @@ public class controladorDatosArea implements Initializable{
     public controladorDatosArea() {
         instancia = this; // Almacena la instancia actual en la variable estática
     }
+     
+    
+	private Stage stage;
+	
+	public void setStage(Stage stage) {
+	    this.stage = stage;
+	}
     
     public void buscarArea(String nombreArea) {
     	try (Reader reader = new FileReader("Areas.json")) {

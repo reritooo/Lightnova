@@ -4,6 +4,10 @@ import com.jfoenix.controls.JFXButton;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 
@@ -27,19 +31,56 @@ public class controladorMasOpciones {
 
     @FXML
     void activarBajoConsumo(ActionEvent event) {
-
-    }
-
-    @FXML
-    void mostrarPantallaDisp(ActionEvent event) {
-
+    	
     }
 
     @FXML
     void mostrarPantallaDispositivos(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaDatosDisp.fxml"));
+			
+			controladorDatosDisp control = new controladorDatosDisp();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
 
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
     }
 
+    @FXML
+    void mostrarPantallaAreas(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaDatosAreas.fxml"));
+			
+			controladorDatosArea control = new controladorDatosArea();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+    }
 }
 
 

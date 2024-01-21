@@ -30,7 +30,7 @@
               </rowConstraints>
                <children>
                   <JFXButton fx:id="mostrarDispostivosButton" onAction="#mostrarPantallaDispositivos" styleClass="optionBtn" text="MOSTRAR DISPOSITIVOS" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                  <JFXButton fx:id="mostrarAreasButton" onAction="#mostrarPantallaDisp" styleClass="optionBtn" text="MOSTRAR ÁREAS" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="mostrarAreasButton" onAction="#mostrarPantallaAreas" styleClass="optionBtn" text="MOSTRAR ÁREAS" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
                   <JFXButton fx:id="bajoConsumoButton" onAction="#activarBajoConsumo" styleClass="optionBtn" text="BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
