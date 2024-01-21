@@ -30,7 +30,6 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="200.0" minHeight="10.0" prefHeight="159.0" vgrow="SOMETIMES" />
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints maxHeight="143.0" minHeight="10.0" prefHeight="137.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
                   <JFXTextField fx:id="inputNombreArea" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Nombre Área" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -38,13 +37,8 @@
                         <Insets left="70.0" right="70.0" />
                      </GridPane.margin>
                   </JFXTextField>
-                  <JFXTextField fx:id="inputLugarArea" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Propietario" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                     <GridPane.margin>
-                        <Insets left="70.0" right="70.0" />
-                     </GridPane.margin>
-                  </JFXTextField>
-                  <JFXButton fx:id="addNewAreaButton"  prefHeight="63.0" prefWidth="136.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                  <Label fx:id="labelAdvise" prefHeight="21.0" prefWidth="287.0" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="addNewAreaButton" prefHeight="63.0" prefWidth="136.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Label fx:id="labelAdvise" prefHeight="21.0" prefWidth="287.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
          </children>

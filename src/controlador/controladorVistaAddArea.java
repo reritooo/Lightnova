@@ -25,9 +25,6 @@ public class controladorVistaAddArea {
     private JFXTextField inputNombreArea;
 
     @FXML
-    private JFXTextField inputLugarArea;
-
-    @FXML
     private JFXButton addNewAreaButton;
 
     @FXML
@@ -48,16 +45,13 @@ public class controladorVistaAddArea {
     	//Obtener los valores de los campos de texto
     	
     	String nombre = inputNombreArea.getText();
-    	String propietario = inputLugarArea.getText();
-    	int numeroDispositivos = 0;
-    	Double consumoTotal = 0.0;
+    	
     	//Comprobamos si tiene los datos ingresados
-    	if(nombre.isEmpty() || propietario.isEmpty()) {
+    	if(nombre.isEmpty()) {
     		labelAdvise.setText("Debe rellenar correctamente los campos.");
     	}else {
     		Areas area = new Areas();
 			area.setNombre(nombre);
-			area.setPropietario(propietario);
 			
 			Gson gson = new GsonBuilder().setPrettyPrinting().create();
 			JsonArray jsonArray = new JsonArray();
