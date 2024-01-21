@@ -4,18 +4,25 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Reader;
+import java.lang.reflect.Type;
+import java.util.Vector;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXTextField;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import pojo.Areas;
 
 public class controladorVistaAddArea {
 
@@ -34,6 +41,33 @@ public class controladorVistaAddArea {
     public void setStage(Stage stage) {
         this.stage = stage;
     }
+    
+    public ObservableList<String> Lista;
+	
+   
+	
+	@FXML
+    public ObservableList<String> updateList() throws IOException {
+		
+		Vector<Areas> areas = new Vector<Areas>();
+		
+    	try(Reader reader = new FileReader("Areas.json")){
+    		Gson gson2 = new Gson();
+    		Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
+    		areas = gson2.fromJson(reader, tipoListaAreas);
+    	}catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
+    	for (Areas area2: areas) {
+    		nombresAreas.add(area2.getNombre());
+    	}
+    	//Devolvemos el ObservableList
+    	Lista = nombresAreas;
+    	return Lista;	
+	}
 
     @FXML
     void updateListArea(ActionEvent event) {

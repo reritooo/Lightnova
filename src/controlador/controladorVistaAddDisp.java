@@ -12,6 +12,8 @@ import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXTextField;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -34,6 +36,52 @@ public class controladorVistaAddDisp implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         cargarListaAreas();
     }
+    
+public ObservableList<String> Lista;
+	
+	private controladorVistaPrincipal controladorPrincipal;
+	
+	public void setControladorPrincipal(controladorVistaPrincipal controladorPrincipal) {
+        this.controladorPrincipal = controladorPrincipal;
+    }
+
+	
+
+    public ObservableList<String> updateList() throws IOException {
+		
+		Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
+		
+    	try(Reader reader = new FileReader("Dispositivos.json")){
+    		Gson gson2 = new Gson();
+    		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
+    		dispositivos = gson2.fromJson(reader, tipoListaAreas);
+    	}catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
+    	for (Dispositivo dispositivo: dispositivos) {
+    		nombresDisp.add(dispositivo.getNombre());
+    	}
+    	//Devolvemos el ObservableList
+    	Lista = nombresDisp;
+    	return Lista;	
+	}
+
+    public void ListaAreas() {
+        Vector<Dispositivo> dispositivos;
+        try (Reader reader = new FileReader("Dispositivos.json")) {
+            Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
+            dispositivos = new Gson().fromJson(reader, tipoListaAreas);
+            for (Dispositivo dispositivo: dispositivos) {
+                selectArea.getItems().add(dispositivo.getNombre());
+            }
+        } catch (IOException e) {
+            labelAddDisp.setText("Error al cargar las áreas: " + e.getMessage());
+        }
+    }
+
 
     @FXML
     void updateListDisp(ActionEvent event) {
