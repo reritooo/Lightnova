@@ -115,7 +115,7 @@ public class controladorVistaAddDisp implements Initializable {
 		
 		
 		//Añadimos el objeto al JsonArray
-		jsonArray.add(jsonObject);
+		jsonArray.add(jsonObject);	
 		
 		//Reescribimos el Json
 		try (FileWriter fileWriter = new FileWriter("Dispositivos.json")){

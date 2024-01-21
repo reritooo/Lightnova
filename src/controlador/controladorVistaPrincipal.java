@@ -20,7 +20,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.chart.LineChart;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.ListView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -45,7 +46,7 @@ public class controladorVistaPrincipal implements Initializable {
     private JFXButton addAreaButton;
 
     @FXML
-    private JFXButton masInfoButton;
+    private JFXButton masOpcionesButton;
 
     @FXML
     private JFXButton updateButton;
@@ -54,7 +55,7 @@ public class controladorVistaPrincipal implements Initializable {
     public ListView<String> areasLista;
     
     @FXML
-    private LineChart<Double, Double> tablaConsumo;
+    private BarChart<?, ?> graficoAreas;
     
     private Stage stage;
     
@@ -72,7 +73,71 @@ public class controladorVistaPrincipal implements Initializable {
     public Stage getStage() {
         return stage;
     }
+    
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+		//Generamos las vistas de la listas con el inicializador
+		setListaDisp();
+		setListaAreas();
+		datosGrafico();
+		dispositivosLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+		    if (newValue != null) {
+		        // Abre la nueva ventana cuando se selecciona un elemento
+		        openDisp(newValue);
+		        // No limpiar la selección del ListView aqui
+		    }
+		});
+		
+		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+		    if (newValue != null) {
+		        // Abre la nueva ventana cuando se selecciona un elemento
+		        openArea(newValue);
+		        // No limpiar la selección del ListView aqui
+		    }
+		});
+		
+		//XYChart.Series series1 = new XYChart.Series<>();
+		/*
+		series1.setName("2003");
+		series1.getData().add(new XYChart.Data<>("Austria", 2323));
+		series1.getData().add(new XYChart.Data<>("Espania", 7777));
+		series1.getData().add(new XYChart.Data<>("USA", 6969));
+		series1.getData().add(new XYChart.Data<>("UK", 5000));
+		series1.getData().add(new XYChart.Data<>("La", 5000));
+		series1.getData().add(new XYChart.Data<>("Madrid", 5000));
+		series1.getData().add(new XYChart.Data<>("Alcorcon", 5000));
+		*/
+		//graficoAreas.getData().addAll(series1);
+	}
+	
+	public void datosGrafico() {
+    	graficoAreas.getData().clear();
+		
+		XYChart.Series series1 = new XYChart.Series<>();
+		XYChart.Series series2 = new XYChart.Series<>();
+		series1.setName("Áreas");
+		series2.setName("Nº. Dispositivos");
+		
+		try (Reader reader = new FileReader("Areas.json")) {
+            Gson gson = new Gson();
+            Areas[] areas = gson.fromJson(reader, Areas[].class);
 
+            for (Areas area : areas) {
+            	series1.getData().add(new XYChart.Data<>(area.getNombre(), area.getConsumoMedio()));
+            	series2.getData().add(new XYChart.Data<>(area.getNombre(), area.getNumeroElementos()));
+            }
+            graficoAreas.getData().addAll(series1,series2);
+            return;
+
+            // Si llegamos aquí, significa que no se encontró el dispositivo
+           
+        } catch (IOException e) {
+        	
+            e.printStackTrace();
+        }
+	}
+	
     @FXML
     void addArea(ActionEvent event) {
     	try {
@@ -157,11 +222,11 @@ public class controladorVistaPrincipal implements Initializable {
     }
 
     @FXML
-    void masInfo(ActionEvent event) {
+    void masOpciones(ActionEvent event) {
     	try {
-    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasInfo.fxml"));
+    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasOpciones.fxml"));
     		
-    		controladorMasInfo controladorMasInfo = new controladorMasInfo();
+    		controladorMasOpciones controladorMasInfo = new controladorMasOpciones();
     		loaderMasInfo.setController(controladorMasInfo);
     		
     		Parent vistaMasInfo = loaderMasInfo.load();
@@ -212,38 +277,14 @@ public class controladorVistaPrincipal implements Initializable {
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
     @FXML
     void updateSystem(ActionEvent event) {
-    	updateView();
-    	/*
-    	try {
-    		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/Vistas/PantallaActualizarApp.fxml"));
-    		
-    		controladorActualizarApp controladorActualizarApp = new controladorActualizarApp();
-    		loaderActualizarApp.setController(controladorActualizarApp);
-    		
-    		Parent vistaActualizarApp = loaderActualizarApp.load();
-    		
-    		
-    		
-    		Stage stageActualizarApp = new Stage();
-    		
-    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
-    		
-    		stageActualizarApp.initModality(Modality.WINDOW_MODAL);
-    		stageActualizarApp.initOwner(((Node)(event.getSource())).getScene().getWindow());
-    		
-    		stageActualizarApp.setScene(new Scene(vistaActualizarApp));
-    		stageActualizarApp.show();
-    		
-    	}catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    	*/
-		
+
+    	updateView();		
     }
     
     void updateView() {
     	setListaAreas();
-    	setListaDisp();
+    	setListaDisp();	
+    	datosGrafico();
     }
     
 	//Metodo para agregar elementos a la ListView de Dispositivos
@@ -268,7 +309,10 @@ public class controladorVistaPrincipal implements Initializable {
     }
     
     public void updateListaDisp(ObservableList<String> items) {    
-    	dispositivosLista.setItems(items);       
+    	dispositivosLista.setItems(items); 
+    	dispositivosLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
+
+
     }
 
     
@@ -295,16 +339,73 @@ public class controladorVistaPrincipal implements Initializable {
     
     public void updateListaAreas(ObservableList<String> items) {
     	areasLista.setItems(items);
+    	areasLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
     }
     
-	@Override
-	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
-		//Generamos las vistas de la listas con el inicializador
-		setListaDisp();
-		setListaAreas();
-	}
     
+    
+	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewDisp
+	private void openDisp(String selectedItem) {
+		try {
+
+	        // Verifica que el valor no sea nulo antes de intentar abrir la ventana
+	        if (selectedItem != null && !selectedItem.isEmpty()) {
+	            FXMLLoader loaderActualizarApp = new FXMLLoader(
+	                    getClass().getResource("/Vistas/PantallaDatosDisp.fxml"));
+
+	            controladorDatosDisp controladorActualizarApp = new controladorDatosDisp();
+	            loaderActualizarApp.setController(controladorActualizarApp);
+
+	            Parent vistaActualizarApp = loaderActualizarApp.load();
+
+	            Stage stageActualizarApp = new Stage();
+
+	            // Iniciamos la modalidad para evitar sobrecarga de pantallas
+	            stageActualizarApp.initModality(Modality.WINDOW_MODAL);
+
+	            // Obtén el Stage a través del nodo principal de la escena
+	            Stage primaryStage = (Stage) dispositivosLista.getScene().getWindow();
+	            stageActualizarApp.initOwner(primaryStage);
+
+	            stageActualizarApp.setScene(new Scene(vistaActualizarApp));
+	            stageActualizarApp.show();
+	            controladorActualizarApp.buscarDispositivo(selectedItem);
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+    }
+	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewArea
+	private void openArea(String selectedItem) {
+		try {
+
+	        // Verifica que el valor no sea nulo antes de intentar abrir la ventana
+	        if (selectedItem != null && !selectedItem.isEmpty()) {
+	            FXMLLoader loaderActualizarApp = new FXMLLoader(
+	                    getClass().getResource("/Vistas/PantallaDatosArea.fxml"));
+
+	            controladorDatosArea controladorActualizarApp = new controladorDatosArea();
+	            loaderActualizarApp.setController(controladorActualizarApp);
+
+	            Parent vistaActualizarApp = loaderActualizarApp.load();
+
+	            Stage stageActualizarApp = new Stage();
+
+	            // Iniciamos la modalidad para evitar sobrecarga de pantallas
+	            stageActualizarApp.initModality(Modality.WINDOW_MODAL);
+
+	            // Obtén el Stage a través del nodo principal de la escena
+	            Stage primaryStage = (Stage) dispositivosLista.getScene().getWindow();
+	            stageActualizarApp.initOwner(primaryStage);
+
+	            stageActualizarApp.setScene(new Scene(vistaActualizarApp));
+	            stageActualizarApp.show();
+	            controladorActualizarApp.buscarArea(selectedItem);
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
     																																																				
 
 }

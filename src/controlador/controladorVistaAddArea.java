@@ -49,7 +49,8 @@ public class controladorVistaAddArea {
     	
     	String nombre = inputNombreArea.getText();
     	String propietario = inputLugarArea.getText();
-    	
+    	int numeroDispositivos = 0;
+    	Double consumoTotal = 0.0;
     	//Comprobamos si tiene los datos ingresados
     	if(nombre.isEmpty() || propietario.isEmpty()) {
     		labelAdvise.setText("Debe rellenar correctamente los campos.");
@@ -80,6 +81,8 @@ public class controladorVistaAddArea {
 			
 			jsonObject.addProperty("nombre", area.getNombre());
 			jsonObject.addProperty("propietario", area.getPropietario());
+			jsonObject.addProperty("numeroElementos", numeroDispositivos);
+			jsonObject.addProperty("consumoMedio", consumoTotal);
 			
 			jsonArray.add(jsonObject);
 			

@@ -8,6 +8,8 @@
 	-fx-font-weight: bold;
 }
 
+
+
 .styleheader{
 	-fx-background-color: #DCF2F1;
 	-fx-border-color: #000000;
@@ -46,6 +48,14 @@
 	/*
 	-fx-background-color: #98DEFA;
 	 */
+	-fx-background-color: #7FC7D9;
+	-fx-background-radius: 10px;
+	-fx-border-color: #dfdeda;
+	-fx-border-style: solid;
+	-fx-border-radius: 10px;
+}
+
+.list-cell{
 	-fx-background-color: #7FC7D9;
 	-fx-background-radius: 10px;
 	-fx-border-color: #dfdeda;

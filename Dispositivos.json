@@ -6,33 +6,27 @@
     "consumo": "12.0"
   },
   {
-    "nombre": "Dispositivo2",
-    "propietario": "asda",
-    "area": "asda",
-    "consumo": "asdad"
-  },
-  {
-    "nombre": "Dispositivo3",
-    "propietario": "asda",
-    "area": "asda",
-    "consumo": "asdad"
-  },
-  {
-    "nombre": "Dispositivo4",
-    "propietario": "asda",
-    "area": "asda",
-    "consumo": "asdad"
-  },
-  {
-    "nombre": "Dispositivo Nuevo",
-    "propietario": "Diego Matias",
-    "area": "Area1",
-    "consumo": "12"
-  },
-  {
-    "nombre": "dsds",
-    "propietario": "sdsd",
+    "nombre": "Bombilla",
+    "propietario": "Matías",
     "area": "Area 2",
-    "consumo": "dsd"
+    "consumo": "12.0"
+  },
+  {
+    "nombre": "Alexa",
+    "propietario": "Matias",
+    "area": "Area 1",
+    "consumo": "20.0"
+  },
+  {
+    "nombre": "Alexa Salon",
+    "propietario": "Maria",
+    "area": "Area 1",
+    "consumo": "12.5"
+  },
+  {
+    "nombre": "Bombilla Sotano",
+    "propietario": "Diego",
+    "area": "Area 4",
+    "consumo": "12.0"
   }
 ]

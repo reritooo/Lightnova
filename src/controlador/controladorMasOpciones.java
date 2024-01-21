@@ -6,7 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 
-public class controladorMasInfo {
+public class controladorMasOpciones {
 
     @FXML
     private JFXButton mostrarDispostivosButton;

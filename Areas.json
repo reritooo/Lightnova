@@ -18,7 +18,9 @@
     "consumoMedio": 150.7
   },
   {
-    "nombre": "AreaPruebaAct",
-    "propietario": "Diego"
+    "nombre": "Area 4",
+    "propietario": "Diego",
+    "numeroElementos": 0,
+    "consumoMedio": 0.0
   }
 ]
