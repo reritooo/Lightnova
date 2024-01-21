@@ -7,6 +7,23 @@ public class Areas{
 	private String propietario;
 	private int numeroElementos;
 	private Double consumoMedio;
+	private Double calidadAire;
+	private Double temperatura;
+	
+	
+	
+	public Double getTemperatura() {
+		return temperatura;
+	}
+	public void setTemperatura(Double temperatura) {
+		this.temperatura = temperatura;
+	}
+	public Double getCalidadAire() {
+		return calidadAire;
+	}
+	public void setCalidadAire(Double calidadAire) {
+		this.calidadAire = calidadAire;
+	}
 	private List<Dispositivo> Dispositivo;
 	
 	public String getNombre() {
