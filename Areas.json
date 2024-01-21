@@ -3,31 +3,22 @@
     "nombre": "Area 1",
     "propietario": "Propietario 1",
     "numeroElementos": 3,
-<<<<<<< Updated upstream
     "consumoMedio": 120.5,
     "calidadAire": 125.5,
     "temperatura": 18.5 
-=======
-    "consumoMedio": 120.5
->>>>>>> Stashed changes
   },
   {
     "nombre": "Area 2",
     "propietario": "Propietario 2",
     "numeroElementos": 4,
-<<<<<<< Updated upstream
     "consumoMedio": 90.2,
     "calidadAire": 500.5,
     "temperatura": 31.9 
-=======
-    "consumoMedio": 90.2
->>>>>>> Stashed changes
   },
   {
     "nombre": "Area 3",
     "propietario": "Propietario 3",
     "numeroElementos": 6,
-<<<<<<< Updated upstream
     "consumoMedio": 150.7,
     "calidadAire": 25.5,
     "temperatura": 21.5 
@@ -47,8 +38,5 @@
     "consumoMedio": 69.5,
     "calidadAire": 10.0,
     "temperatura": 20.5 
-=======
-    "consumoMedio": 150.7
->>>>>>> Stashed changes
   }
 ]
