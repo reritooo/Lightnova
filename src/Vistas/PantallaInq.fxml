@@ -110,7 +110,7 @@
                               <Insets right="30.0" top="30.0" />
                            </GridPane.margin>
                            <image>
-                              <Image url="@../../../../Users/diego/Desktop/STUFF/Fondos%20de%20pantalla/avatars-WggpF1kuVv0c2J13-ZXk6CA-t500x500.jpg" />
+                              <Image url="@Logo_LightNova_Editado.png" />
                            </image>
                         </ImageView>
                         <MenuBar accessibleRole="BUTTON" maxHeight="30.0" maxWidth="80.0" minHeight="30.0" minWidth="50.0" prefHeight="32.0" prefWidth="50.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
