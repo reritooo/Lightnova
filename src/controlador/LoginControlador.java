@@ -123,7 +123,7 @@ public class LoginControlador {
         String password = EditTextPassword.getText();
 
         if (usuario.isEmpty() || password.isEmpty() || password.length() < 6) {
-            lblMensaje.setText("Introduzca todos los datos y asegúrese de que la contraseña tenga al menos 6 caracteres.");
+            lblMensaje.setText("Creedenciales incorrectas");
         } else {
             try {
                 // Leer el archivo JSON
