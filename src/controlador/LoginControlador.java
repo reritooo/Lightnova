@@ -57,6 +57,55 @@ public class LoginControlador {
     public Stage getStage() {
         return stage;
     }
+    
+    private String verificarTipoUsuarioPorEmail(String email) {
+        Gson gson = new Gson();
+        JsonArray jsonArrayUsuario;
+        JsonArray jsonArrayAdmin;
+        
+        String mail = EditTextUsuario.getText();
+        String password = EditTextPassword.getText();
+
+        if (mail.isEmpty() || password.isEmpty() || password.length() < 6) {
+            lblMensaje.setText("Creedenciales incorrectas");
+        } else {
+
+        // Leer Usuario.json
+        try {
+            File fileUsuario = new File("Usuario.json");
+            if (fileUsuario.exists() && fileUsuario.isFile()) {
+                jsonArrayUsuario = gson.fromJson(new FileReader(fileUsuario), JsonArray.class);
+                for (int i = 0; i < jsonArrayUsuario.size(); i++) {
+                    JsonObject usuario = jsonArrayUsuario.get(i).getAsJsonObject();
+                    if (usuario.get("email").getAsString().equals(email)) {
+                        return "usuario";
+                    }
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Leer Admin.json
+        try {
+            File fileAdmin = new File("Admin.json");
+            if (fileAdmin.exists() && fileAdmin.isFile()) {
+                jsonArrayAdmin = gson.fromJson(new FileReader(fileAdmin), JsonArray.class);
+                for (int i = 0; i < jsonArrayAdmin.size(); i++) {
+                    JsonObject admin = jsonArrayAdmin.get(i).getAsJsonObject();
+                    if (admin.get("email").getAsString().equals(email)) {
+                        return "admin";
+                    }
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        }
+        return "ninguno";
+        
+    }
+
 
     @FXML
     void abrirVentanaRegister(MouseEvent event) {
