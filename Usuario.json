@@ -1,45 +1,9 @@
 [
   {
-<<<<<<< Updated upstream
     "nombre": "Jorge",
     "apellido": "Garcia",
     "usuario": "Pedraza",
     "password": "123456",
     "email": "pedraza@gmail.com"
-=======
-    "id": 1,
-    "nombre": "Paco",
-    "apellido": "Martinez",
-    "usuario": "PacMar",
-    "password": "123456"
-  },
-  {
-    "id": 2,
-    "nombre": "Paco",
-    "apellido": "Mar",
-    "usuario": "PacMar1",
-    "password": "123456"
-  },
-  {
-    "id": 1,
-    "nombre": "Matias",
-    "apellido": "Reinoso",
-    "usuario": "Matias1",
-    "password": "123456"
-  },
-  {
-    "id": 1,
-<<<<<<< HEAD
-    "nombre": "Amin",
-    "apellido": "Bakali",
-    "usuario": "B7",
-    "password": "bakali"
-=======
-    "nombre": "pruebas1",
-    "apellido": "pruebas1",
-    "usuario": "1",
-    "password": "111111"
->>>>>>> b33b74b26eadf9174a2bcf91961a9c64bec940ec
->>>>>>> Stashed changes
   }
 ]
