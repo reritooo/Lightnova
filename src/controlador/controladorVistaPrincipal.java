@@ -145,6 +145,7 @@ public class controladorVistaPrincipal implements Initializable {
     		e.printStackTrace();
     	}
     }
+<<<<<<< Updated upstream
     
     
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
@@ -152,6 +153,113 @@ public class controladorVistaPrincipal implements Initializable {
     	setListaAreas();
     	//setListaDisp();	
     	//datosGrafico();
+=======
+
+    @FXML
+    void lowModeSystem(ActionEvent event) {
+    	try {
+    		FXMLLoader loaderBajoConsumo = new FXMLLoader(getClass().getResource("/Vistas/PantallaLowMode.fxml"));
+    		
+    		controladorLowMode controladorBajoConsumo = new controladorLowMode();
+    		loaderBajoConsumo.setController(controladorBajoConsumo);
+    		
+    		Parent vistaBajoConsumo = loaderBajoConsumo.load();
+    		
+    		
+    		Stage stageBajoConsumo = new Stage();
+    		
+    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
+    		
+    		stageBajoConsumo.initModality(Modality.WINDOW_MODAL);
+    		stageBajoConsumo.initOwner(((Node)(event.getSource())).getScene().getWindow());
+    		
+    		stageBajoConsumo.setScene(new Scene(vistaBajoConsumo));
+    		stageBajoConsumo.show();
+    		
+    	}catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    }
+
+    @FXML
+    void masInfo(ActionEvent event) {
+    	try {
+    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasInfo.fxml"));
+    		
+    		controladorMasInfo controladorMasInfo = new controladorMasInfo();
+    		loaderMasInfo.setController(controladorMasInfo);
+    		
+    		Parent vistaMasInfo = loaderMasInfo.load();
+    		
+    		
+    		Stage stageMasInfo = new Stage();
+    		
+    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
+    		
+    		stageMasInfo.initModality(Modality.WINDOW_MODAL);
+    		stageMasInfo.initOwner(((Node)(event.getSource())).getScene().getWindow());
+    		
+    		stageMasInfo.setScene(new Scene(vistaMasInfo));
+    		stageMasInfo.show();
+    		
+    	}catch(Exception e) {
+    		e.printStackTrace();
+    	}
+
+    }
+
+    @FXML
+    void shutdownSystem(ActionEvent event) {
+    	try {
+    		FXMLLoader loaderApagarSistema = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
+    		
+    		controladorApagarSistema controladorApagarSistema = new controladorApagarSistema();
+    		loaderApagarSistema.setController(controladorApagarSistema);
+    		
+    		Parent vistaApagarSistema = loaderApagarSistema.load();
+    		
+    		
+    		Stage stageApagarSistema = new Stage();
+    		
+    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
+    		
+    		stageApagarSistema.initModality(Modality.WINDOW_MODAL);
+    		stageApagarSistema.initOwner(((Node)(event.getSource())).getScene().getWindow());
+    		
+    		stageApagarSistema.setScene(new Scene(vistaApagarSistema));
+    		stageApagarSistema.show();
+    		
+    	}catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    }
+
+    @FXML
+    void updateSystem(ActionEvent event) {
+    	try {
+    		FXMLLoader loaderActualizarApp = new FXMLLoader(getClass().getResource("/Vistas/PantallaActualizarApp.fxml"));
+    		
+    		controladorActualizarApp controladorActualizarApp = new controladorActualizarApp();
+    		loaderActualizarApp.setController(controladorActualizarApp);
+    		
+    		Parent vistaActualizarApp = loaderActualizarApp.load();
+    		
+    		
+    		
+    		Stage stageActualizarApp = new Stage();
+    		
+    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
+    		
+    		stageActualizarApp.initModality(Modality.WINDOW_MODAL);
+    		stageActualizarApp.initOwner(((Node)(event.getSource())).getScene().getWindow());
+    		
+    		stageActualizarApp.setScene(new Scene(vistaActualizarApp));
+    		stageActualizarApp.show();
+    		
+    	}catch(Exception e) {
+    		e.printStackTrace();
+    	}
+>>>>>>> Stashed changes
     }
     
     
