@@ -30,7 +30,7 @@
          <children>
             <BorderPane prefHeight="200.0" prefWidth="200.0">
                <center>
-                  <GridPane prefHeight="360.0" prefWidth="800.0" stylesheets="@vistasVentanas.css" BorderPane.alignment="CENTER">
+                  <GridPane prefHeight="360.0" prefWidth="800.0" styleClass="parent" stylesheets="@vistasVentanas.css" BorderPane.alignment="CENTER">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -51,16 +51,12 @@
                                  </VBox.margin>
                                  <styleClass>
                                     <String fx:value="listView" />
-                                    <String fx:value="menuBton" />
-                                    <String fx:value="optionBtn" />
-                                    <String fx:value="parent" />
-                                    <String fx:value="styleheader" />
                                     <String fx:value="textHeader" />
                                  </styleClass>
                               </ListView>
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="parent" stylesheets="@vistasVentanas.css" GridPane.columnIndex="1">
                            <children>
                               <GridPane prefHeight="345.0" prefWidth="427.0">
                                 <columnConstraints>
@@ -71,24 +67,8 @@
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <JFXButton fx:id="shutdownButton" onAction="#shutdownSystem" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                                       <styleClass>
-                                          <String fx:value="listView" />
-                                          <String fx:value="menuBton" />
-                                          <String fx:value="optionBtn" />
-                                          <String fx:value="parent" />
-                                          <String fx:value="styleheader" />
-                                          <String fx:value="textHeader" />
-                                       </styleClass></JFXButton>
-                                    <JFXButton fx:id="showrRoutineButton" onAction="#showRoutineSystem" stylesheets="@vistasVentanas.css" text="VER RUTINA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                                       <styleClass>
-                                          <String fx:value="menuBton" />
-                                          <String fx:value="listView" />
-                                          <String fx:value="optionBtn" />
-                                          <String fx:value="parent" />
-                                          <String fx:value="styleheader" />
-                                          <String fx:value="textHeader" />
-                                       </styleClass></JFXButton>
+                                    <JFXButton fx:id="shutdownButton" onAction="#shutdownSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                                    <JFXButton fx:id="showrRoutineButton" onAction="#showRoutineSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="VER RUTINA" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                                  </children>
                               </GridPane>
                            </children>
@@ -101,27 +81,16 @@
                                  </VBox.margin>
                                  <styleClass>
                                     <String fx:value="listView" />
-                                    <String fx:value="menuBton" />
-                                    <String fx:value="optionBtn" />
-                                    <String fx:value="parent" />
-                                    <String fx:value="styleheader" />
                                     <String fx:value="textHeader" />
                                  </styleClass>
                               </ListView>
                            </children>
                         </VBox>
                      </children>
-                     <styleClass>
-                        <String fx:value="listView" />
-                        <String fx:value="menuBton" />
-                        <String fx:value="parent" />
-                        <String fx:value="styleheader" />
-                        <String fx:value="textHeader" />
-                     </styleClass>
                   </GridPane>
                </center>
                <top>
-                  <GridPane prefHeight="52.0" prefWidth="1280.0" stylesheets="@vistasVentanas.css" BorderPane.alignment="CENTER">
+                  <GridPane prefHeight="52.0" prefWidth="1280.0" styleClass="parent" stylesheets="@vistasVentanas.css" BorderPane.alignment="CENTER">
                     <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -131,7 +100,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label text="LIGHTNOVA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <Label styleClass="textHeader2" stylesheets="@vistasVentanas.css" text="LIGHTNOVA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <GridPane.margin>
                               <Insets top="30.0" />
                            </GridPane.margin>
@@ -144,7 +113,7 @@
                               <Image url="@../../../../Users/diego/Desktop/STUFF/Fondos%20de%20pantalla/avatars-WggpF1kuVv0c2J13-ZXk6CA-t500x500.jpg" />
                            </image>
                         </ImageView>
-                        <MenuBar maxHeight="30.0" maxWidth="80.0" minHeight="30.0" minWidth="50.0" prefHeight="32.0" prefWidth="50.0" stylesheets="@vistasVentanas.css" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                        <MenuBar accessibleRole="BUTTON" maxHeight="30.0" maxWidth="80.0" minHeight="30.0" minWidth="50.0" prefHeight="32.0" prefWidth="50.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                           <menus>
                             <Menu mnemonicParsing="false" text="Menu">
                               <items>
@@ -156,27 +125,12 @@
                            <GridPane.margin>
                               <Insets left="15.0" top="30.0" />
                            </GridPane.margin>
-                           <styleClass>
-                              <String fx:value="menuBton" />
-                              <String fx:value="listView" />
-                              <String fx:value="parent" />
-                              <String fx:value="styleheader" />
-                              <String fx:value="textHeader" />
-                              <String fx:value="optionBtn" />
-                           </styleClass>
                         </MenuBar>
                      </children>
-                     <styleClass>
-                        <String fx:value="listView" />
-                        <String fx:value="menuBton" />
-                        <String fx:value="parent" />
-                        <String fx:value="styleheader" />
-                        <String fx:value="textHeader" />
-                     </styleClass>
                   </GridPane>
                </top>
             </BorderPane>
-            <GridPane prefHeight="150.0" prefWidth="1280.0" stylesheets="@vistasVentanas.css" GridPane.rowIndex="1">
+            <GridPane prefHeight="150.0" prefWidth="1280.0" styleClass="parent" stylesheets="@vistasVentanas.css" GridPane.rowIndex="1">
                <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                </columnConstraints>
@@ -184,21 +138,8 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <JFXButton fx:id="shutdownButton1" onAction="#shutdownSystem" stylesheets="@vistasVentanas.css" text="NOTIFICACIONES" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                     <styleClass>
-                        <String fx:value="listView" />
-                        <String fx:value="menuBton" />
-                        <String fx:value="optionBtn" />
-                        <String fx:value="parent" />
-                        <String fx:value="styleheader" />
-                        <String fx:value="textHeader" />
-                     </styleClass></JFXButton>
+                  <JFXButton fx:id="shutdownButton1" onAction="#shutdownSystem" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="NOTIFICACIONES" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                </children>
-               <styleClass>
-                  <String fx:value="listView" />
-                  <String fx:value="textHeader" />
-                  <String fx:value="styleheader" />
-               </styleClass>
             </GridPane>
          </children>
       </GridPane>
