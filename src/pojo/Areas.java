@@ -1,5 +1,6 @@
 package pojo;
 
+<<<<<<< Updated upstream
 import java.util.List;
 
 public class Areas{
@@ -24,6 +25,14 @@ public class Areas{
 		this.calidadAire = calidadAire;
 	}
 	
+=======
+public class Areas{
+	private String nombre;
+	private String propietario;
+	private int numeroElementos;
+	private Double consumoMedio;
+
+>>>>>>> Stashed changes
 	public String getNombre() {
 		return nombre;
 	}
@@ -36,17 +45,31 @@ public class Areas{
 	public void setPropietario(String propietario) {
 		this.propietario = propietario;
 	}
+<<<<<<< Updated upstream
 	
+=======
+	public int getNumeroElementos() {
+		return numeroElementos;
+	}
+	public void setNumeroElementos(int numeroElementos) {
+		this.numeroElementos = numeroElementos;
+	}
+>>>>>>> Stashed changes
 	public Double getConsumoMedio() {
 		return consumoMedio;
 	}
 	public void setConsumoMedio(Double consumoMedio) {
 		this.consumoMedio = consumoMedio;
 	}
+<<<<<<< Updated upstream
 	public List<Dispositivo> getDispositivo() {
 		return Dispositivo;
 	}
 	public void setDispositivo(List<Dispositivo> dispositivo) {
 		Dispositivo = dispositivo;
 	}
+=======
+	
+	
+>>>>>>> Stashed changes
 }
