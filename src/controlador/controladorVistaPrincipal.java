@@ -198,34 +198,7 @@ public class controladorVistaPrincipal implements Initializable {
     	}
     }
     
-
-
-    @FXML
-    void lowModeSystem(ActionEvent event) {
-    	try {
-    		FXMLLoader loaderBajoConsumo = new FXMLLoader(getClass().getResource("/Vistas/PantallaLowMode.fxml"));
-    		
-    		controladorLowMode controladorBajoConsumo = new controladorLowMode();
-    		loaderBajoConsumo.setController(controladorBajoConsumo);
-    		
-    		Parent vistaBajoConsumo = loaderBajoConsumo.load();
-    		
-    		
-    		Stage stageBajoConsumo = new Stage();
-    		
-    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
-    		
-    		stageBajoConsumo.initModality(Modality.WINDOW_MODAL);
-    		stageBajoConsumo.initOwner(((Node)(event.getSource())).getScene().getWindow());
-    		
-    		stageBajoConsumo.setScene(new Scene(vistaBajoConsumo));
-    		stageBajoConsumo.show();
-    		
-    	}catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
-
+    /*
     @FXML
     void masOpciones(ActionEvent event) {
     	try {
@@ -252,32 +225,8 @@ public class controladorVistaPrincipal implements Initializable {
     	}
 
     }
+    */
 
-    @FXML
-    void shutdownSystem(ActionEvent event) {
-    	try {
-    		FXMLLoader loaderApagarSistema = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
-    		
-    		controladorApagarSistema controladorApagarSistema = new controladorApagarSistema();
-    		loaderApagarSistema.setController(controladorApagarSistema);
-    		
-    		Parent vistaApagarSistema = loaderApagarSistema.load();
-    		
-    		
-    		Stage stageApagarSistema = new Stage();
-    		
-    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
-    		
-    		stageApagarSistema.initModality(Modality.WINDOW_MODAL);
-    		stageApagarSistema.initOwner(((Node)(event.getSource())).getScene().getWindow());
-    		
-    		stageApagarSistema.setScene(new Scene(vistaApagarSistema));
-    		stageApagarSistema.show();
-    		
-    	}catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
     
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
 
