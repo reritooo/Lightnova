@@ -14,13 +14,9 @@ import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-<<<<<<< Updated upstream
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-=======
-import javafx.scene.control.Label;
->>>>>>> Stashed changes
 import pojo.Areas;
 
 public class controladorVistaAddArea {
@@ -36,7 +32,6 @@ public class controladorVistaAddArea {
 
     @FXML
     private Label labelAdvise;
-<<<<<<< Updated upstream
     
     private Stage stage;
 
@@ -49,27 +44,16 @@ public class controladorVistaAddArea {
 	}
 
 	@FXML
-=======
-
-    @FXML
->>>>>>> Stashed changes
     void updateListArea(ActionEvent event) throws IOException {
     	//Obtener los valores de los campos de texto
     	
     	String nombre = inputNombreArea.getText();
     	String propietario = inputLugarArea.getText();
-<<<<<<< Updated upstream
     	int numeroDispositivos = 0;
     	Double consumoTotal = 0.0;
     	//Comprobamos si tiene los datos ingresados
     	if(nombre.isEmpty() || propietario.isEmpty()) {
     		labelAdvise.setText("Debe rellenar correctamente los campos.");
-=======
-    	
-    	//Comprobamos si tiene los datos ingresados
-    	if(nombre.isEmpty() || propietario.isEmpty()) {
-    		labelAdvise.setText("Hola1");
->>>>>>> Stashed changes
     	}else {
     		Areas area = new Areas();
 			area.setNombre(nombre);
@@ -97,25 +81,19 @@ public class controladorVistaAddArea {
 			
 			jsonObject.addProperty("nombre", area.getNombre());
 			jsonObject.addProperty("propietario", area.getPropietario());
-<<<<<<< Updated upstream
 			jsonObject.addProperty("numeroElementos", numeroDispositivos);
 			jsonObject.addProperty("consumoMedio", consumoTotal);
-=======
->>>>>>> Stashed changes
 			
 			jsonArray.add(jsonObject);
 			
 			try (FileWriter fileWriter = new FileWriter("Areas.json")){
 				fileWriter.write(gson.toJson(jsonArray));
 				labelAdvise.setText("Registro exitoso Archivo Json guardado");
-<<<<<<< Updated upstream
 				
 				//Cerramos la pestaña cuando se haya agregado el elemento
 				Node source = (Node) event.getSource();
     	        stage = (Stage) source.getScene().getWindow();
     	        stage.close();
-=======
->>>>>>> Stashed changes
 			}catch (Exception e) {
 				labelAdvise.setText("Error al guardar el archivo Json: " + e.getMessage());	
 			}
