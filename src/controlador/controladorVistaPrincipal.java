@@ -71,6 +71,56 @@ public class controladorVistaPrincipal implements Initializable {
         String nombreUsuario = datosUsuario.get("usuario").getAsString();
         lblUsuario.setText("¡Bienvenido " + nombreUsuario + "!");
     }
+    
+
+    @FXML
+    void apagarSistema(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
+			
+			controladorApagarSistema control = new controladorApagarSistema();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+    }
+	
+
+    @FXML
+    void activarBajoConsumo(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaLowMode.fxml"));
+			
+			controladorLowMode control = new controladorLowMode();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+    }
 
     
 	@Override
