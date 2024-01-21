@@ -14,6 +14,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
@@ -133,7 +134,7 @@ public class controladorVistaAddDisp implements Initializable {
 		}catch (Exception e) {
 			labelAddDisp.setText("Error al guardar el archivo Json: " + e.getMessage());
 		}
-	
+		actualizarConsumoAreas(dispositivo.getArea());
 			
 		}
 	}
@@ -151,6 +152,57 @@ public class controladorVistaAddDisp implements Initializable {
 		for (Areas area: areas) {
 			selectArea.getItems().add(area.getNombre());
 		}
+		
+	}
+	
+	public void actualizarConsumoAreas(String areaInput) {
+		Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
+		try(Reader reader = new FileReader("Dispositivos.json")){
+			Gson gson = new Gson();
+			Type tipoListaDisp = new TypeToken<Vector<Dispositivo>>(){}.getType();
+			
+			dispositivos = gson.fromJson(reader, tipoListaDisp);
+		}catch (IOException e) {
+			e.printStackTrace();
+		}
+		//Calculamos el nuevo consumo Medio del area del dispositivo creado
+		Double consumoTotal = 0.0;
+		for (Dispositivo dispositivo: dispositivos) {
+			if(dispositivo.getArea().equals(areaInput)) {
+				consumoTotal = consumoTotal + dispositivo.getConsumo();
+			}
+		}
+		
+		try(FileReader fileReader = new FileReader("Areas.json")){
+			JsonObject jsonObject = JsonParser.parseReader(fileReader).getAsJsonObject();
+			
+			if(jsonObject.has("consumoMedio")) {
+				Vector<Areas> areas = new Vector<Areas>();
+				try(Reader reader = new FileReader("Areas.json")){
+					Gson gson2 = new Gson();
+					Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
+					
+					areas = gson2.fromJson(reader, tipoListaAreas);
+				}
+				
+				for(Areas area:areas) {
+					if(area.getNombre().equals(areaInput)) {
+						jsonObject.addProperty("consumoMedio", consumoTotal);
+					}
+				}
+
+			}else {
+				System.out.println("Error");
+				return;
+			}
+			try(FileWriter fileWriter = new FileWriter("Areas.json")){
+				Gson gson1 = new Gson();
+				gson1.toJson(jsonObject, fileWriter);
+			}
+		}catch (IOException e) {
+			e.printStackTrace();
+		}
+		
 		
 	}
 

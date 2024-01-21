@@ -17,5 +17,19 @@
     "area": "Area 1",
     "consumo": 50.0,
     "encendido": true
+  },
+  {
+    "nombre": "mama",
+    "propietario": "1231",
+    "area": "Area 4",
+    "consumo": 100.0,
+    "encendido": true
+  },
+  {
+    "nombre": "sdadad",
+    "propietario": "asdad",
+    "area": "Area 4",
+    "consumo": 100.0,
+    "encendido": true
   }
 ]
