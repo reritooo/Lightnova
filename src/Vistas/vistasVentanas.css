@@ -4,7 +4,6 @@
 
 .textHeader{
 	-fx-text-fill: #071013;
-<<<<<<< Updated upstream
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 }
@@ -16,12 +15,6 @@
 }
 
 
-=======
-	-fx-font-size: 20px;
-	-fx-font-weight: bold;
-}
-
->>>>>>> Stashed changes
 .styleheader{
 	-fx-background-color: #DCF2F1;
 	-fx-border-color: #000000;
@@ -63,7 +56,6 @@
 	-fx-background-color: #7FC7D9;
 	-fx-background-radius: 10px;
 	-fx-border-color: #dfdeda;
-<<<<<<< Updated upstream
 	-fx-border-style: solid;
 	-fx-border-radius: 10px;
 }
@@ -72,8 +64,6 @@
 	-fx-background-color: #7FC7D9;
 	-fx-background-radius: 10px;
 	-fx-border-color: #dfdeda;
-=======
->>>>>>> Stashed changes
 	-fx-border-style: solid;
 	-fx-border-radius: 10px;
 }
