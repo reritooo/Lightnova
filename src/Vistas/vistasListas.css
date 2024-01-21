@@ -4,7 +4,7 @@
 	 */
 	-fx-background-color: #7FC7D9;
 	-fx-border-radius: 20px;
-	-fx-background-radius: 900px;
+	-fx-background-radius: 20px;
 	-fx-border-color: #dfdeda;
 	-fx-border-style: solid;
 	/*
@@ -22,7 +22,7 @@
 	 */
 	-fx-font-size: 25px;
 	-fx-alignment: center;
-	-fx-cell-size: 60px;
+	-fx-cell-size: 75px;
 	-fx-font-weight: bold;
 }
 
