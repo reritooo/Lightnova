@@ -1,11 +1,14 @@
 package pojo;
 
+import java.util.List;
+
 public class Areas{
 	private String nombre;
 	private String propietario;
 	private int numeroElementos;
 	private Double consumoMedio;
-
+	private List<Dispositivo> Dispositivo;
+	
 	public String getNombre() {
 		return nombre;
 	}
@@ -30,6 +33,10 @@ public class Areas{
 	public void setConsumoMedio(Double consumoMedio) {
 		this.consumoMedio = consumoMedio;
 	}
-	
-	
+	public List<Dispositivo> getDispositivo() {
+		return Dispositivo;
+	}
+	public void setDispositivo(List<Dispositivo> dispositivo) {
+		Dispositivo = dispositivo;
+	}
 }

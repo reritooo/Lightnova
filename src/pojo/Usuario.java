@@ -1,7 +1,6 @@
 package pojo;
 
 public class Usuario {
-	private int id;
 	private String nombre;
 	private String apellido;
 	private String usuario;
@@ -10,12 +9,6 @@ public class Usuario {
 	
 	//TODO: AÑADIR LISTA DE CASA
 	
-	public int getId() {
-		return id;
-	}
-	public void setId(int id) {
-		this.id = id;
-	}
 	public String getNombre() {
 		return nombre;
 	}

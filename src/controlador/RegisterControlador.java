@@ -72,13 +72,11 @@ public class RegisterControlador {
         } else {
             try {
                 Usuario user = new Usuario();
-                int contador = 1;
-                int id = contador++;
-                user.setId(id);
                 user.setNombre(nombre);
                 user.setApellido(apellido);
                 user.setUsuario(usuario);
                 user.setPassword(password);
+                user.setEmail(email);
 
                 Gson gson = new GsonBuilder().setPrettyPrinting().create();
                 JsonArray jsonArray = new JsonArray();
@@ -101,11 +99,11 @@ public class RegisterControlador {
                 }
 
 
-                jsonObject.addProperty("id", user.getId());
                 jsonObject.addProperty("nombre", user.getNombre());
                 jsonObject.addProperty("apellido", user.getApellido());
                 jsonObject.addProperty("usuario", user.getUsuario());
                 jsonObject.addProperty("password", user.getPassword());
+                jsonObject.addProperty("email",user.getEmail());
 
                 jsonArray.add(jsonObject);
 
