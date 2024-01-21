@@ -4,34 +4,37 @@
     "propietario": "Propietario 1",
     "consumoMedio": 120.5,
     "calidadAire": 125.5,
-    "temperatura": 18.5 
+    "temperatura": 18.5
   },
   {
     "nombre": "Area 2",
     "propietario": "Propietario 2",
     "consumoMedio": 90.2,
     "calidadAire": 500.5,
-    "temperatura": 31.9 
+    "temperatura": 31.9
   },
   {
     "nombre": "Area 3",
     "propietario": "Propietario 3",
     "consumoMedio": 150.7,
     "calidadAire": 25.5,
-    "temperatura": 21.5 
+    "temperatura": 21.5
   },
   {
     "nombre": "Area 4",
     "propietario": "Diego",
     "consumoMedio": 20.5,
     "calidadAire": 225.5,
-    "temperatura": 17.5 
+    "temperatura": 17.5
   },
   {
     "nombre": "Cuarto",
     "propietario": "Matias",
     "consumoMedio": 69.5,
     "calidadAire": 10.0,
-    "temperatura": 20.5 
+    "temperatura": 20.5
+  },
+  {
+    "nombre": "Habitacion"
   }
 ]

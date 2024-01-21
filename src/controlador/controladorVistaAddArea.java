@@ -9,7 +9,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
@@ -17,7 +16,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import pojo.Areas;
 
 public class controladorVistaAddArea {
 
@@ -25,74 +23,58 @@ public class controladorVistaAddArea {
     private JFXTextField inputNombreArea;
 
     @FXML
-    private JFXButton addNewAreaButton;
-
-    @FXML
     private Label labelAdvise;
     
     private Stage stage;
 
     public Stage getStage() {
-		return stage;
-	}
-
-	public void setStage(Stage stage) {
-		this.stage = stage;
-	}
-
-	@FXML
-    void updateListArea(ActionEvent event) throws IOException {
-    	//Obtener los valores de los campos de texto
-    	
-    	String nombre = inputNombreArea.getText();
-    	
-    	//Comprobamos si tiene los datos ingresados
-    	if(nombre.isEmpty()) {
-    		labelAdvise.setText("Debe rellenar correctamente los campos.");
-    	}else {
-    		Areas area = new Areas();
-			area.setNombre(nombre);
-			
-			Gson gson = new GsonBuilder().setPrettyPrinting().create();
-			JsonArray jsonArray = new JsonArray();
-			JsonObject jsonObject = new JsonObject();
-			
-			try {
-				File file = new File("Areas.json");
-				if (file.exists() && file.isFile()) {
-					jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
-					if (jsonArray == null) {
-						jsonArray = new JsonArray();
-					}
-				}else {
-					labelAdvise.setText("Error: El archivo Areas.json no existe");
-					return;
-				}
-			}catch (IOException e) {
-				jsonArray = new JsonArray();
-				labelAdvise.setText("Error al leer el archivo Json: " + e.getMessage());
-			}
-			
-			jsonObject.addProperty("nombre", area.getNombre());
-			jsonObject.addProperty("propietario", area.getPropietario());
-			jsonObject.addProperty("numeroElementos", numeroDispositivos);
-			jsonObject.addProperty("consumoMedio", consumoTotal);
-			
-			jsonArray.add(jsonObject);
-			
-			try (FileWriter fileWriter = new FileWriter("Areas.json")){
-				fileWriter.write(gson.toJson(jsonArray));
-				labelAdvise.setText("Registro exitoso Archivo Json guardado");
-				
-				//Cerramos la pestaña cuando se haya agregado el elemento
-				Node source = (Node) event.getSource();
-    	        stage = (Stage) source.getScene().getWindow();
-    	        stage.close();
-			}catch (Exception e) {
-				labelAdvise.setText("Error al guardar el archivo Json: " + e.getMessage());	
-			}
-    	}
+        return stage;
     }
 
-}
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
 
+    @FXML
+    void updateListArea(ActionEvent event) {
+        String nombre = inputNombreArea.getText();
+
+        if(nombre.isEmpty()) {
+            labelAdvise.setText("Debe rellenar correctamente los campos.");
+        } else {
+            Gson gson = new GsonBuilder().setPrettyPrinting().create();
+            JsonArray jsonArray;
+
+            try {
+                File file = new File("Areas.json");
+                if (file.exists() && file.isFile()) {
+                    jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
+                    if (jsonArray == null) {
+                        jsonArray = new JsonArray();
+                    }
+                } else {
+                    jsonArray = new JsonArray();
+                }
+
+                JsonObject jsonObject = new JsonObject();
+                jsonObject.addProperty("nombre", nombre);
+                
+                jsonArray.add(jsonObject);
+
+                try (FileWriter fileWriter = new FileWriter("Areas.json")) {
+                    fileWriter.write(gson.toJson(jsonArray));
+                    labelAdvise.setText("Registro exitoso. Archivo JSON guardado.");
+
+                    // Cerrar la ventana
+                    Node source = (Node) event.getSource();
+                    stage = (Stage) source.getScene().getWindow();
+                    stage.close();
+                } catch (Exception e) {
+                    labelAdvise.setText("Error al guardar el archivo JSON: " + e.getMessage());
+                }
+            } catch (IOException e) {
+                labelAdvise.setText("Error al leer el archivo JSON: " + e.getMessage());
+            }
+        }
+    }
+}
