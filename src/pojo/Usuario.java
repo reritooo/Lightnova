@@ -8,10 +8,15 @@ public class Usuario {
 	private String usuario;
 	private String password;
 	private String email;
-	private List<Casa> casa;
+	private Casa casa;
 	
-	//TODO: AÑADIR LISTA DE CASA
 	
+	public Casa getCasa() {
+		return casa;
+	}
+	public void setCasa(Casa casa) {
+		this.casa = casa;
+	}
 	public String getNombre() {
 		return nombre;
 	}

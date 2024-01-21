@@ -1,14 +1,21 @@
 package controlador;
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Reader;
+import java.io.Writer;
 import java.lang.reflect.Type;
 import java.net.URL;
+import java.util.Collections;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Vector;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXTextField;
@@ -25,7 +32,9 @@ import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
+import pojo.Casa;
 import pojo.Dispositivo;
+import pojo.Usuario;
 
 public class CasaControlador implements Initializable{
 	
@@ -177,4 +186,61 @@ public class CasaControlador implements Initializable{
     	updateListasAreas(items1);
     	updateListasDisp(items2);
     }
+    
+    void addCasa(ActionEvent event) {
+        String email = EditTextEmailCasa.getText();
+        String nombreCasa = EditTextNombreCasa.getText();
+
+        Casa casa = new Casa();
+        casa.setNombre(nombreCasa);
+        casa.setAreas(cargarAreas());
+
+        Usuario usuario = new Usuario();
+        usuario.setEmail(email);
+        usuario.setCasa(casa); // Ahora esto debería funcionar correctamente
+
+        guardarUsuario(usuario);
+        limpiarArchivos();
+    }
+
+    private List<Areas> cargarAreas() {
+        try (Reader reader = new FileReader("Areas.json")) {
+            Gson gson = new Gson();
+            Type tipoListaAreas = new TypeToken<List<Areas>>(){}.getType();
+            return gson.fromJson(reader, tipoListaAreas);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
+
+    private List<Dispositivo> cargarDispositivos() {
+        try (Reader reader = new FileReader("Dispositivos.json")) {
+            Gson gson = new Gson();
+            Type tipoListaDispositivos = new TypeToken<List<Dispositivo>>(){}.getType();
+            return gson.fromJson(reader, tipoListaDispositivos);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
+
+    private void guardarUsuario(Usuario usuario) {
+        try (Writer writer = new FileWriter("Usuario.json")) {
+            Gson gson = new GsonBuilder().setPrettyPrinting().create();
+            gson.toJson(usuario, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void limpiarArchivos() {
+        try {
+            new PrintWriter("Areas.json").close();
+            new PrintWriter("Dispositivos.json").close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
