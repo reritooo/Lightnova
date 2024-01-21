@@ -23,9 +23,19 @@
   {
     "nombre": "Area 4",
     "propietario": "Diego",
-    "consumoMedio": 20.5,
-    "calidadAire": 225.5,
-    "temperatura": 17.5
+    "consumoMedio": 10.0,
+    "calidadAire": 1.0,
+    "temperatura": 1.0,
+    "Dispositivo": [
+      {
+        "nombre": "Area 4",
+        "area": "Area 4",
+        "consumo": 10.0,
+        "temperatura": 1.0,
+        "calidadaire": 1.0,
+        "encendido": true
+      }
+    ]
   },
   {
     "nombre": "Cuarto",
@@ -35,6 +45,27 @@
     "temperatura": 20.5
   },
   {
-    "nombre": "Habitacion"
+    "nombre": "Habitacion",
+    "consumoMedio": 15.0,
+    "calidadAire": 6.0,
+    "temperatura": 15.0,
+    "Dispositivo": [
+      {
+        "nombre": "T",
+        "area": "Habitacion",
+        "consumo": 10.0,
+        "temperatura": 10.0,
+        "calidadaire": 10.0,
+        "encendido": true
+      },
+      {
+        "nombre": "M",
+        "area": "Habitacion",
+        "consumo": 20.0,
+        "temperatura": 20.0,
+        "calidadaire": 2.0,
+        "encendido": true
+      }
+    ]
   }
 ]

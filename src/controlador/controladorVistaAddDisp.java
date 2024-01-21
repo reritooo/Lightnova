@@ -3,6 +3,8 @@ package controlador;
 import java.io.*;
 import java.lang.reflect.Type;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Vector;
 
@@ -30,7 +32,7 @@ public class controladorVistaAddDisp implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        ListaAreas();
+        cargarListaAreas();
     }
 
     @FXML
@@ -41,18 +43,20 @@ public class controladorVistaAddDisp implements Initializable {
         String temperaturaText = inputTemperatura.getText();
         String calidadText = inputCalidad.getText();
 
-        if(nombre.isEmpty() || consumoText.isEmpty() || seleccionArea == null) {
+        if(nombre.isEmpty() || consumoText.isEmpty() || seleccionArea == null ||
+           temperaturaText.isEmpty() || calidadText.isEmpty()) {
             labelAddDisp.setText("Debe rellenar todos los parametros");
             return;
         }
 
         try {
-            Double consumo = Double.parseDouble(consumoText);
-            Double temperatura = Double.parseDouble(temperaturaText);
-            Double calidad = Double.parseDouble(calidadText);
+            double consumo = Double.parseDouble(consumoText);
+            double temperatura = Double.parseDouble(temperaturaText);
+            double calidad = Double.parseDouble(calidadText);
+            
             Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
             guardarDispositivo(dispositivo);
-            actualizarArea(seleccionArea, consumo, temperatura, calidad);
+            actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
             cerrarVentana(event);
         } catch (NumberFormatException e) {
             labelAddDisp.setText("Error en el formato del número: " + e.getMessage());
@@ -74,6 +78,8 @@ public class controladorVistaAddDisp implements Initializable {
         jsonObject.addProperty("nombre", dispositivo.getNombre());
         jsonObject.addProperty("area", dispositivo.getArea());
         jsonObject.addProperty("consumo", dispositivo.getConsumo());
+        jsonObject.addProperty("temperatura", dispositivo.getTemperatura());
+        jsonObject.addProperty("calidadAire", dispositivo.getCalidadaire());
         jsonObject.addProperty("encendido", dispositivo.getEncendido());
 
         jsonArray.add(jsonObject);
@@ -85,22 +91,10 @@ public class controladorVistaAddDisp implements Initializable {
         }
     }
 
-    private void actualizarArea(String nombreArea, Double consumoAdicional, Double temperaturaAdicional, Double calidadAdicional) {
+    private void actualizarArea(String nombre, String nombreArea, double consumoAdicional, double temperaturaAdicional, double calidadAdicional) {
         if (nombreArea == null || nombreArea.isEmpty()) {
             labelAddDisp.setText("El nombre de área no puede ser nulo o vacío.");
             return;
-        }
-        
-        if (consumoAdicional == null) {
-            consumoAdicional = 0.0;
-        }
-        
-        if (temperaturaAdicional == null) {
-            temperaturaAdicional = 0.0;
-        }
-        
-        if (calidadAdicional == null) {
-            calidadAdicional = 0.0;
         }
 
         Vector<Areas> areas;
@@ -114,9 +108,21 @@ public class controladorVistaAddDisp implements Initializable {
 
         for (Areas area : areas) {
             if (area.getNombre().equals(nombreArea)) {
-                area.setConsumoMedio(area.getConsumoMedio() + consumoAdicional);
-                area.setTemperatura(area.getTemperatura() + temperaturaAdicional);
-                area.setCalidadAire(area.getCalidadAire() + calidadAdicional);
+                List<Dispositivo> dispositivos = area.getDispositivo();
+                if (dispositivos == null) {
+                    dispositivos = new ArrayList<>();
+                    area.setDispositivo(dispositivos);
+                }
+                dispositivos.add(new Dispositivo(nombre, nombreArea, consumoAdicional, temperaturaAdicional, calidadAdicional, true));
+                
+                double consumoTotal = dispositivos.stream().mapToDouble(Dispositivo::getConsumo).sum();
+                double temperaturaTotal = dispositivos.stream().mapToDouble(Dispositivo::getTemperatura).sum();
+                double calidadTotal = dispositivos.stream().mapToDouble(Dispositivo::getCalidadaire).sum();
+
+                area.setConsumoMedio(consumoTotal / dispositivos.size());
+                area.setTemperatura(temperaturaTotal / dispositivos.size());
+                area.setCalidadAire(calidadTotal / dispositivos.size());
+                break;
             }
         }
 
@@ -126,18 +132,19 @@ public class controladorVistaAddDisp implements Initializable {
             labelAddDisp.setText("Error al actualizar el área: " + e.getMessage());
         }
     }
-    
+
     private void cerrarVentana(ActionEvent event) {
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
         stage.close();
     }
-    
-    public void ListaAreas() {
+
+    public void cargarListaAreas() {
         Vector<Areas> areas;
         try (Reader reader = new FileReader("Areas.json")) {
             Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
             areas = new Gson().fromJson(reader, tipoListaAreas);
+            selectArea.getItems().clear();
             for (Areas area : areas) {
                 selectArea.getItems().add(area.getNombre());
             }
@@ -146,4 +153,3 @@ public class controladorVistaAddDisp implements Initializable {
         }
     }
 }
-	

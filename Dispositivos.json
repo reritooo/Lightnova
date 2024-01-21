@@ -26,5 +26,29 @@
     "area": "Area 4",
     "consumo": 100.0,
     "encendido": true
+  },
+  {
+    "nombre": "temro",
+    "area": "Area 4",
+    "consumo": 10.0,
+    "temperatura": 1.0,
+    "calidadAire": 1.0,
+    "encendido": true
+  },
+  {
+    "nombre": "T",
+    "area": "Habitacion",
+    "consumo": 10.0,
+    "temperatura": 10.0,
+    "calidadAire": 10.0,
+    "encendido": true
+  },
+  {
+    "nombre": "M",
+    "area": "Habitacion",
+    "consumo": 20.0,
+    "temperatura": 20.0,
+    "calidadAire": 2.0,
+    "encendido": true
   }
 ]

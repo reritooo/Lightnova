@@ -10,9 +10,15 @@ public class Dispositivo{
 	
 	
 
-	public Dispositivo(String nombre, String seleccionArea, Double consumo, Double temperatura, Double calidad, boolean b) {
-		// TODO Auto-generated constructor stub
+	public Dispositivo(String nombre, String area, Double consumo, Double temperatura, Double calidadaire, Boolean encendido) {
+	    this.nombre = nombre;
+	    this.area = area;
+	    this.consumo = consumo;
+	    this.temperatura = temperatura;
+	    this.calidadaire = calidadaire;
+	    this.encendido = encendido;
 	}
+	
 	public Double getTemperatura() {
 		return temperatura;
 	}
