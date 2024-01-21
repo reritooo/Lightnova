@@ -67,5 +67,29 @@
         "encendido": true
       }
     ]
+  },
+  {
+    "nombre": "Salon",
+    "consumoMedio": 5.5,
+    "calidadAire": 0.5,
+    "temperatura": 0.5,
+    "Dispositivo": [
+      {
+        "nombre": "Baklai",
+        "area": "Salon",
+        "consumo": 10.0,
+        "temperatura": 0.0,
+        "calidadaire": 0.0,
+        "encendido": true
+      },
+      {
+        "nombre": "a",
+        "area": "Salon",
+        "consumo": 1.0,
+        "temperatura": 1.0,
+        "calidadaire": 1.0,
+        "encendido": true
+      }
+    ]
   }
 ]

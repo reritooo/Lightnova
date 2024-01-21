@@ -50,5 +50,21 @@
     "temperatura": 20.0,
     "calidadAire": 2.0,
     "encendido": true
+  },
+  {
+    "nombre": "Baklai",
+    "area": "Salon",
+    "consumo": 10.0,
+    "temperatura": 0.0,
+    "calidadAire": 0.0,
+    "encendido": true
+  },
+  {
+    "nombre": "a",
+    "area": "Salon",
+    "consumo": 1.0,
+    "temperatura": 1.0,
+    "calidadAire": 1.0,
+    "encendido": true
   }
 ]

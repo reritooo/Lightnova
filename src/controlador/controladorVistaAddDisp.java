@@ -182,6 +182,7 @@ public ObservableList<String> Lista;
     }
 
     private void cerrarVentana(ActionEvent event) {
+    	cargarListaAreas();
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
         stage.close();
