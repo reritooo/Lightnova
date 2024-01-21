@@ -32,17 +32,6 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML 
     public ListView<String> dispositivosLista;
 
-    @FXML
-    private JFXButton shutdownButton;
-
-    @FXML
-    private JFXButton lowModeButton;
-
-    @FXML
-    private JFXButton addDispButton;
-
-    @FXML
-    private JFXButton addAreaButton;
 
     @FXML
     private JFXButton masOpcionesButton;
