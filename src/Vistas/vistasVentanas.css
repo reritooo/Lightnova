@@ -4,10 +4,15 @@
 
 .textHeader{
 	-fx-text-fill: #071013;
-	-fx-font-size: 20px;
+	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 }
 
+.textHeader2{
+	-fx-text-fill: #071013;
+	-fx-font-size: 25px;
+	-fx-font-weight: bold;
+}
 
 
 .styleheader{

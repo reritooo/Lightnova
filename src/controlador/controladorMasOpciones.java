@@ -6,6 +6,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 
+
+
 public class controladorMasOpciones {
 
     @FXML
@@ -15,30 +17,29 @@ public class controladorMasOpciones {
     private JFXButton mostrarAreasButton;
 
     @FXML
-    private JFXButton mostrarConsumoButton;
+    private JFXButton bajoConsumoButton;
     
-    private Stage stage;
+	private Stage stage;
+	
+	public void setStage(Stage stage) {
+	    this.stage = stage;
+	}
 
-    public void setStage(Stage stage) {
-        this.stage = stage;
+    @FXML
+    void activarBajoConsumo(ActionEvent event) {
+
     }
 
     @FXML
-    void mostrarAreas(ActionEvent event) {
-      	 Stage stage = (Stage) mostrarAreasButton.getScene().getWindow();
-         stage.close();
+    void mostrarPantallaDisp(ActionEvent event) {
+
     }
 
     @FXML
-    void mostrarConsumo(ActionEvent event) {
-      	 Stage stage = (Stage) mostrarConsumoButton.getScene().getWindow();
-         stage.close();
-    }
+    void mostrarPantallaDispositivos(ActionEvent event) {
 
-    @FXML
-    void mostrarDispositivos(ActionEvent event) {
-      	 Stage stage = (Stage) mostrarDispostivosButton.getScene().getWindow();
-         stage.close();
     }
 
 }
+
+

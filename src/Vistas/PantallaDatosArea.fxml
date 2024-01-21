@@ -4,7 +4,6 @@
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -20,59 +19,15 @@
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="485.0" minHeight="10.0" prefHeight="375.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES" />
             </rowConstraints>
 
             <children>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="Datos Área" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                    <GridPane.margin>
-                        <Insets right="50.0" />
-                    </GridPane.margin>
-                </Text>
-
-                <!-- Otros nodos y etiquetas aquí -->
-
-                <GridPane prefHeight="342.0" prefWidth="750.0" GridPane.rowIndex="1">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                    <children>
-                        <Label styleClass="textHeader" text="Nombre:" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" />
-                        <Label styleClass="textHeader" text="Propietario:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-                        <Label styleClass="textHeader" text="Nº. Dispositivos" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                        <Label styleClass="textHeader" text="Consumo Medio:" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
-                        <Label fx:id="labelNombreArea" GridPane.columnIndex="1">
-                            <GridPane.margin>
-                                <Insets left="10.0" />
-                            </GridPane.margin>
-                        </Label>
-                        <Label fx:id="labelPropietarioArea" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                            <GridPane.margin>
-                                <Insets left="10.0" />
-                            </GridPane.margin>
-                        </Label>
-                        <Label fx:id="labelNumDispArea" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                            <GridPane.margin>
-                                <Insets left="10.0" />
-                            </GridPane.margin>
-                        </Label>
-                        <Label fx:id="labelConsumoArea" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                            <GridPane.margin>
-                                <Insets left="10.0" />
-                            </GridPane.margin>
-                        </Label>
-                    </children>
-                </GridPane>
 
                 <BarChart fx:id="graficoAreaConsumo" GridPane.rowIndex="2">
                     <xAxis>
@@ -83,7 +38,7 @@
                     </yAxis>
                 </BarChart>
 
-                <BarChart fx:id="graficoAreaTmp" GridPane.rowIndex="3">
+                <BarChart fx:id="graficoAreaTmp" GridPane.rowIndex="4">
                     <xAxis>
                         <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
                     </xAxis>
@@ -92,7 +47,7 @@
                     </yAxis>
                 </BarChart>
 
-                <BarChart fx:id="graficoAreaAire" GridPane.rowIndex="4">
+                <BarChart fx:id="graficoAreaAire" GridPane.rowIndex="6">
                     <xAxis>
                         <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
                     </xAxis>
@@ -100,6 +55,14 @@
                         <NumberAxis side="LEFT" tickLabelFill="WHITE" />
                     </yAxis>
                 </BarChart>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CONSUMO" textAlignment="CENTER" wrappingWidth="123.6708984375" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="TEMPERATURA" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CALIDAD DEL AIRE" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader2" text="DATOS ÁREAS" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets top="10.0" />
+               </GridPane.margin>
+            </Text>
             </children>
         </GridPane>
     </children>

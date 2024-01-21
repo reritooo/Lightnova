@@ -29,9 +29,9 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <JFXButton fx:id="mostrarDispostivosButton" text="MOSTRAR DISPOSITIVOS" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                  <JFXButton fx:id="mostrarAreasButton" text="MOSTRAR ÁREAS" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-                  <JFXButton fx:id="mostrarConsumoButton" text="MOSTRAR CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="mostrarDispostivosButton" onAction="#mostrarPantallaDispositivos" text="MOSTRAR DISPOSITIVOS" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="mostrarAreasButton" onAction="#mostrarPantallaDisp" text="MOSTRAR ÁREAS" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="bajoConsumoButton" onAction="#activarBajoConsumo" text="BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
          </children>
