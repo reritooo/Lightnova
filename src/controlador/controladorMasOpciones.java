@@ -16,6 +16,12 @@ public class controladorMasOpciones {
 
     @FXML
     private JFXButton mostrarConsumoButton;
+    
+    private Stage stage;
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
 
     @FXML
     void mostrarAreas(ActionEvent event) {

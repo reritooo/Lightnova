@@ -21,12 +21,12 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
-import pojo.Dispositivo;
 
 public class controladorVistaPrincipal implements Initializable {
 
@@ -78,17 +78,6 @@ public class controladorVistaPrincipal implements Initializable {
 		//Generamos las vistas de la listas con el inicializador
 		//setListaDisp();
 		setListaAreas();
-		//datosGrafico();
-		/*
-		dispositivosLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-		    if (newValue != null) {
-		        // Abre la nueva ventana cuando se selecciona un elemento
-		        openDisp(newValue);
-		        // No limpiar la selección del ListView aqui
-		    }
-		});
-		*/
-		
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento
@@ -96,50 +85,9 @@ public class controladorVistaPrincipal implements Initializable {
 		        // No limpiar la selección del ListView aqui
 		    }
 		});
-		
-		//XYChart.Series series1 = new XYChart.Series<>();
-		/*
-		series1.setName("2003");
-		series1.getData().add(new XYChart.Data<>("Austria", 2323));
-		series1.getData().add(new XYChart.Data<>("Espania", 7777));
-		series1.getData().add(new XYChart.Data<>("USA", 6969));
-		series1.getData().add(new XYChart.Data<>("UK", 5000));
-		series1.getData().add(new XYChart.Data<>("La", 5000));
-		series1.getData().add(new XYChart.Data<>("Madrid", 5000));
-		series1.getData().add(new XYChart.Data<>("Alcorcon", 5000));
-		*/
-		//graficoAreas.getData().addAll(series1);
-	}
-	/*
-	public void datosGrafico() {
-    	graficoAreas.getData().clear();
-		
-		XYChart.Series series1 = new XYChart.Series<>();
-		XYChart.Series series2 = new XYChart.Series<>();
-		series1.setName("Áreas");
-		series2.setName("Nº. Dispositivos");
-		
-		try (Reader reader = new FileReader("Areas.json")) {
-            Gson gson = new Gson();
-            Areas[] areas = gson.fromJson(reader, Areas[].class);
 
-            for (Areas area : areas) {
-            	series1.getData().add(new XYChart.Data<>(area.getNombre(), area.getConsumoMedio()));
-            	series2.getData().add(new XYChart.Data<>(area.getNombre(), area.getNumeroElementos()));
-            }
-            graficoAreas.getData().addAll(series1,series2);
-            return;
-
-            // Si llegamos aquí, significa que no se encontró el dispositivo
-           
-        } catch (IOException e) {
-        	
-            e.printStackTrace();
-        }
 	}
-	
-	*/
-	
+
 	
     @FXML
     void addArea(ActionEvent event) {
@@ -262,23 +210,63 @@ public class controladorVistaPrincipal implements Initializable {
 	        e.printStackTrace();
 	    }
 	}
-	/*
+	
     @FXML
     void cerrarSesion(ActionEvent event) {
+        try {
+            // Obtén el MenuItem que desencadenó el evento
+            MenuItem menuItem = (MenuItem) event.getSource();
+
+            // Obtén el Node que contiene el MenuItem
+            Node node = menuItem.getParentPopup().getOwnerNode();
+
+            // Obtén la escena desde el Node
+            Scene scene = node.getScene();
+
+            // Obtén el Stage desde la Scene
+            Stage primaryStage = (Stage) scene.getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasOpciones.fxml"));
+
+            controladorMasOpciones control = new controladorMasOpciones();
+            
+            control.setStage(primaryStage);
+            loader.setController(control);
+
+            Parent root = loader.load();
+            
+            Stage nuevaStage = new Stage();
+            nuevaStage.setScene(new Scene(root));
+            nuevaStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+	}
+    	
+	
+
+    @FXML
+    void masOpciones(ActionEvent event) {
     	try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasOpciones.fxml"));
 			
-			LoginControlador control = new LoginControlador();
+			controladorMasOpciones control = new controladorMasOpciones();
 			
+			control.setStage(primaryStage);
 			loader.setController(control);
 
 			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
 			
-			stage.setScene(new Scene(root));
-			stage.show();
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
-	}
-    */																																																				
+    }
 }
