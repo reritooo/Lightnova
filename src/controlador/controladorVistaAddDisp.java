@@ -73,19 +73,22 @@ public class controladorVistaAddDisp implements Initializable {
     	//Obtener los valores de los campos de texto
 		String nombre = inputNombreDisp.getText();
 		String propietario = inputOwnerName.getText();
-		String consumo = inputConsumo.getText();		
+		String consumotext = inputConsumo.getText();		
 		String seleccionArea = selectArea.getValue();
-        
+        Boolean encendido = true;
 		//Comprueba si los parametros tienen contenido
-		if(nombre.isEmpty() || propietario.isEmpty() || seleccionArea == null || consumo.isEmpty()) {
+		if(nombre.isEmpty() || propietario.isEmpty() || seleccionArea == null || consumotext.isEmpty()) {
 			labelAddDisp.setText("Debe rellenar todos los parametros");
 		}else{
+			
+			Double consumo = Double.parseDouble(consumotext);
 			
 			Dispositivo dispositivo = new Dispositivo();
 			dispositivo.setNombre(nombre);
 			dispositivo.setPropietario(propietario);
 			dispositivo.setArea(seleccionArea);
 			dispositivo.setConsumo(consumo);
+			dispositivo.setEncendido(encendido);
 			
 			Gson gson = new GsonBuilder().setPrettyPrinting().create();
 			JsonArray jsonArray = new JsonArray();
@@ -112,6 +115,7 @@ public class controladorVistaAddDisp implements Initializable {
 		jsonObject.addProperty("propietario", dispositivo.getPropietario());
 		jsonObject.addProperty("area", dispositivo.getArea());
 		jsonObject.addProperty("consumo", dispositivo.getConsumo());
+		jsonObject.addProperty("encendido", encendido);
 		
 		
 		//Añadimos el objeto al JsonArray
@@ -155,7 +159,6 @@ public class controladorVistaAddDisp implements Initializable {
 		// TODO Auto-generated method stub
 		ListaAreas();
 	}
-
 
 }
 

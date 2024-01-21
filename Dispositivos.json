@@ -12,21 +12,10 @@
     "consumo": "12.0"
   },
   {
-    "nombre": "Alexa",
-    "propietario": "Matias",
-    "area": "Area 1",
-    "consumo": "20.0"
-  },
-  {
-    "nombre": "Alexa Salon",
-    "propietario": "Maria",
-    "area": "Area 1",
-    "consumo": "12.5"
-  },
-  {
-    "nombre": "Bombilla Sotano",
+    "nombre": "Bombilla1",
     "propietario": "Diego",
-    "area": "Area 4",
-    "consumo": "12.0"
+    "area": "Area 1",
+    "consumo": 50.0,
+    "encendido": true
   }
 ]

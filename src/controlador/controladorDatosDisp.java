@@ -67,7 +67,7 @@ public class controladorDatosDisp {
     	labelNombreDisp.setText(dispositivo.getNombre());
     	labelPropietarioDisp.setText(dispositivo.getPropietario());
     	labelAreaDisp.setText(dispositivo.getArea());
-    	labelConsumoDisp.setText(dispositivo.getConsumo());
+    	labelConsumoDisp.setText(String.valueOf(dispositivo.getConsumo()));
     }
     
 	public void initData(String selectedItem) {
