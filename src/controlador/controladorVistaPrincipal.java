@@ -132,6 +132,8 @@ public class controladorVistaPrincipal implements Initializable {
 	}
 	
 	*/
+	
+	
     @FXML
     void addArea(ActionEvent event) {
     	try {
@@ -187,75 +189,14 @@ public class controladorVistaPrincipal implements Initializable {
     	}
     }
     
-    /*
-    @FXML
-    void masOpciones(ActionEvent event) {
-    	try {
-    		FXMLLoader loaderMasInfo = new FXMLLoader(getClass().getResource("/Vistas/PantallaMasOpciones.fxml"));
-    		
-    		controladorMasOpciones controladorMasInfo = new controladorMasOpciones();
-    		loaderMasInfo.setController(controladorMasInfo);
-    		
-    		Parent vistaMasInfo = loaderMasInfo.load();
-    		
-    		
-    		Stage stageMasInfo = new Stage();
-    		
-    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
-    		
-    		stageMasInfo.initModality(Modality.WINDOW_MODAL);
-    		stageMasInfo.initOwner(((Node)(event.getSource())).getScene().getWindow());
-    		
-    		stageMasInfo.setScene(new Scene(vistaMasInfo));
-    		stageMasInfo.show();
-    		
-    	}catch(Exception e) {
-    		e.printStackTrace();
-    	}
-
-    }
-    */
-
     
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
-
-    
-    
-    
     void updateView(ActionEvent event) {
     	setListaAreas();
     	//setListaDisp();	
     	//datosGrafico();
     }
     
-	//Metodo para agregar elementos a la ListView de Dispositivos
-    public void setListaDisp() {
-    	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
-    	
-    	try(Reader reader = new FileReader("Dispositivos.json")){
-    		Gson gson = new Gson();
-    		Type tipoListaDispositivos = new TypeToken<Vector<Dispositivo>>(){}.getType();
-    		dispositivos = gson.fromJson(reader, tipoListaDispositivos);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresDisp = FXCollections.observableArrayList();
-    	for (Dispositivo dispositivo: dispositivos) {
-    		nombresDisp.add(dispositivo.getNombre());
-    	}
-    	//Actualizamos el ListView
-    	updateListaDisp(nombresDisp);
-    }
-    
-    public void updateListaDisp(ObservableList<String> items) {    
-    	dispositivosLista.setItems(items); 
-    	dispositivosLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
-
-
-    }
-
     
     //Metodo para agregar elementos a la ListView de Areas
     public void setListaAreas() {
@@ -283,39 +224,6 @@ public class controladorVistaPrincipal implements Initializable {
     	areasLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
     }
     
-    
-    
-	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewDisp
-	private void openDisp(String selectedItem) {
-		try {
-
-	        // Verifica que el valor no sea nulo antes de intentar abrir la ventana
-	        if (selectedItem != null && !selectedItem.isEmpty()) {
-	            FXMLLoader loaderActualizarApp = new FXMLLoader(
-	                    getClass().getResource("/Vistas/PantallaDatosDisp.fxml"));
-
-	            controladorDatosDisp controladorActualizarApp = new controladorDatosDisp();
-	            loaderActualizarApp.setController(controladorActualizarApp);
-
-	            Parent vistaActualizarApp = loaderActualizarApp.load();
-
-	            Stage stageActualizarApp = new Stage();
-
-	            // Iniciamos la modalidad para evitar sobrecarga de pantallas
-	            stageActualizarApp.initModality(Modality.WINDOW_MODAL);
-
-	            // Obtén el Stage a través del nodo principal de la escena
-	            Stage primaryStage = (Stage) dispositivosLista.getScene().getWindow();
-	            stageActualizarApp.initOwner(primaryStage);
-
-	            stageActualizarApp.setScene(new Scene(vistaActualizarApp));
-	            stageActualizarApp.show();
-	            controladorActualizarApp.buscarDispositivo(selectedItem);
-	        }
-	    } catch (Exception e) {
-	        e.printStackTrace();
-	    }
-    }
 	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewArea
 	private void openArea(String selectedItem) {
 		try {
@@ -347,7 +255,7 @@ public class controladorVistaPrincipal implements Initializable {
 	        e.printStackTrace();
 	    }
 	}
-	
+	/*
     @FXML
     void cerrarSesion(ActionEvent event) {
     	try {
@@ -365,5 +273,5 @@ public class controladorVistaPrincipal implements Initializable {
 			e.printStackTrace();
 		}
 	}
-    																																																				
+    */																																																				
 }

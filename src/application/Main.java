@@ -1,5 +1,6 @@
 package application;
 import controlador.LoginControlador;
+import controlador.controladorVistaPrincipal;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
@@ -11,9 +12,9 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaUsuario.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
 			
-			LoginControlador control = new LoginControlador();
+			controladorVistaPrincipal control = new controladorVistaPrincipal();
 			
 			loader.setController(control);
 
