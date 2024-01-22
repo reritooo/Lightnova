@@ -31,6 +31,9 @@ public class controladorVistaAddDisp implements Initializable {
     @FXML private Label labelAddDisp;
 
     private Stage stage;
+    
+    CasaControlador controladorCasa = new CasaControlador();
+    
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -105,6 +108,8 @@ public ObservableList<String> Lista;
             Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
             guardarDispositivo(dispositivo);
             actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
+            
+            
             cerrarVentana(event);
         } catch (NumberFormatException e) {
             labelAddDisp.setText("Error en el formato del número: " + e.getMessage());
@@ -201,4 +206,30 @@ public ObservableList<String> Lista;
             labelAddDisp.setText("Error al cargar las áreas: " + e.getMessage());
         }
     }
+    
+    
+    //Funciones para actualizar las lista de ListView Dispositivos
+    /*
+    
+    public void setLista() {
+    	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
+    	
+    	try(Reader reader2 = new FileReader("Dispositivos.json")){
+    		Gson gson2 = new Gson();
+    		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
+    		dispositivos = gson2.fromJson(reader2, tipoListaAreas);
+    	}catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
+    	for (Dispositivo dispositivo: dispositivos) {
+    		nombresDisp.add(dispositivo.getNombre());
+    	}
+    	
+    	
+    }
+    */
+    
 }

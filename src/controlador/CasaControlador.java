@@ -88,7 +88,6 @@ public class CasaControlador implements Initializable{
     		Stage stageAddDisp = new Stage();
     		
     		
-    		
     		stageAddDisp.initModality(Modality.WINDOW_MODAL);
     		stageAddDisp.initOwner(((Node)(event.getSource())).getScene().getWindow());
     		
@@ -98,6 +97,7 @@ public class CasaControlador implements Initializable{
     	}catch(Exception e) {
     		e.printStackTrace();
     }
+    	
     	
 }
     
@@ -111,9 +111,7 @@ public class CasaControlador implements Initializable{
     		loaderAddDisp.setController(controladorAddDisp);
     		
     		Parent vistaAddDisp = loaderAddDisp.load();
-    		
-    		ListaDisp2 = controladorAddDisp.updateList();
-    		updateListasDisp(ListaDisp2);
+
     		
     		
     		Stage stageAddDisp = new Stage();
@@ -124,11 +122,18 @@ public class CasaControlador implements Initializable{
     		stageAddDisp.initOwner(((Node)(event.getSource())).getScene().getWindow());
     		
     		stageAddDisp.setScene(new Scene(vistaAddDisp));
+    		
+    		
     		stageAddDisp.show();
+    		
+    		ListaDisp2 = controladorAddDisp.updateList();
+    		updateListasDisp(ListaDisp2);
     		
     	}catch(Exception e) {
     		e.printStackTrace();
     	}
+    	
+    	
     }
     
     
@@ -144,6 +149,7 @@ public class CasaControlador implements Initializable{
     
     }
     
+    //Funcion que settea las listas en la ventana de CrearcasaGUI
     public void setListas() {
     	Vector<Areas> areas = new Vector<Areas>();
     	
@@ -163,10 +169,10 @@ public class CasaControlador implements Initializable{
     	
     	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
     	
-    	try(Reader reader2 = new FileReader("Areas.json")){
+    	try(Reader reader2 = new FileReader("Dispositivos.json")){
     		Gson gson2 = new Gson();
     		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
-    		areas = gson2.fromJson(reader2, tipoListaAreas);
+    		dispositivos = gson2.fromJson(reader2, tipoListaAreas);
     	}catch (IOException e) {
     		e.printStackTrace();
     	}
