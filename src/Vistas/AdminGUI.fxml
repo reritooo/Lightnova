@@ -114,7 +114,7 @@
                           <menus>
                             <Menu mnemonicParsing="false" text="Menu">
                               <items>
-                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" text="Cerrar Sesion" />
+                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesion" />
                                     <MenuItem mnemonicParsing="false" text="Ajustes" />
                               </items>
                             </Menu>

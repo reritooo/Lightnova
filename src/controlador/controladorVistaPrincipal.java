@@ -73,6 +73,8 @@ public class controladorVistaPrincipal implements Initializable {
     }
     
 
+
+
     @FXML
     void apagarSistema(ActionEvent event) {
     	try {
