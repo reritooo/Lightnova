@@ -19,9 +19,11 @@ public class controladorMasOpciones {
 
     @FXML
     private JFXButton mostrarAreasButton;
-
+    
     @FXML
-    private JFXButton bajoConsumoButton;
+    private JFXButton volverButton;
+
+
     
 	private Stage stage;
 	
@@ -30,6 +32,10 @@ public class controladorMasOpciones {
 	}
 	
 
+    @FXML
+    void cargarPantallaUsuario(ActionEvent event) {
+    	cerrarVentana(event);
+    }
 
     @FXML
     void mostrarPantallaDispositivos(ActionEvent event) {
@@ -79,6 +85,12 @@ public class controladorMasOpciones {
 		}
     }
     
+    //Funcion Para cerrar ventana
+    private void cerrarVentana(ActionEvent event) {
+        Node source = (Node) event.getSource();
+        stage = (Stage) source.getScene().getWindow();
+        stage.close();
+    }
     
 }
 

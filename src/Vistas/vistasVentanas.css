@@ -14,6 +14,23 @@
 	-fx-font-weight: bold;
 }
 
+.cerrarButton{
+	-fx-background-color:#ad0c28;
+	-fx-background-radius: 30 30 30 30;
+	-fx-text-fill: #071013;
+	-fx-font-size: 13px;
+	-fx-font-weight: bold;
+}
+
+.cerrarButton:hover{
+	-fx-background-color: #600616;
+	-fx-background-radius: 30 30 30 30;
+}
+
+.cerrarButton:pressed{
+	-fx-background-color: #39030d;
+	-fx-background-radius: 30 30 30 30;
+}
 
 .styleheader{
 	-fx-background-color: #DCF2F1;
