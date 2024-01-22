@@ -8,13 +8,12 @@ public class Usuario {
 	private String usuario;
 	private String password;
 	private String email;
-	private Casa casa;
+	private List<Casa> casa;
 	
-	
-	public Casa getCasa() {
+	public List<Casa> getCasa() {
 		return casa;
 	}
-	public void setCasa(Casa casa) {
+	public void setCasa(List<Casa> casa) {
 		this.casa = casa;
 	}
 	public String getNombre() {
