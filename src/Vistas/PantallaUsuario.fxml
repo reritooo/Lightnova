@@ -50,22 +50,17 @@
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <JFXButton fx:id="shutdownButton" onAction="#apagarSistema" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                    <JFXButton fx:id="shutdownButton" alignment="CENTER" onAction="#apagarSistema" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ACTUALIZAR TEMPERATURA" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="lowModeButton" onAction="#activarBajoConsumo" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                    <JFXButton fx:id="lowModeButton" alignment="CENTER" onAction="#activarBajoConsumo" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="CERRAR SESIÓN" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="masOpcionesButton" onAction="#masOpciones" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS OPCIONES" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
-                                       <GridPane.margin>
-                                          <Insets bottom="60.0" top="60.0" />
-                                       </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="agregarInq" onAction="#agregarInquilino" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="bpton" GridPane.rowIndex="1" />
+                                    <JFXButton fx:id="agregarInq" onAction="#agregarInquilino" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ATRÁS" GridPane.rowIndex="1" />
                                  </children>
                               </GridPane>
                            </children>
