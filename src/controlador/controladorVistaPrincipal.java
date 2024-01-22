@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Vector;
 
@@ -15,19 +17,23 @@ import com.jfoenix.controls.JFXButton;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
+import pojo.Casa;
+import pojo.Dispositivo;
+import pojo.Usuario;
 
 public class controladorVistaPrincipal implements Initializable {
 
@@ -51,6 +57,135 @@ public class controladorVistaPrincipal implements Initializable {
     private Label lblUsuario;
     
     @FXML
+    private JFXButton agregarInq;
+    
+    String nombreInquilino;
+    
+    public String getNombreInquilino() {
+		return nombreInquilino;
+	}
+
+	public void setNombreInquilino(String nombreInquilino) {
+		this.nombreInquilino = nombreInquilino;
+	}
+
+	@FXML
+    private Menu menuBar;
+    
+    private List<MenuItem> inquilinosMenu = new ArrayList<>();
+ 
+    
+    private Usuario usuario;
+    
+    public List<Casa> casas = new ArrayList<>() ;
+
+	public List<Casa> getCasas() {
+		return casas;
+	}
+
+	public void setCasas(List<Casa> casas) {
+		this.casas = casas;
+	}
+
+	public List<Areas> getAreas() {
+		return areas;
+	}
+
+	public void setAreas(List<Areas> areas) {
+		this.areas = areas;
+	}
+
+	public List<Dispositivo> getDispositivos() {
+		return dispositivos;
+	}
+
+	public void setDispositivos(List<Dispositivo> dispositivos) {
+		this.dispositivos = dispositivos;
+	}
+
+	controladorAddInq controladorInquilino = new controladorAddInq();
+
+	public List<Areas> areas = new ArrayList<>();
+    
+    public List<Dispositivo> dispositivos = new ArrayList<>();
+    
+    //Funcion q van a realizar los nuevos Itemhandler
+    EventHandler<ActionEvent> menuItemHandler = new EventHandler<ActionEvent>() {
+        @Override
+        public void handle(ActionEvent event) {
+            // Acción a realizar cuando se pulsa cualquier MenuItem
+            System.out.println("¡Se hizo clic en un MenuItem!");
+        }
+    };
+    
+    public void setInquilino() {
+		 MenuItem nuevoItem = new MenuItem(getNombreInquilino());
+    	
+    	nuevoItem.setId("inquilino" + inquilinosMenu.size() );
+    	
+    	nuevoItem.setOnAction(menuItemHandler);
+    	
+    	inquilinosMenu.add(nuevoItem);
+    	menuBar.getItems().add(nuevoItem);
+    }
+    
+    
+    //Funcion boton para MenuBar
+    @FXML
+    void agregarInquilino(ActionEvent event) {
+
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaFormularioInq.fxml"));
+			
+			controladorAddInq control = new controladorAddInq();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+			
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+    	
+    	setInquilino();
+
+    	
+
+    	
+    	/*
+    	MenuItem nuevoItem = new MenuItem("Prueba");
+    	//agregarInq.setOnAction((EventHandler<ActionEvent>) event); 
+    	
+    	nuevoItem.setId("inquilino" + inquilinosMenu.size() );
+    	
+    	nuevoItem.setOnAction(menuItemHandler);
+    	
+    	inquilinosMenu.add(nuevoItem);
+    	menuBar.getItems().add(nuevoItem);
+    	*/
+    }
+    
+    
+
+    
+    //Funcion MenuBar
+    @FXML
+    void addInquilino(ActionEvent event) {
+    	
+    }
+    
+    
+    
+    @FXML
    // private BarChart<?, ?> graficoAreas;
     
     private Stage stage;
@@ -63,18 +198,55 @@ public class controladorVistaPrincipal implements Initializable {
         return stage;
     }
     
-    private JsonObject datosUsuario;
+    //Setter y Getter de Usuario
+    public Usuario getUsuario() {
+		return usuario;
+	}
 
+	public void setUsuario(Usuario usuario) {
+		this.usuario = usuario;
+	}
+
+
+
+	private JsonObject datosUsuario;
+    
+    
+    //IMPORTANTE FUNCION PARA LEER EL EMAILs
     public void setDatosUsuario(JsonObject datosUsuario) {
         this.datosUsuario = datosUsuario;
         // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
         String nombreUsuario = datosUsuario.get("usuario").getAsString();
-        lblUsuario.setText("¡Bienvenido " + nombreUsuario + "!");
+        lblUsuario.setText("¡Bienvenido Propietario: " + nombreUsuario + "!");
+        
+        String jsonString = datosUsuario.toString();
+        Gson gson = new Gson();
+        
+        
+        usuario = gson.fromJson(jsonString, Usuario.class);  
+        
+        casas = usuario.getCasa();        
+
+        // Recorrer la lista de Casas
+        for (Casa casa : casas) {
+            // Obtener la lista de Areas de cada Casa
+            List<Areas> areas = casa.getAreas();
+            
+            // Agregar las Areas a la lista general de Areas
+            areas.addAll(areas);
+
+            // Recorrer la lista de Areas
+            for (Areas area : areas) {
+                // Obtener la lista de Disp de cada Area
+                List<Dispositivo> disp = area.getDispositivo();
+
+                // Agregar los Disp a la lista general de Disp
+                dispositivos.addAll(disp);
+            }
+        }
+        
     }
     
-
-
-
     @FXML
     void apagarSistema(ActionEvent event) {
     	try {
@@ -141,6 +313,8 @@ public class controladorVistaPrincipal implements Initializable {
 		});
 
 	}
+	
+		
 
 	
     @FXML
