@@ -187,6 +187,7 @@ public class CasaControlador implements Initializable{
     	updateListasDisp(items2);
     }
     
+    @FXML
     void addCasa(ActionEvent event) {
         String email = EditTextEmailCasa.getText();
         String nombreCasa = EditTextNombreCasa.getText();
@@ -197,7 +198,8 @@ public class CasaControlador implements Initializable{
 
         Usuario usuario = new Usuario();
         usuario.setEmail(email);
-        usuario.setCasa(casa); // Ahora esto debería funcionar correctamente
+        usuario.setCasa(casa);
+   
 
         guardarUsuario(usuario);
         limpiarArchivos();
