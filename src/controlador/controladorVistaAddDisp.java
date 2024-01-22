@@ -70,28 +70,48 @@ public ObservableList<String> Lista;
         String temperaturaText = inputTemperatura.getText();
         String calidadText = inputCalidad.getText();
 
-        if(nombre.isEmpty() || consumoText.isEmpty() || seleccionArea == null ||
-           temperaturaText.isEmpty() || calidadText.isEmpty()) {
-            labelAddDisp.setText("Debe rellenar todos los parametros");
+        if (nombre.isEmpty() || seleccionArea == null || calidadText.isEmpty()) {
+            labelAddDisp.setText("Debe rellenar todos los parámetros");
             return;
         }
 
-        try {
-            double consumo = Double.parseDouble(consumoText);
-            double temperatura = Double.parseDouble(temperaturaText);
-            double calidad = Double.parseDouble(calidadText);
-            
-            Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
-            guardarDispositivo(dispositivo);
-            actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
-            
-            
-            cerrarVentana(event);
-        } catch (NumberFormatException e) {
-            labelAddDisp.setText("Error en el formato del número: " + e.getMessage());
-        }
-    }
+        double consumo = 0.0;
+        double temperatura = 0.0;
+        double calidad = 0.0;
 
+        if (!consumoText.isEmpty()) {
+            try {
+                consumo = Double.parseDouble(consumoText);
+            } catch (NumberFormatException e) {
+                labelAddDisp.setText("Error en el formato del número en consumo: " + e.getMessage());
+                return;
+            }
+        }
+
+        if (!temperaturaText.isEmpty()) {
+            try {
+                temperatura = Double.parseDouble(temperaturaText);
+            } catch (NumberFormatException e) {
+                labelAddDisp.setText("Error en el formato del número en temperatura: " + e.getMessage());
+                return;
+            }
+        }
+
+        if (!calidadText.isEmpty()) {
+            try {
+                calidad = Double.parseDouble(calidadText);
+            } catch (NumberFormatException e) {
+                labelAddDisp.setText("Error en el formato del número en calidad del aire: " + e.getMessage());
+                return;
+            }
+        }
+
+        Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
+        guardarDispositivo(dispositivo);
+        actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
+
+        cerrarVentana(event);
+    }
     private void guardarDispositivo(Dispositivo dispositivo) {
         JsonArray jsonArray;
         try (Reader reader = new FileReader("Dispositivos.json")) {
