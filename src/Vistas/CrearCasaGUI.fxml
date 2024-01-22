@@ -63,7 +63,7 @@
                            </GridPane.margin>
                         </JFXTextField>
                         <JFXButton fx:id="BtnAñadirCasa" onAction="#addCasa" text="Añadir Casa" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                        <JFXButton fx:id="BtnSalirCasa" text="Salir" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+                        <JFXButton fx:id="BtnSalirCasa" onAction="#VolverPantallaAdmin" text="Salir" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
                         <JFXButton fx:id="BtnAñadirArea" onAction="#addAreas" text="Añadir Area" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
                         <JFXButton fx:id="BtnAñadirDispositivo" onAction="#addDispositivos" text="Añadir dispositivo" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
                      </children>

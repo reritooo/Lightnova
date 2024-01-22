@@ -30,6 +30,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
@@ -349,6 +350,23 @@ public class CasaControlador implements Initializable{
         // Actualizar los ListView
         ListaAreas.setItems(listaVaciaAreas);
         ListaDispositivos.setItems(listaVaciaDispositivos);
+    }
+    
+    @FXML
+    void VolverPantallaAdmin(ActionEvent event) throws IOException {
+    	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
+         AdminControlador controlAdmin = new AdminControlador();
+         loader.setController(controlAdmin);
+         Parent root = loader.load();
+
+         Node source = (Node) event.getSource();
+         stage = (Stage) source.getScene().getWindow();
+         stage.close();
+
+         Stage nuevaStage = new Stage();
+         nuevaStage.setScene(new Scene(root));
+         nuevaStage.show();
+         controlAdmin.setStage(nuevaStage);
     }
 
 
