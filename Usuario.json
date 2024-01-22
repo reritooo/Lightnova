@@ -1,6 +1,9 @@
-{
-  "email": "pedraza@gmail.com",
-  "casa": {
-    "nombre": "casa"
+[
+  {
+    "nombre": "Jorge",
+    "apellido": "Garcia",
+    "usuario": "Pedraza",
+    "password": "123456",
+    "email": "pedraza@gmail.com"
   }
-}
+]
