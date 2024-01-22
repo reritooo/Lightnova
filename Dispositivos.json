@@ -1,0 +1,10 @@
+[
+  {
+    "nombre": "TermosTatoSalon",
+    "area": "Salon",
+    "consumo": 10.0,
+    "temperatura": 0.0,
+    "calidadAire": 0.0,
+    "encendido": true
+  }
+]

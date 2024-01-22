@@ -48,7 +48,7 @@ public class controladorVistaAddArea {
         this.stage = stage;
     }
 
-    @FXML
+    @FXML	
     public ObservableList<String> updateList() {
         Vector<Areas> areas = new Vector<Areas>();
 

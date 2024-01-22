@@ -217,6 +217,9 @@ public class controladorVistaPrincipal implements Initializable {
     		e.printStackTrace();
     	}
     	
+    	if (areas == null) {
+            areas = new Vector<Areas>(); // Inicializa 'areas' como una lista vacía si es null
+        }
     	//Creamos una lista apartir de la lista de Dispositivos
     	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
     	for (Areas area: areas) {
