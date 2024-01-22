@@ -48,30 +48,6 @@ public ObservableList<String> Lista;
         this.controladorPrincipal = controladorPrincipal;
     }
 
-	
-
-    public ObservableList<String> updateList() throws IOException {
-		
-		Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
-		
-    	try(Reader reader = new FileReader("Dispositivos.json")){
-    		Gson gson2 = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
-    		dispositivos = gson2.fromJson(reader, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
-    	for (Dispositivo dispositivo: dispositivos) {
-    		nombresDisp.add(dispositivo.getNombre());
-    	}
-    	//Devolvemos el ObservableList
-    	Lista = nombresDisp;
-    	return Lista;	
-	}
-
     public void ListaAreas() {
         Vector<Dispositivo> dispositivos;
         try (Reader reader = new FileReader("Dispositivos.json")) {
@@ -194,42 +170,38 @@ public ObservableList<String> Lista;
     }
 
     public void cargarListaAreas() {
-        Vector<Areas> areas;
+        selectArea.getItems().clear(); // Limpiar lista actual
         try (Reader reader = new FileReader("Areas.json")) {
             Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
-            areas = new Gson().fromJson(reader, tipoListaAreas);
-            selectArea.getItems().clear();
-            for (Areas area : areas) {
-                selectArea.getItems().add(area.getNombre());
+            Vector<Areas> areas = new Gson().fromJson(reader, tipoListaAreas);
+            if (areas != null) {
+                for (Areas area : areas) {
+                    selectArea.getItems().add(area.getNombre());
+                }
+            } else {
+                // Manejar lista de áreas vacía o archivo no existente
+                labelAddDisp.setText("No se encontraron áreas para cargar.");
             }
         } catch (IOException e) {
             labelAddDisp.setText("Error al cargar las áreas: " + e.getMessage());
         }
     }
-    
-    
-    //Funciones para actualizar las lista de ListView Dispositivos
-    /*
-    
-    public void setLista() {
-    	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
-    	
-    	try(Reader reader2 = new FileReader("Dispositivos.json")){
-    		Gson gson2 = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
-    		dispositivos = gson2.fromJson(reader2, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
-    	for (Dispositivo dispositivo: dispositivos) {
-    		nombresDisp.add(dispositivo.getNombre());
-    	}
-    	
-    	
+
+    public ObservableList<String> updateList() {
+        ObservableList<String> nombresDisp = FXCollections.observableArrayList();
+        try(Reader reader = new FileReader("Dispositivos.json")){
+            Type tipoListaDispositivos = new TypeToken<Vector<Dispositivo>>(){}.getType();
+            Vector<Dispositivo> dispositivos = new Gson().fromJson(reader, tipoListaDispositivos);
+            if (dispositivos != null) {
+                for (Dispositivo dispositivo : dispositivos) {
+                    nombresDisp.add(dispositivo.getNombre());
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Lista = nombresDisp;
+        return Lista;
     }
-    */
-    
+
 }

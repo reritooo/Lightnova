@@ -167,6 +167,168 @@
             ]
           }
         ]
+      },
+      {
+        "nombre": "house",
+        "Areas": [
+          {
+            "nombre": "Area 1",
+            "propietario": "Propietario 1",
+            "consumoMedio": 120.5,
+            "calidadAire": 125.5,
+            "temperatura": 18.5,
+            "Dispositivo": [
+              {
+                "nombre": "Bombilla1",
+                "area": "Area 1",
+                "consumo": 50.0,
+                "encendido": true
+              }
+            ]
+          },
+          {
+            "nombre": "Area 2",
+            "propietario": "Propietario 2",
+            "consumoMedio": 90.2,
+            "calidadAire": 500.5,
+            "temperatura": 31.9,
+            "Dispositivo": [
+              {
+                "nombre": "Bombilla",
+                "area": "Area 2",
+                "consumo": 12.0
+              }
+            ]
+          },
+          {
+            "nombre": "Area 3",
+            "propietario": "Propietario 3",
+            "consumoMedio": 150.7,
+            "calidadAire": 25.5,
+            "temperatura": 21.5,
+            "Dispositivo": []
+          },
+          {
+            "nombre": "Area 4",
+            "propietario": "Diego",
+            "consumoMedio": 10.0,
+            "calidadAire": 1.0,
+            "temperatura": 1.0,
+            "Dispositivo": [
+              {
+                "nombre": "Area 4",
+                "area": "Area 4",
+                "consumo": 10.0,
+                "temperatura": 1.0,
+                "calidadaire": 1.0,
+                "encendido": true
+              },
+              {
+                "nombre": "mama",
+                "area": "Area 4",
+                "consumo": 100.0,
+                "encendido": true
+              },
+              {
+                "nombre": "sdadad",
+                "area": "Area 4",
+                "consumo": 100.0,
+                "encendido": true
+              },
+              {
+                "nombre": "temro",
+                "area": "Area 4",
+                "consumo": 10.0,
+                "temperatura": 1.0,
+                "encendido": true
+              }
+            ]
+          },
+          {
+            "nombre": "Cuarto",
+            "propietario": "Matias",
+            "consumoMedio": 69.5,
+            "calidadAire": 10.0,
+            "temperatura": 20.5,
+            "Dispositivo": []
+          },
+          {
+            "nombre": "Habitacion",
+            "consumoMedio": 15.0,
+            "calidadAire": 6.0,
+            "temperatura": 15.0,
+            "Dispositivo": [
+              {
+                "nombre": "T",
+                "area": "Habitacion",
+                "consumo": 10.0,
+                "temperatura": 10.0,
+                "calidadaire": 10.0,
+                "encendido": true
+              },
+              {
+                "nombre": "M",
+                "area": "Habitacion",
+                "consumo": 20.0,
+                "temperatura": 20.0,
+                "calidadaire": 2.0,
+                "encendido": true
+              },
+              {
+                "nombre": "T",
+                "area": "Habitacion",
+                "consumo": 10.0,
+                "temperatura": 10.0,
+                "encendido": true
+              },
+              {
+                "nombre": "M",
+                "area": "Habitacion",
+                "consumo": 20.0,
+                "temperatura": 20.0,
+                "encendido": true
+              }
+            ]
+          },
+          {
+            "nombre": "Salon",
+            "consumoMedio": 5.5,
+            "calidadAire": 0.5,
+            "temperatura": 0.5,
+            "Dispositivo": [
+              {
+                "nombre": "Baklai",
+                "area": "Salon",
+                "consumo": 10.0,
+                "temperatura": 0.0,
+                "calidadaire": 0.0,
+                "encendido": true
+              },
+              {
+                "nombre": "a",
+                "area": "Salon",
+                "consumo": 1.0,
+                "temperatura": 1.0,
+                "calidadaire": 1.0,
+                "encendido": true
+              },
+              {
+                "nombre": "Baklai",
+                "area": "Salon",
+                "consumo": 10.0,
+                "temperatura": 0.0,
+                "encendido": true
+              },
+              {
+                "nombre": "a",
+                "area": "Salon",
+                "consumo": 1.0,
+                "temperatura": 1.0,
+                "encendido": true
+              }
+            ]
+          }
+        ]
       }
     ]
   }

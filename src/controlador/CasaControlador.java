@@ -152,42 +152,44 @@ public class CasaControlador implements Initializable{
     
     //Funcion que settea las listas en la ventana de CrearcasaGUI
     public void setListas() {
-    	Vector<Areas> areas = new Vector<Areas>();
-    	
-    	try(Reader reader = new FileReader("Areas.json")){
-    		Gson gson = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
-    		areas = gson.fromJson(reader, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
-    	for (Areas area: areas) {
-    		nombresAreas.add(area.getNombre());
-    	}
-    	
-    	Vector<Dispositivo> dispositivos = new Vector<Dispositivo>();
-    	
-    	try(Reader reader2 = new FileReader("Dispositivos.json")){
-    		Gson gson2 = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Dispositivo>>(){}.getType();
-    		dispositivos = gson2.fromJson(reader2, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
-    	for (Dispositivo dispositivo: dispositivos) {
-    		nombresDisp.add(dispositivo.getNombre());
-    	}
-    	//Actualizamos el ListView
-    	
-    	updateListas(nombresAreas, nombresDisp);
-    	
+        try {
+            cargarYActualizarListasAreas();
+            cargarYActualizarListasDispositivos();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
+    private void cargarYActualizarListasAreas() throws IOException {
+        ObservableList<String> nombresAreas = FXCollections.observableArrayList();
+        try (Reader reader = new FileReader("Areas.json")) {
+            Gson gson = new Gson();
+            Type tipoListaAreas = new TypeToken<Vector<Areas>>() {}.getType();
+            Vector<Areas> areas = gson.fromJson(reader, tipoListaAreas);
+            if (areas != null) {
+                for (Areas area : areas) {
+                    nombresAreas.add(area.getNombre());
+                }
+            }
+        }
+        ListaAreas.setItems(nombresAreas);
+    }
+
+    private void cargarYActualizarListasDispositivos() throws IOException {
+        ObservableList<String> nombresDisp = FXCollections.observableArrayList();
+        try (Reader reader = new FileReader("Dispositivos.json")) {
+            Gson gson = new Gson();
+            Type tipoListaDispositivos = new TypeToken<Vector<Dispositivo>>() {}.getType();
+            Vector<Dispositivo> dispositivos = gson.fromJson(reader, tipoListaDispositivos);
+            if (dispositivos != null) {
+                for (Dispositivo dispositivo : dispositivos) {
+                    nombresDisp.add(dispositivo.getNombre());
+                }
+            }
+        }
+        ListaDispositivos.setItems(nombresDisp);
+    }
+
     
     public void updateListas(ObservableList<String> items1, ObservableList<String> items2) {
     	updateListasAreas(items1);
@@ -333,9 +335,20 @@ public class CasaControlador implements Initializable{
         try {
             new PrintWriter("Areas.json").close();
             new PrintWriter("Dispositivos.json").close();
+            actualizarListViewsDespuesDeLimpiar();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
+    }
+    
+    private void actualizarListViewsDespuesDeLimpiar() {
+        // Crear listas vacías
+        ObservableList<String> listaVaciaAreas = FXCollections.observableArrayList();
+        ObservableList<String> listaVaciaDispositivos = FXCollections.observableArrayList();
+
+        // Actualizar los ListView
+        ListaAreas.setItems(listaVaciaAreas);
+        ListaDispositivos.setItems(listaVaciaDispositivos);
     }
 
 

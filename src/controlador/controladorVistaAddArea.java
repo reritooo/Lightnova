@@ -31,8 +31,14 @@ public class controladorVistaAddArea {
 
     @FXML
     private Label labelAdvise;
-    
+
     private Stage stage;
+
+    private ObservableList<String> Lista; // Inicializa la lista aquí
+
+    public controladorVistaAddArea() {
+        Lista = FXCollections.observableArrayList(); // Inicializa la lista vacía en el constructor
+    }
 
     public Stage getStage() {
         return stage;
@@ -41,73 +47,78 @@ public class controladorVistaAddArea {
     public void setStage(Stage stage) {
         this.stage = stage;
     }
-    
-    public ObservableList<String> Lista;
-	
-   
-	
-	@FXML
-    public ObservableList<String> updateList() throws IOException {
-		
-		Vector<Areas> areas = new Vector<Areas>();
-		
-    	try(Reader reader = new FileReader("Areas.json")){
-    		Gson gson2 = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
-    		areas = gson2.fromJson(reader, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	//Creamos una lista apartir de la lista de Dispositivos
-    	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
-    	for (Areas area2: areas) {
-    		nombresAreas.add(area2.getNombre());
-    	}
-    	//Devolvemos el ObservableList
-    	Lista = nombresAreas;
-    	return Lista;	
-	}
+
+    @FXML
+    public ObservableList<String> updateList() {
+        Vector<Areas> areas = new Vector<Areas>();
+
+        try (Reader reader = new FileReader("Areas.json")) {
+            Gson gson2 = new Gson();
+            Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
+            areas = gson2.fromJson(reader, tipoListaAreas);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Verificar si 'areas' es null
+        if (areas == null) {
+            areas = new Vector<Areas>(); // Inicializa 'areas' como una lista vacía si es null
+        }
+
+        // Creamos una lista a partir de la lista de Áreas
+        ObservableList<String> nombresAreas = FXCollections.observableArrayList();
+        for (Areas area2 : areas) {
+            nombresAreas.add(area2.getNombre());
+        }
+
+        // Devolvemos el ObservableList
+        Lista = nombresAreas;
+        return Lista;
+    }
+
 
     @FXML
     void updateListArea(ActionEvent event) {
         String nombre = inputNombreArea.getText();
 
-        if(nombre.isEmpty()) {
+        if (nombre.isEmpty()) {
             labelAdvise.setText("Debe rellenar correctamente los campos.");
         } else {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             JsonArray jsonArray;
 
-            try {
-                File file = new File("Areas.json");
-                if (file.exists() && file.isFile()) {
-                    jsonArray = gson.fromJson(new FileReader(file), JsonArray.class);
+            // Verificar la existencia del archivo
+            File file = new File("Areas.json");
+            if (file.exists() && file.isFile()) {
+                try (Reader reader = new FileReader(file)) {
+                    jsonArray = gson.fromJson(reader, JsonArray.class);
                     if (jsonArray == null) {
                         jsonArray = new JsonArray();
                     }
-                } else {
-                    jsonArray = new JsonArray();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    labelAdvise.setText("Error al leer el archivo JSON: " + e.getMessage());
+                    return;
                 }
+            } else {
+                jsonArray = new JsonArray();
+            }
 
-                JsonObject jsonObject = new JsonObject();
-                jsonObject.addProperty("nombre", nombre);
-                
-                jsonArray.add(jsonObject);
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("nombre", nombre);
 
-                try (FileWriter fileWriter = new FileWriter("Areas.json")) {
-                    fileWriter.write(gson.toJson(jsonArray));
-                    labelAdvise.setText("Registro exitoso. Archivo JSON guardado.");
+            jsonArray.add(jsonObject);
 
-                    // Cerrar la ventana
-                    Node source = (Node) event.getSource();
-                    stage = (Stage) source.getScene().getWindow();
-                    stage.close();
-                } catch (Exception e) {
-                    labelAdvise.setText("Error al guardar el archivo JSON: " + e.getMessage());
-                }
+            try (FileWriter fileWriter = new FileWriter("Areas.json")) {
+                fileWriter.write(gson.toJson(jsonArray));
+                labelAdvise.setText("Registro exitoso. Archivo JSON guardado.");
+
+                // Cerrar la ventana
+                Node source = (Node) event.getSource();
+                stage = (Stage) source.getScene().getWindow();
+                stage.close();
             } catch (IOException e) {
-                labelAdvise.setText("Error al leer el archivo JSON: " + e.getMessage());
+                labelAdvise.setText("Error al guardar el archivo JSON: " + e.getMessage());
             }
         }
     }
