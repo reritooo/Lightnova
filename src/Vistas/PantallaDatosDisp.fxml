@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.jfoenix.controls.JFXButton?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
@@ -9,10 +10,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="650.0" prefWidth="500.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="650.0" prefWidth="850.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <GridPane layoutY="-14.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-14.0">
         <columnConstraints>
@@ -20,8 +22,9 @@
         </columnConstraints>
         <rowConstraints>
           <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="485.0" minHeight="10.0" prefHeight="167.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="389.0" minHeight="10.0" prefHeight="389.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="485.0" minHeight="10.0" prefHeight="217.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="474.0" minHeight="10.0" prefHeight="405.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="474.0" minHeight="10.0" prefHeight="92.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader2" text="Datos Dispositivos" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
@@ -33,22 +36,53 @@
                   <Insets right="50.0" />
                </GridPane.margin>
             </ImageView>
-            <BarChart fx:id="graficoDisp" prefHeight="378.0" prefWidth="500.0" GridPane.rowIndex="2">
-              <xAxis>
-                <CategoryAxis side="BOTTOM" />
-              </xAxis>
-              <yAxis>
-                <NumberAxis side="LEFT" />
-              </yAxis>
-               <padding>
-                  <Insets right="15.0" />
-               </padding>
-            </BarChart>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CONSUMO MEDIO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
                <GridPane.margin>
                   <Insets bottom="25.0" />
                </GridPane.margin>
             </Text>
+            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="2">
+               <children>
+                  <BarChart fx:id="graficoDisp" maxHeight="400.0" maxWidth="615.0" prefHeight="285.0" prefWidth="290.0" HBox.hgrow="ALWAYS">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                     <HBox.margin>
+                        <Insets bottom="50.0" left="25.0" right="25.0" top="25.0" />
+                     </HBox.margin>
+                  </BarChart>
+                  <BarChart fx:id="graficoAire" maxHeight="400.0" maxWidth="615.0" prefHeight="285.0" prefWidth="290.0" HBox.hgrow="ALWAYS">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                     <HBox.margin>
+                        <Insets bottom="50.0" left="25.0" right="25.0" top="25.0" />
+                     </HBox.margin>
+                  </BarChart>
+                  <BarChart fx:id="graficoTmp" maxHeight="400.0" maxWidth="610.0" prefHeight="285.0" prefWidth="290.0" HBox.hgrow="ALWAYS">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                     <HBox.margin>
+                        <Insets bottom="50.0" left="25.0" right="25.0" top="25.0" />
+                     </HBox.margin>
+                  </BarChart>
+               </children>
+            </HBox>
+            <JFXButton fx:id="volverButton" onAction="#cargarPantallaUsuario" prefHeight="35.0" prefWidth="84.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="VOLVER" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets right="40.0" />
+               </GridPane.margin>
+            </JFXButton>
          </children>
       </GridPane>
    </children>

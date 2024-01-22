@@ -7,13 +7,14 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.google.gson.Gson;
+import com.jfoenix.controls.JFXButton;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.stage.Stage;
-import pojo.Areas;
 import pojo.Dispositivo;
 
 public class controladorDatosDisp implements Initializable {
@@ -91,11 +92,28 @@ public class controladorDatosDisp implements Initializable {
     @FXML
     private BarChart<?, ?> graficoDisp;
     
+    @FXML
+    private BarChart<?, ?> graficoAire;
+
+    @FXML
+    private BarChart<?, ?> graficoTmp;
+    
 	private Stage stage;
 	
 	public void setStage(Stage stage) {
 	    this.stage = stage;
 	}
+	
+
+    @FXML
+    private JFXButton volverButton;
+
+    
+
+    @FXML
+    void cargarPantallaUsuario(ActionEvent event) {
+		
+    }
     
     public void setGrafica() {
     	XYChart.Series series1 = new XYChart.Series<>();

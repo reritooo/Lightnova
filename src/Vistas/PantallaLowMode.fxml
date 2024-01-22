@@ -21,7 +21,7 @@
          <children>
             <Label styleClass="textHeader" stylesheets="@vistasVentanas.css" text="VAS A ACTIVAR EL MODO DE BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
             <Label styleClass="textHeader" text="TODOS SUS DISPOSITIVOS SE PONDRAN EN MODO DE BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-            <JFXButton fx:id="bajoConsumoButton" onAction="#bajoConsumo" styleClass="optionBtn" text="ACTIVAR BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <JFXButton fx:id="bajoConsumoButton" onAction="#bajoConsumo" prefHeight="66.0" prefWidth="221.0" styleClass="optionBtn" text="ACTIVAR BAJO CONSUMO" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
          </children>
       </GridPane>
    </children>
