@@ -9,6 +9,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.lang.reflect.Type;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -198,16 +199,25 @@ public class CasaControlador implements Initializable{
         String email = EditTextEmailCasa.getText();
         String nombreCasa = EditTextNombreCasa.getText();
 
+        // Cargar áreas y dispositivos
+        List<Areas> areas = cargarAreas();
+        List<Dispositivo> dispositivos = cargarDispositivos();
+        asociarDispositivosConAreas(areas, dispositivos);
+
+        // Crear la casa y asociar las áreas
         Casa casa = new Casa();
         casa.setNombre(nombreCasa);
-        casa.setAreas(cargarAreas());
+        casa.setAreas(areas);
 
-        Usuario usuario = new Usuario();
-        usuario.setEmail(email);
-        usuario.setCasa(casa); 
-
-        guardarUsuario(usuario);
-        limpiarArchivos();
+        // Cargar el usuario y actualizar su información
+        Usuario usuario = cargarUsuario(email);
+        if (usuario != null) {
+            actualizarCasaUsuario(usuario, casa);
+            guardarUsuario(usuario);
+            limpiarArchivos();
+        } else {
+            // Manejo de error si el usuario no se encuentra
+        }
     }
 
     private List<Areas> cargarAreas() {
@@ -232,15 +242,93 @@ public class CasaControlador implements Initializable{
         }
     }
 
-    private void guardarUsuario(Usuario usuario) {
-        try (Writer writer = new FileWriter("Usuario.json")) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            gson.toJson(usuario, writer);
+    private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
+        if (areas == null || dispositivos == null) return;
+
+        for (Areas area : areas) {
+            if (area.getDispositivo() == null) {
+                area.setDispositivo(new ArrayList<>());
+            }
+        }
+
+        for (Dispositivo dispositivo : dispositivos) {
+            if (dispositivo.getArea() == null) continue;
+
+            for (Areas area : areas) {
+                if (dispositivo.getArea().equals(area.getNombre())) {
+                    area.getDispositivo().add(dispositivo);
+                }
+            }
+        }
+    }
+    
+    private Usuario cargarUsuario(String email) {
+        try (Reader reader = new FileReader("Usuario.json")) {
+            Gson gson = new Gson();
+            Type tipoListaUsuarios = new TypeToken<List<Usuario>>(){}.getType();
+            List<Usuario> usuarios = gson.fromJson(reader, tipoListaUsuarios);
+            for (Usuario usuario : usuarios) {
+                if (usuario.getEmail().equals(email)) {
+                    return usuario;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null; // Considera devolver un nuevo usuario si no existe
+    }
+    
+    private void guardarUsuario(Usuario usuarioActualizado) {
+        try (Reader reader = new FileReader("Usuario.json")) {
+            Gson gson = new Gson();
+            Type tipoListaUsuarios = new TypeToken<List<Usuario>>(){}.getType();
+            List<Usuario> usuarios = gson.fromJson(reader, tipoListaUsuarios);
+
+            if (usuarios == null) usuarios = new ArrayList<>();
+
+            boolean usuarioEncontrado = false;
+            for (int i = 0; i < usuarios.size(); i++) {
+                if (usuarios.get(i).getEmail().equals(usuarioActualizado.getEmail())) {
+                    usuarios.set(i, usuarioActualizado);
+                    usuarioEncontrado = true;
+                    break;
+                }
+            }
+
+            if (!usuarioEncontrado) usuarios.add(usuarioActualizado);
+
+            try (Writer writer = new FileWriter("Usuario.json")) {
+                gson = new GsonBuilder().setPrettyPrinting().create();
+                gson.toJson(usuarios, writer);
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+  
+    private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
+        List<Casa> casas = usuario.getCasa();
+        if (casas == null) {
+            casas = new ArrayList<>();
+        }
 
+        boolean casaExistenteActualizada = false;
+        for (Casa casa : casas) {
+            if (casa.getNombre().equals(nuevaCasa.getNombre())) {
+                casa.setAreas(nuevaCasa.getAreas());
+                casaExistenteActualizada = true;
+                break;
+            }
+        }
+
+        if (!casaExistenteActualizada) {
+            casas.add(nuevaCasa);
+        }
+
+        usuario.setCasa(casas);
+    }
+    
     private void limpiarArchivos() {
         try {
             new PrintWriter("Areas.json").close();
@@ -249,5 +337,6 @@ public class CasaControlador implements Initializable{
             e.printStackTrace();
         }
     }
+
 
 }
