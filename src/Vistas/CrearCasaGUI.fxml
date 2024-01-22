@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXListView?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <GridPane layoutX="-3.0" layoutY="-14.0" prefHeight="800.0" prefWidth="1280.0" styleClass="parent" stylesheets="@vistasVentanas.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="800.0" minHeight="10.0" prefHeight="753.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <BorderPane prefHeight="200.0" prefWidth="200.0">
+               <center>
+                  <GridPane prefHeight="360.0" prefWidth="800.0" styleClass="textHeader" BorderPane.alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <padding>
+                        <Insets top="25.0" />
+                     </padding>
+                     <children>
+                        <JFXListView fx:id="ListaAreas" styleClass="listView" stylesheets="@vistasListas.css" GridPane.columnIndex="1">
+                           <GridPane.margin>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="40.0" />
+                           </GridPane.margin>
+                        </JFXListView>
+                        <JFXListView fx:id="ListaDispositivos" styleClass="listView" stylesheets="@vistasListas.css" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <GridPane.margin>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="40.0" />
+                           </GridPane.margin>
+                        </JFXListView>
+                        <JFXTextField fx:id="EditTextEmailCasa" alignment="CENTER" promptText="Email del usuario">
+                           <GridPane.margin>
+                              <Insets left="30.0" right="30.0" />
+                           </GridPane.margin>
+                        </JFXTextField>
+                        <JFXTextField fx:id="EditTextNombreCasa" alignment="CENTER" promptText="Nombre de la casa" GridPane.rowIndex="1">
+                           <GridPane.margin>
+                              <Insets left="30.0" right="30.0" />
+                           </GridPane.margin>
+                        </JFXTextField>
+                        <JFXButton fx:id="BtnAñadirCasa"  onAction="#addCasa" onstyleClass="optionBtn" text="Añadir Casa" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                        <JFXButton fx:id="BtnSalirCasa" styleClass="optionBtn" text="Salir" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                        <JFXButton fx:id="BtnAñadirArea" onAction="#addAreas" text="Añadir Area" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
+                        <JFXButton fx:id="BtnAñadirDispositivo" onAction="#addDispositivos" text="Añadir dispositivo" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                     </children>
+                  </GridPane>
+               </center>
+               <top>
+                  <GridPane prefHeight="69.0" prefWidth="1280.0" styleClass="styleheader" BorderPane.alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label styleClass="textHeader" stylesheets="@vistasVentanas.css" text="LIGHTNOVA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                           <GridPane.margin>
+                              <Insets bottom="25.0" top="30.0" />
+                           </GridPane.margin>
+                        </Label>
+                        <ImageView fitHeight="55.0" fitWidth="48.0" pickOnBounds="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+                           <GridPane.margin>
+                              <Insets bottom="25.0" right="30.0" top="30.0" />
+                           </GridPane.margin>
+                           <image>
+                              <Image url="@Logo_LightNova_Editado.png" />
+                           </image>
+                        </ImageView>
+                        <MenuBar maxHeight="30.0" maxWidth="80.0" minHeight="30.0" minWidth="50.0" prefHeight="32.0" prefWidth="50.0" styleClass="menuBton" stylesheets="@vistasVentanas.css" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                          <menus>
+                            <Menu mnemonicParsing="false" text="Menu">
+                              <items>
+                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" text="Cerrar Sesion" />
+                                    <MenuItem mnemonicParsing="false" text="Ajustes" />
+                              </items>
+                            </Menu>
+                          </menus>
+                           <GridPane.margin>
+                              <Insets bottom="30.0" left="15.0" top="30.0" />
+                           </GridPane.margin>
+                        </MenuBar>
+                        <Label fx:id="lblNombreAdmin" prefHeight="21.0" prefWidth="298.0" GridPane.columnIndex="2" />
+                     </children>
+                  </GridPane>
+               </top>
+            </BorderPane>
+         </children>
+      </GridPane>
+   </children>
+</AnchorPane>
