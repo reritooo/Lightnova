@@ -62,6 +62,12 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML
     private JFXButton agregarInq;
     
+    @FXML
+    private JFXButton turnOnButton;
+
+    @FXML
+    private JFXButton highModeButton;
+    
     String nombreInquilino;
     
     public String getNombreInquilino() {
@@ -486,6 +492,60 @@ public class controladorVistaPrincipal implements Initializable {
 			e.printStackTrace();
 		}
      	
+    }
+    
+    @FXML
+    void EncenderSistema(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaEncenderSistema.fxml"));
+			
+			controladorEncenderSistema control = new controladorEncenderSistema();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			
+			
+			control.pasarDatos(dispositivosList);
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+    }
+
+    @FXML
+    void activarAltoConsumo(ActionEvent event) {
+    	try {
+    		Node source = (Node) event.getSource();
+    		
+    		Stage primaryStage = (Stage) source.getScene().getWindow();
+    		
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaHighMode.fxml"));
+			
+			controladorHighMode control = new controladorHighMode();
+			
+			control.setStage(primaryStage);
+			loader.setController(control);
+
+			Parent root = loader.load();
+			
+			
+			//control.pasarDatosUsuarioAreas(casasList, areasList);
+			Stage nuevaStage = new Stage();
+			
+			nuevaStage.setScene(new Scene(root));
+			nuevaStage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
     }
     
 	@Override
