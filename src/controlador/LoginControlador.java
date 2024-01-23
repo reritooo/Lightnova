@@ -2,12 +2,15 @@ package controlador;
 
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 
@@ -69,7 +72,9 @@ public class LoginControlador {
                 for (JsonElement elemento : jsonArrayUsuario) {
                     JsonObject usuario = elemento.getAsJsonObject();
                     if (usuario.get("email").getAsString().equals(email) && usuario.get("password").getAsString().equals(password)) {
-                        abrirVentanaMain(usuario, event);
+
+                    	
+                    	abrirVentanaMain(usuario, event);
                         return;
                     }
                 }
@@ -110,9 +115,17 @@ public class LoginControlador {
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
         stage.close();
+        
 
         Stage nuevaStage = new Stage();
         nuevaStage.setScene(new Scene(root));
+        
+        //Funcion que detecta cuando la ventana se cierra
+        nuevaStage.setOnCloseRequest(closeEvent -> {
+        	
+            // Puedes realizar acciones adicionales antes de que la ventana principal se cierre
+        });
+        
         nuevaStage.show();
         controlVistaPrincipal.setStage(nuevaStage);
     }
@@ -163,5 +176,8 @@ public class LoginControlador {
             verificarTipoUsuarioPorEmail(email, password, event);
         }
     }
+    
+
+
 
 }

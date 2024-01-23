@@ -7,7 +7,7 @@
     "email": "pedraza@gmail.com",
     "casa": [
       {
-        "nombre": "2",
+        "nombre": "Casa1",
         "Areas": [
           {
             "nombre": "Area 1",
@@ -169,7 +169,7 @@
         ]
       },
       {
-        "nombre": "house",
+        "nombre": "Casa2",
         "Areas": [
           {
             "nombre": "Area 1",
@@ -253,7 +253,7 @@
             "Dispositivo": []
           },
           {
-            "nombre": "Habitacion",
+            "nombre": "Habitacion1",
             "consumoMedio": 15.0,
             "calidadAire": 6.0,
             "temperatura": 15.0,
@@ -291,7 +291,7 @@
             ]
           },
           {
-            "nombre": "Salon",
+            "nombre": "Final",
             "consumoMedio": 5.5,
             "calidadAire": 0.5,
             "temperatura": 0.5,

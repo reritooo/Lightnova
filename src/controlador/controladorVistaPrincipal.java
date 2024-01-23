@@ -1,5 +1,6 @@
 package controlador;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
@@ -10,7 +11,9 @@ import java.util.ResourceBundle;
 import java.util.Vector;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXButton;
 
@@ -77,37 +80,83 @@ public class controladorVistaPrincipal implements Initializable {
     
     private Usuario usuario;
     
-    public List<Casa> casas = new ArrayList<>() ;
 
-	public List<Casa> getCasas() {
-		return casas;
+
+
+	
+	public List<Casa> getCasasList() {
+		return casasList;
 	}
 
-	public void setCasas(List<Casa> casas) {
-		this.casas = casas;
+	public void setCasasList(List<Casa> casasList) {
+		this.casasList = casasList;
 	}
 
-	public List<Areas> getAreas() {
-		return areas;
+	public List<Areas> getAreasList() {
+		return areasList;
 	}
 
-	public void setAreas(List<Areas> areas) {
-		this.areas = areas;
+	public void setAreasList(List<Areas> areasList) {
+		this.areasList = areasList;
 	}
 
-	public List<Dispositivo> getDispositivos() {
-		return dispositivos;
+	public List<Dispositivo> getDispositivosList() {
+		return dispositivosList;
 	}
 
-	public void setDispositivos(List<Dispositivo> dispositivos) {
-		this.dispositivos = dispositivos;
+	public void setDispositivosList(List<Dispositivo> dispositivosList) {
+		this.dispositivosList = dispositivosList;
 	}
 
 	controladorAddInq controladorInquilino = new controladorAddInq();
-
-	public List<Areas> areas = new ArrayList<>();
     
-    public List<Dispositivo> dispositivos = new ArrayList<>();
+	public List<Casa> casasList = new ArrayList<>() ;
+
+	public List<Areas> areasList = new ArrayList<>();
+    
+    public List<Dispositivo> dispositivosList = new ArrayList<>();
+    
+    
+    
+
+    
+    //IMPORTANTE FUNCION PARA LEER EL EMAILs
+    public void setDatosUsuario(JsonObject datosUsuario) {
+        this.datosUsuario = datosUsuario;
+        // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
+        String nombreUsuario = datosUsuario.get("usuario").getAsString();
+        lblUsuario.setText("¡Bienvenido Propietario: " + nombreUsuario + "!");
+        
+        String emailUser = datosUsuario.get("email").getAsString();
+       
+        
+        String jsonString = datosUsuario.toString();
+        Gson gson = new Gson();
+     
+        usuario = gson.fromJson(jsonString, Usuario.class);  
+        
+        List<Casa> casasList1 = usuario.getCasa();
+        
+        List<Areas> areasList1 = null;
+        List<Dispositivo> dispositivosList1 = null;
+		for (Casa casa : casasList1) {
+            areasList1 = casa.getAreas();
+            // Iterar sobre las áreas y obtener los dispositivos
+            for (Areas areas : areasList1) {
+                 dispositivosList1 = areas.getDispositivo();
+                // Aquí puedes hacer lo que necesites con la lista de dispositivos
+                for (Dispositivo dispositivo : dispositivosList1) {
+                    
+                }                
+            }           
+        }
+        
+        this.areasList = areasList1;
+        this.casasList = casasList1;
+        this.dispositivosList = dispositivosList1;
+        
+        setListaAreas();
+    }
     
     //Funcion q van a realizar los nuevos Itemhandler
     EventHandler<ActionEvent> menuItemHandler = new EventHandler<ActionEvent>() {
@@ -138,7 +187,7 @@ public class controladorVistaPrincipal implements Initializable {
     		Node source = (Node) event.getSource();
     		
     		Stage primaryStage = (Stage) source.getScene().getWindow();
-    		
+    			
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaFormularioInq.fxml"));
 			
 			controladorAddInq control = new controladorAddInq();
@@ -157,25 +206,8 @@ public class controladorVistaPrincipal implements Initializable {
 		}
     	
     	setInquilino();
-
     	
-
-    	
-    	/*
-    	MenuItem nuevoItem = new MenuItem("Prueba");
-    	//agregarInq.setOnAction((EventHandler<ActionEvent>) event); 
-    	
-    	nuevoItem.setId("inquilino" + inquilinosMenu.size() );
-    	
-    	nuevoItem.setOnAction(menuItemHandler);
-    	
-    	inquilinosMenu.add(nuevoItem);
-    	menuBar.getItems().add(nuevoItem);
-    	*/
     }
-    
-    
-
     
     //Funcion MenuBar
     @FXML
@@ -212,40 +244,7 @@ public class controladorVistaPrincipal implements Initializable {
 	private JsonObject datosUsuario;
     
     
-    //IMPORTANTE FUNCION PARA LEER EL EMAILs
-    public void setDatosUsuario(JsonObject datosUsuario) {
-        this.datosUsuario = datosUsuario;
-        // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
-        String nombreUsuario = datosUsuario.get("usuario").getAsString();
-        lblUsuario.setText("¡Bienvenido Propietario: " + nombreUsuario + "!");
-        
-        String jsonString = datosUsuario.toString();
-        Gson gson = new Gson();
-        
-        
-        usuario = gson.fromJson(jsonString, Usuario.class);  
-        
-        casas = usuario.getCasa();        
 
-        // Recorrer la lista de Casas
-        for (Casa casa : casas) {
-            // Obtener la lista de Areas de cada Casa
-            List<Areas> areas = casa.getAreas();
-            
-            // Agregar las Areas a la lista general de Areas
-            areas.addAll(areas);
-
-            // Recorrer la lista de Areas
-            for (Areas area : areas) {
-                // Obtener la lista de Disp de cada Area
-                List<Dispositivo> disp = area.getDispositivo();
-
-                // Agregar los Disp a la lista general de Disp
-                dispositivos.addAll(disp);
-            }
-        }
-        
-    }
     
     @FXML
     void apagarSistema(ActionEvent event) {
@@ -295,24 +294,10 @@ public class controladorVistaPrincipal implements Initializable {
 			e.printStackTrace();
 		}
     }
+    
 
     
-	@Override
-	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
-		//Generamos las vistas de la listas con el inicializador
-		//setListaDisp();
-		
-		setListaAreas();
-		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-		    if (newValue != null) {
-		        // Abre la nueva ventana cuando se selecciona un elemento
-		        openArea(newValue);
-		        // No limpiar la selección del ListView aqui
-		    }
-		});
 
-	}
 	
 		
 
@@ -383,22 +368,12 @@ public class controladorVistaPrincipal implements Initializable {
     
     //Metodo para agregar elementos a la ListView de Areas
     public void setListaAreas() {
-    	Vector<Areas> areas = new Vector<Areas>();
+    	List<Areas> areasLista = areasList;
     	
-    	try(Reader reader = new FileReader("Areas.json")){
-    		Gson gson = new Gson();
-    		Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
-    		areas = gson.fromJson(reader, tipoListaAreas);
-    	}catch (IOException e) {
-    		e.printStackTrace();
-    	}
-    	
-    	if (areas == null) {
-            areas = new Vector<Areas>(); // Inicializa 'areas' como una lista vacía si es null
-        }
+
     	//Creamos una lista apartir de la lista de Dispositivos
     	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
-    	for (Areas area: areas) {
+    	for (Areas area: areasLista) {
     		nombresAreas.add(area.getNombre());
     	}
     	//Actualizamos el ListView
@@ -411,16 +386,16 @@ public class controladorVistaPrincipal implements Initializable {
     }
     
 	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewArea
-	private void openArea(String selectedItem) {
+	public void openArea(String selectedItem) {
 		try {
 
 	        // Verifica que el valor no sea nulo antes de intentar abrir la ventana
 	        if (selectedItem != null && !selectedItem.isEmpty()) {
 	            FXMLLoader loaderActualizarApp = new FXMLLoader(
-	                    getClass().getResource("/Vistas/PantallaDatosArea.fxml"));
+	                    getClass().getResource("/Vistas/PantallaDatosAreaList.fxml"));
 
-	            controladorDatosArea controladorActualizarApp = new controladorDatosArea();
-	            loaderActualizarApp.setController(controladorActualizarApp);
+	            controladorDatosAreaList controlador = new controladorDatosAreaList();
+	            loaderActualizarApp.setController(controlador);
 
 	            Parent vistaActualizarApp = loaderActualizarApp.load();
 
@@ -430,12 +405,15 @@ public class controladorVistaPrincipal implements Initializable {
 	            stageActualizarApp.initModality(Modality.WINDOW_MODAL);
 
 	            // Obtén el Stage a través del nodo principal de la escena
-	            Stage primaryStage = (Stage) dispositivosLista.getScene().getWindow();
+	            Stage primaryStage = (Stage) areasLista.getScene().getWindow();
 	            stageActualizarApp.initOwner(primaryStage);
 
 	            stageActualizarApp.setScene(new Scene(vistaActualizarApp));
+	            
+	            controlador.buscarArea(selectedItem,areasList);
+	            
 	            stageActualizarApp.show();
-	            controladorActualizarApp.buscarArea(selectedItem);
+	            
 	        }
 	    } catch (Exception e) {
 	        e.printStackTrace();
@@ -494,12 +472,37 @@ public class controladorVistaPrincipal implements Initializable {
 			loader.setController(control);
 
 			Parent root = loader.load();
+			
+			
+			control.pasarDatosUsuario(usuario);
 			Stage nuevaStage = new Stage();
+			
+			
+			
 			
 			nuevaStage.setScene(new Scene(root));
 			nuevaStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+     	
     }
+    
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+		//Generamos las vistas de la listas con el inicializador
+		//setListaDisp();
+		
+		
+		
+		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+		    if (newValue != null) {
+		        // Abre la nueva ventana cuando se selecciona un elemento
+		        openArea(newValue);
+		        // No limpiar la selección del ListView aqui
+		    }
+		});
+
+	}
 }

@@ -1,5 +1,6 @@
 package controlador;
 
+import com.google.gson.JsonObject;
 import com.jfoenix.controls.JFXButton;
 
 import javafx.event.ActionEvent;
@@ -9,6 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import pojo.Usuario;
 
 
 
@@ -26,6 +28,10 @@ public class controladorMasOpciones {
 
     
 	private Stage stage;
+
+	private JsonObject jsonUsuario;
+
+	private Usuario datosUsuario;
 	
 	public void setStage(Stage stage) {
 	    this.stage = stage;
@@ -36,7 +42,14 @@ public class controladorMasOpciones {
     void cargarPantallaUsuario(ActionEvent event) {
     	cerrarVentana(event);
     }
-
+    
+    public void pasarDatosUsuario(Usuario datosUsuario) {
+    	this.datosUsuario = datosUsuario;
+    	
+    }
+    
+    
+    
     @FXML
     void mostrarPantallaDispositivos(ActionEvent event) {
     	try {
@@ -76,6 +89,9 @@ public class controladorMasOpciones {
 			loader.setController(control);
 
 			Parent root = loader.load();
+			
+			control.abrirSetDatos(datosUsuario);
+			
 			Stage nuevaStage = new Stage();
 			
 			nuevaStage.setScene(new Scene(root));

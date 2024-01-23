@@ -17,9 +17,10 @@ import javafx.scene.chart.XYChart;
 import javafx.stage.Stage;
 import pojo.Dispositivo;
 
+/*
 public class controladorDatosDisp implements Initializable {
 	
-	/*
+	
     @FXML
     private Label labelNombreDisp;
 
@@ -86,7 +87,7 @@ public class controladorDatosDisp implements Initializable {
 		// TODO Auto-generated method stub
 		
 	}
-	*/
+	
 	
 
     @FXML
@@ -146,6 +147,25 @@ public class controladorDatosDisp implements Initializable {
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
 		setGrafica();
+	}
+
+}
+
+*/
+
+public class controladorDatosDisp {
+
+    @FXML
+    private JFXButton volverButton;
+
+    @FXML
+    void cargarPantallaUsuario(ActionEvent event) {
+
+    }
+
+	public void setStage(Stage primaryStage) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

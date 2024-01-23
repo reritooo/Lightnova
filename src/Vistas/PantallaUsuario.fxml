@@ -65,7 +65,10 @@
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="agregarInq" onAction="#agregarInquilino" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ATRÁS" GridPane.rowIndex="1" />
+                                    <JFXButton fx:id="agregarInq" onAction="#agregarInquilino" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="AÑADIR INQUILINO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                       <GridPane.margin>
+                                          <Insets bottom="60.0" top="60.0" />
+                                       </GridPane.margin></JFXButton>
                                  </children>
                               </GridPane>
                            </children>
@@ -76,6 +79,9 @@
                                  <VBox.margin>
                                     <Insets bottom="85.0" left="7.5" right="7.5" top="85.0" />
                                  </VBox.margin>
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
                               </ListView>
                            </children>
                         </VBox>
@@ -111,7 +117,6 @@
                             <Menu fx:id="menuBar" mnemonicParsing="false" onAction="#addInquilino" text="Menu">
                               <items>
                                 <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesion" />
-                                    <MenuItem fx:id="addInq" mnemonicParsing="false" text="Añadir Inquilino" />
                               </items>
                             </Menu>
                           </menus>
