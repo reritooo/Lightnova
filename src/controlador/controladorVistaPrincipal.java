@@ -474,7 +474,7 @@ public class controladorVistaPrincipal implements Initializable {
 			Parent root = loader.load();
 			
 			
-			control.pasarDatosUsuario(usuario);
+			control.pasarDatosUsuarioAreas(casasList, areasList);
 			Stage nuevaStage = new Stage();
 			
 			
