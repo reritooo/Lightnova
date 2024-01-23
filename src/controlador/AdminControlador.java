@@ -41,6 +41,7 @@ public class AdminControlador {
         this.datosAdmin = datosAdmin;
         // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
         String nombre = datosAdmin.get("nombre").getAsString();
+        String email = datosAdmin.get("email").getAsString();
         lblNombreAdmin.setText("¡Bienvenido " + nombre + "!");
     }
     
