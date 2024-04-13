@@ -9,75 +9,76 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class MariaDB{
+public class MariaDB {
     static final String USER = "root";
     static final String PASS = "";
-	
-    //Esta funcion se va a encargar de buscar el usuario en la bd, y confirmar la contraseña
-    //si todo va bien el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
-    //del usuario por lo cual dependiendo de este abrira una u otra ventana
-	public int loginPrincipal(String email, String password) {
-		Connection conn = null;
-        Statement stmt = null;
-        String sql;
-        boolean encontrado = false;
-        int user_id = 0;
-        int resultadoRol;
-        
+
+    // Esta función se va a encargar de buscar el usuario en la bd y confirmar la contraseña.
+    // Si todo va bien, el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
+    // del usuario, por lo cual, dependiendo de este, abrirá una u otra ventana.
+    public int loginPrincipal(String email, String password) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        int resultadoRol = -3; // Valor por defecto en caso de fallo
+
         try {
             conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
-            //Primero extraemos el id del usuario que ha introducido
-            encontrado = false;
-            sql = "SELECT user_id FROM usuarios WHERE email =" + email + ";";
-            stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
             
-            //Comprobacion de si existe el dato o no
-            if(rs.next()) {
-            	user_id = rs.getInt("user_id");
-            }else{
-            	return -1; //Devolvemos -1 si no esta registrado el usuario
+            // Buscar el usuario por su email
+            String sql = "SELECT user_id FROM usuarios WHERE email = ?";
+            stmt = conn.prepareStatement(sql);
+            stmt.setString(1, email);
+            rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                int user_id = rs.getInt("user_id");
+                rs.close();
+                stmt.close();
+                
+                // Buscar la contraseña cifrada en la tabla contrasenas
+                String contrasenaCifrada = hashString(password);
+                sql = "SELECT u.rol FROM usuarios u JOIN contrasenas c ON u.user_id = c.user_id WHERE u.email = ? AND c.contrasenaCifrada = ?";
+                stmt = conn.prepareStatement(sql);
+                stmt.setString(1, email);
+                stmt.setString(2, contrasenaCifrada);
+                rs = stmt.executeQuery();
+
+
+
+
+                if (rs.next()) {
+                    resultadoRol = rs.getInt("rol");
+                } else {
+                    // La contraseña no coincide
+                    resultadoRol = -2;
+                }
+            } else {
+                // El usuario no está registrado
+                resultadoRol = -1;
             }
-            
-			rs.close();
-			stmt.close();
-			
-			//Ahora buscamos la contraseña 
-			String contrasenaCifrada = hashString(password);
-			
-            encontrado = false;
-            sql = "SELECT rol FROM usuarios WHERE (SELECT user_id FROM contrasenas"
-            		+ "WHERE contrasenaCifrada=" + contrasenaCifrada + ")"
-            		+ "=" + String.valueOf(user_id);
-            stmt = conn.createStatement();
-            rs = stmt.executeQuery(sql);
-			
-            if(rs.next()) {
-            	 resultadoRol = rs.getInt("rol");
-            }else {
-            	return -2; //Devolvemos -2 si la contraseña es incorrecta o ha ocurrido un error
-            }
-            rs.close();
-            stmt.close();
-			
-			return resultadoRol; //Devolvemos el resultado equivalente al rol					
-			
         } catch (SQLException se) {
             se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
-          return -3; //Devolvemos -2 si ha habido algun otro fallo
-	}
 
-	
-	
-	
+        return resultadoRol;
+    }
+
     // Método para hashear un string usando SHA-256
-	//Usamos esta funcion cuando queramos hacer un login de cualquier usuario
+    // Usamos esta función cuando queramos hacer un login de cualquier usuario.
     public static String hashString(String input) {
         try {
             // Crear instancia de MessageDigest con el algoritmo SHA-256
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            
+
             // Convertir el string de entrada a bytes
             byte[] hashBytes = digest.digest(input.getBytes());
 
@@ -100,7 +101,4 @@ public class MariaDB{
             return null; // O manejar el error de alguna otra manera
         }
     }
-
-
 }
-	
