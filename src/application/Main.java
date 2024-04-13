@@ -19,7 +19,7 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		//NO BORRAR BAJO NINGUN CONCEPTO ESTE COMENTARIO
-		/*
+		
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
 			
@@ -34,7 +34,7 @@ public class Main extends Application {
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
-		*/
+		
 		
 		
 	}
@@ -45,8 +45,8 @@ public class Main extends Application {
 	//Estos es una prueba
 	public static void main(String[] args) {
 		//Descomentar esta linea
-		//launch(args);
-		
+		launch(args);
+		/*
 		System.out.println("prueba");
 		Connection conn = null;
 		Statement stmt = null;
@@ -64,7 +64,7 @@ public class Main extends Application {
             sql = "SELECT username FROM usuarios where user_id =" + String.valueOf(numero);
             stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
-            /*
+            
             while(rs.next()) {
             	int id = rs.getInt("user_id");
             	String email = rs.getString("email");
@@ -79,7 +79,7 @@ public class Main extends Application {
 				System.out.println(", username= " + username);
 				
             }
-            */
+            
             if(rs.next()) {
             	String username = rs.getString("username");
             	System.out.println(username);
@@ -111,7 +111,7 @@ public class Main extends Application {
                 se.printStackTrace();
             }//end finally try
         }//end try
-        
+        */
        //System.out.println("Fin Codigo!");
 	}
 	

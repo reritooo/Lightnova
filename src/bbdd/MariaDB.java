@@ -28,7 +28,7 @@ public class MariaDB{
             conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
             //Primero extraemos el id del usuario que ha introducido
             encontrado = false;
-            sql = "select user_id from usuarios where email =" + email;
+            sql = "SELECT user_id FROM usuarios WHERE email =" + email + ";";
             stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
             
