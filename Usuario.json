@@ -329,6 +329,34 @@
             ]
           }
         ]
+      },
+      {
+        "nombre": "penthouse",
+        "Areas": [
+          {
+            "nombre": "Baño",
+            "consumoMedio": 0.0,
+            "calidadAire": 1.0,
+            "temperatura": 0.0,
+            "Dispositivo": [
+              {
+                "nombre": "Aire",
+                "area": "Baño",
+                "consumo": 0.0,
+                "temperatura": 0.0,
+                "calidadaire": 1.0,
+                "encendido": true
+              },
+              {
+                "nombre": "Aire",
+                "area": "Baño",
+                "consumo": 0.0,
+                "temperatura": 0.0,
+                "encendido": true
+              }
+            ]
+          }
+        ]
       }
     ]
   }

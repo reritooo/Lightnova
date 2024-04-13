@@ -59,7 +59,7 @@ public class Main extends Application {
                     "jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
             System.out.println("Connectado a la Base de Datos...");
             
-            sql = "SELECT * FROM usuarios";
+            sql = "SELECT * FROM usuarios";	
             stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
             while(rs.next()) {
