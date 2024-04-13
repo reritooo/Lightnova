@@ -65,6 +65,9 @@ public class Main extends Application {
             System.out.println("Connectado a la Base de Datos...");
             
             sql = "SELECT * FROM usuarios";	
+
+            sql = "SELECT username FROM usuarios where user_id =" + String.valueOf(numero);
+
             stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
 
