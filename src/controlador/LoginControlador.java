@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -24,6 +26,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import bbdd.MariaDB;
 
 public class LoginControlador {
 	
@@ -60,7 +63,8 @@ public class LoginControlador {
     }
     
     private void verificarTipoUsuarioPorEmail(String email, String password, ActionEvent event) {
-        Gson gson = new Gson();
+        /*
+    	Gson gson = new Gson();
         JsonArray jsonArrayUsuario;
         JsonArray jsonArrayAdmin;
 
@@ -99,6 +103,14 @@ public class LoginControlador {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+        */
+        MariaDB mariadb = new MariaDB();
+    	
+        int resultado = mariadb.loginPrincipal(email, password);
+        
+        if(resultado == 1) {
+        	
         }
         
         lblMensaje.setText("Credenciales incorrectas.");
@@ -177,6 +189,12 @@ public class LoginControlador {
         }
     }
     
+    
+    //NUEVO -- SQL
+
+    
+    
+
 
 
 
