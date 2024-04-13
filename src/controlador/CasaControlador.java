@@ -256,6 +256,7 @@ public class CasaControlador implements Initializable{
             actualizarCasaUsuario(usuario, casa);
             guardarUsuario(usuario);
             limpiarArchivos();
+            
         } else {
             // Manejo de error si el usuario no se encuentra
         }
