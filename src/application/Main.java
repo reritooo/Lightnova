@@ -46,6 +46,7 @@ public class Main extends Application {
 	public static void main(String[] args) {
 		//Descomentar esta linea
 		//launch(args);
+		
 		System.out.println("prueba");
 		Connection conn = null;
 		Statement stmt = null;
@@ -58,21 +59,34 @@ public class Main extends Application {
             conn = DriverManager.getConnection(
                     "jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
             System.out.println("Connectado a la Base de Datos...");
+            int numero = 1;
             
-            sql = "SELECT * FROM usuarios";
+            sql = "SELECT username FROM usuarios where user_id =" + String.valueOf(numero);
             stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
+            /*
             while(rs.next()) {
             	int id = rs.getInt("user_id");
             	String email = rs.getString("email");
             	String nombre = rs.getString("nombre");
             	String apellido = rs.getString("apellido");
+            	String username = rs.getString("username");
             	
 				System.out.print( "ID = " + id );
-				System.out.print( ", email = " + email );
+				System.out.print( t", email = " + email );
 				System.out.print( ", nombre = " + nombre);
 				System.out.println( ", apellido= " + apellido );
+				System.out.println(", username= " + username);
+				
             }
+            */
+            if(rs.next()) {
+            	String username = rs.getString("username");
+            	System.out.println(username);
+            }else {
+            	System.out.println("No hay datos");
+            }
+            
             rs.close();
             stmt.close();
 		}catch (SQLException se) {
@@ -98,7 +112,7 @@ public class Main extends Application {
             }//end finally try
         }//end try
         
-        System.out.println("Fin Codigo!");
+       //System.out.println("Fin Codigo!");
 	}
 	
 }	
