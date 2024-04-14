@@ -197,7 +197,7 @@ public class MariaDB {
         }
         return usuario;
     }
-    
+        
  // Método para asociar dispositivos con áreas desde la base de datos
     public void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         // Realiza las operaciones SQL necesarias para asociar dispositivos con áreas
