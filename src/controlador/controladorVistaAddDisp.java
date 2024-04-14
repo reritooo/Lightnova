@@ -106,9 +106,9 @@ public ObservableList<String> Lista;
             }
         }
 
-        Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
-        guardarDispositivo(dispositivo);
-        actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
+        //Dispositivo dispositivo = new Dispositivo(nombre, seleccionArea, consumo, temperatura, calidad, true);
+       // guardarDispositivo(dispositivo);
+        //actualizarArea(nombre, seleccionArea, consumo, temperatura, calidad);
 
         cerrarVentana(event);
     }
@@ -162,7 +162,7 @@ public ObservableList<String> Lista;
                     dispositivos = new ArrayList<>();
                     area.setDispositivo(dispositivos);
                 }
-                dispositivos.add(new Dispositivo(nombre, nombreArea, consumoAdicional, temperaturaAdicional, calidadAdicional, true));
+                //dispositivos.add(new Dispositivo(nombre, nombreArea, consumoAdicional, temperaturaAdicional, calidadAdicional, true));
                 
                 double consumoTotal = dispositivos.stream().mapToDouble(Dispositivo::getConsumo).sum();
                 double temperaturaTotal = dispositivos.stream().mapToDouble(Dispositivo::getTemperatura).sum();

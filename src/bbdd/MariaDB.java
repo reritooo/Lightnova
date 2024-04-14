@@ -330,7 +330,7 @@ public class MariaDB {
              ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 Areas area = new Areas();
-                area.setNombre(rs.getString("nombre"));
+                area.setNombre(rs.getString("nombreArea"));
                 // Añadir más campos según la estructura de tu tabla
                 areas.add(area);
             }
@@ -344,11 +344,11 @@ public class MariaDB {
     public List<Dispositivo> obtenerDispositivos() {
         List<Dispositivo> dispositivos = new ArrayList<>();
         try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
-             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM dispositivos");
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM sensores");
              ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 Dispositivo dispositivo = new Dispositivo();
-                dispositivo.setNombre(rs.getString("nombre"));
+                dispositivo.setNombre(rs.getString("sensorNombre"));
                 // Añadir más campos según la estructura de tu tabla
                 dispositivos.add(dispositivo);
             }
@@ -384,7 +384,7 @@ public class MariaDB {
             for (Areas area : areas) {
                 for (Dispositivo dispositivo : dispositivos) {
                     // Realiza las operaciones SQL necesarias para asociar dispositivo con área
-                    try (PreparedStatement stmt = conn.prepareStatement("UPDATE dispositivos SET id_area = ? WHERE id_dispositivo = ?")) {
+                    try (PreparedStatement stmt = conn.prepareStatement("UPDATE sensores SET area_id = ? WHERE sensor_id = ?")) {
                         stmt.setInt(1, area.getId()); // Suponiendo que tienes una columna id en la tabla areas
                         stmt.setInt(2, dispositivo.getId()); // Suponiendo que tienes una columna id en la tabla dispositivos
                         stmt.executeUpdate();

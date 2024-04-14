@@ -110,7 +110,7 @@ public class LoginControlador {
         int resultado = mariadb.loginPrincipal(email, password);
         
         if(resultado == 1) {
-        	abrirVentanaMain(event); //Abre la ventana de Administrador
+        	abrirVentanaAdmin(event); //Abre la ventana de Administrador
         }else if( resultado == 2) {//Abre la ventana de Usuario-Propietario
         	abrirVentanaMain(event);
         }else if(resultado == 3) {

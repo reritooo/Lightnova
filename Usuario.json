@@ -7,9 +7,11 @@
     "email": "pedraza@gmail.com",
     "casa": [
       {
+        "id": 0,
         "nombre": "Casa1",
         "Areas": [
           {
+            "id": 0,
             "nombre": "Area 1",
             "propietario": "Propietario 1",
             "consumoMedio": 120.5,
@@ -17,6 +19,7 @@
             "temperatura": 18.5,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Bombilla1",
                 "area": "Area 1",
                 "consumo": 50.0,
@@ -25,6 +28,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Area 2",
             "propietario": "Propietario 2",
             "consumoMedio": 90.2,
@@ -32,6 +36,7 @@
             "temperatura": 31.9,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Bombilla",
                 "area": "Area 2",
                 "consumo": 12.0
@@ -39,6 +44,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Area 3",
             "propietario": "Propietario 3",
             "consumoMedio": 150.7,
@@ -47,6 +53,7 @@
             "Dispositivo": []
           },
           {
+            "id": 0,
             "nombre": "Area 4",
             "propietario": "Diego",
             "consumoMedio": 10.0,
@@ -54,6 +61,7 @@
             "temperatura": 1.0,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Area 4",
                 "area": "Area 4",
                 "consumo": 10.0,
@@ -62,18 +70,21 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "mama",
                 "area": "Area 4",
                 "consumo": 100.0,
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "sdadad",
                 "area": "Area 4",
                 "consumo": 100.0,
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "temro",
                 "area": "Area 4",
                 "consumo": 10.0,
@@ -83,6 +94,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Cuarto",
             "propietario": "Matias",
             "consumoMedio": 69.5,
@@ -91,12 +103,14 @@
             "Dispositivo": []
           },
           {
+            "id": 0,
             "nombre": "Habitacion",
             "consumoMedio": 15.0,
             "calidadAire": 6.0,
             "temperatura": 15.0,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "T",
                 "area": "Habitacion",
                 "consumo": 10.0,
@@ -105,6 +119,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "M",
                 "area": "Habitacion",
                 "consumo": 20.0,
@@ -113,6 +128,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "T",
                 "area": "Habitacion",
                 "consumo": 10.0,
@@ -120,6 +136,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "M",
                 "area": "Habitacion",
                 "consumo": 20.0,
@@ -129,12 +146,14 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Salon",
             "consumoMedio": 5.5,
             "calidadAire": 0.5,
             "temperatura": 0.5,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Baklai",
                 "area": "Salon",
                 "consumo": 10.0,
@@ -143,6 +162,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "a",
                 "area": "Salon",
                 "consumo": 1.0,
@@ -151,6 +171,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "Baklai",
                 "area": "Salon",
                 "consumo": 10.0,
@@ -158,6 +179,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "a",
                 "area": "Salon",
                 "consumo": 1.0,
@@ -169,9 +191,11 @@
         ]
       },
       {
+        "id": 0,
         "nombre": "Casa2",
         "Areas": [
           {
+            "id": 0,
             "nombre": "Area 1",
             "propietario": "Propietario 1",
             "consumoMedio": 120.5,
@@ -179,6 +203,7 @@
             "temperatura": 18.5,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Bombilla1",
                 "area": "Area 1",
                 "consumo": 50.0,
@@ -187,6 +212,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Area 2",
             "propietario": "Propietario 2",
             "consumoMedio": 90.2,
@@ -194,6 +220,7 @@
             "temperatura": 31.9,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Bombilla",
                 "area": "Area 2",
                 "consumo": 12.0
@@ -201,6 +228,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Area 3",
             "propietario": "Propietario 3",
             "consumoMedio": 150.7,
@@ -209,6 +237,7 @@
             "Dispositivo": []
           },
           {
+            "id": 0,
             "nombre": "Area 4",
             "propietario": "Diego",
             "consumoMedio": 10.0,
@@ -216,6 +245,7 @@
             "temperatura": 1.0,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Area 4",
                 "area": "Area 4",
                 "consumo": 10.0,
@@ -224,18 +254,21 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "mama",
                 "area": "Area 4",
                 "consumo": 100.0,
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "sdadad",
                 "area": "Area 4",
                 "consumo": 100.0,
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "temro",
                 "area": "Area 4",
                 "consumo": 10.0,
@@ -245,6 +278,7 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Cuarto",
             "propietario": "Matias",
             "consumoMedio": 69.5,
@@ -253,12 +287,14 @@
             "Dispositivo": []
           },
           {
+            "id": 0,
             "nombre": "Habitacion1",
             "consumoMedio": 15.0,
             "calidadAire": 6.0,
             "temperatura": 15.0,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "T",
                 "area": "Habitacion",
                 "consumo": 10.0,
@@ -267,6 +303,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "M",
                 "area": "Habitacion",
                 "consumo": 20.0,
@@ -275,6 +312,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "T",
                 "area": "Habitacion",
                 "consumo": 10.0,
@@ -282,6 +320,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "M",
                 "area": "Habitacion",
                 "consumo": 20.0,
@@ -291,12 +330,14 @@
             ]
           },
           {
+            "id": 0,
             "nombre": "Final",
             "consumoMedio": 5.5,
             "calidadAire": 0.5,
             "temperatura": 0.5,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Baklai",
                 "area": "Salon",
                 "consumo": 10.0,
@@ -305,6 +346,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "a",
                 "area": "Salon",
                 "consumo": 1.0,
@@ -313,6 +355,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "Baklai",
                 "area": "Salon",
                 "consumo": 10.0,
@@ -320,6 +363,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "a",
                 "area": "Salon",
                 "consumo": 1.0,
@@ -331,15 +375,18 @@
         ]
       },
       {
+        "id": 0,
         "nombre": "penthouse",
         "Areas": [
           {
+            "id": 0,
             "nombre": "Baño",
             "consumoMedio": 0.0,
             "calidadAire": 1.0,
             "temperatura": 0.0,
             "Dispositivo": [
               {
+                "id": 0,
                 "nombre": "Aire",
                 "area": "Baño",
                 "consumo": 0.0,
@@ -348,6 +395,7 @@
                 "encendido": true
               },
               {
+                "id": 0,
                 "nombre": "Aire",
                 "area": "Baño",
                 "consumo": 0.0,
@@ -359,5 +407,8 @@
         ]
       }
     ]
+  },
+  {
+    "email": "godiefra@gmail.com"
   }
 ]
