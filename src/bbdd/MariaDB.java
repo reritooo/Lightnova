@@ -8,11 +8,18 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import pojo.Areas;
+import pojo.Casa;
+import pojo.Dispositivo;
+import pojo.Usuario;
+
 
 public class MariaDB {
+	static final String DB_URL = "jdbc:mariadb://127.0.0.1:3307/pruebasproyecto";
     static final String USER = "root";
     static final String PASS = "";
     static int userIdActual = -1;
@@ -28,7 +35,7 @@ public class MariaDB {
         int resultadoRol = -3; // Valor por defecto en caso de fallo
         
         try {
-            conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+            conn = DriverManager.getConnection(DB_URL, USER, PASS);
             
             // Buscar el usuario por su email
             String sql = "SELECT user_id FROM usuarios WHERE email = ?";
@@ -51,9 +58,6 @@ public class MariaDB {
                 stmt.setString(1, email);
                 stmt.setString(2, contrasenaCifrada);
                 rs = stmt.executeQuery();
-
-
-
 
                 if (rs.next()) {
                     resultadoRol = rs.getInt("rol");
@@ -279,6 +283,129 @@ public class MariaDB {
             // Manejar la excepción en caso de que el algoritmo no esté disponible
             e.printStackTrace();
             return null; // O manejar el error de alguna otra manera
+        }
+    }
+    
+    public String obtenerNombreAdmin(String email) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        String nombre = null;
+        
+        try {
+            conn = DriverManager.getConnection(DB_URL, USER, PASS);
+            
+            // Consulta SQL para obtener los datos del administrador a partir del email
+            String sql = "SELECT nombre FROM administradores WHERE email = ?";
+            stmt = conn.prepareStatement(sql);
+            stmt.setString(1, email);
+            rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                // Obtener el nombre del administrador desde la consulta
+                nombre = rs.getString("nombre");
+            } else {
+                System.out.println("No se encontró ningún administrador con el email dado");
+            }
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            // Cerrar las conexiones y recursos
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return nombre;
+    }
+    
+    public List<Areas> obtenerAreas() {
+        List<Areas> areas = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM areas");
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                Areas area = new Areas();
+                area.setNombre(rs.getString("nombre"));
+                // Añadir más campos según la estructura de tu tabla
+                areas.add(area);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return areas;
+    }
+    
+    // Método para cargar y actualizar listas de dispositivos desde la base de datos
+    public List<Dispositivo> obtenerDispositivos() {
+        List<Dispositivo> dispositivos = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM dispositivos");
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                Dispositivo dispositivo = new Dispositivo();
+                dispositivo.setNombre(rs.getString("nombre"));
+                // Añadir más campos según la estructura de tu tabla
+                dispositivos.add(dispositivo);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return dispositivos;
+    }
+
+    // Método para cargar un usuario desde la base de datos
+    public Usuario obtenerUsuario(String email) {
+        Usuario usuario = null;
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM usuarios WHERE email = ?")) {
+            stmt.setString(1, email);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    usuario = new Usuario();
+                    usuario.setEmail(rs.getString("email"));
+                    // Añadir más campos según la estructura de tu tabla
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return usuario;
+    }
+        
+ // Método para asociar dispositivos con áreas desde la base de datos
+    public void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
+        // Realiza las operaciones SQL necesarias para asociar dispositivos con áreas
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS)) {
+            for (Areas area : areas) {
+                for (Dispositivo dispositivo : dispositivos) {
+                    // Realiza las operaciones SQL necesarias para asociar dispositivo con área
+                    try (PreparedStatement stmt = conn.prepareStatement("UPDATE dispositivos SET id_area = ? WHERE id_dispositivo = ?")) {
+                        stmt.setInt(1, area.getId()); // Suponiendo que tienes una columna id en la tabla areas
+                        stmt.setInt(2, dispositivo.getId()); // Suponiendo que tienes una columna id en la tabla dispositivos
+                        stmt.executeUpdate();
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    // Método para actualizar un usuario en la base de datos
+    public void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
+        // Realiza las operaciones SQL necesarias para actualizar la casa del usuario
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement stmt = conn.prepareStatement("UPDATE usuarios SET casa_id = ? WHERE email = ?")) {
+            stmt.setInt(1, nuevaCasa.getId()); // Suponiendo que tienes una columna id en la tabla casa y una columna casa_id en la tabla usuarios
+            stmt.setString(2, usuario.getEmail());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 }

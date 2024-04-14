@@ -3,6 +3,7 @@ package pojo;
 import java.util.List;
 
 public class Areas{
+	private int id;
 	private String nombre;
 	private String propietario;
 	private Double consumoMedio;
@@ -10,7 +11,12 @@ public class Areas{
 	private Double temperatura;
 	private List<Dispositivo> Dispositivo;
 	
-	
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
 	public Double getTemperatura() {
 		return temperatura;
 	}

@@ -4,9 +4,16 @@ import java.util.List;
 
 public class Casa {
 	
+	private int id;
 	private String nombre;
 	private List<Areas> Areas;
-	
+
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
 	public String getNombre() {
 		return nombre;
 	}
