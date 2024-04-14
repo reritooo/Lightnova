@@ -1,6 +1,7 @@
 package pojo;
 
 public class Dispositivo{
+	private int id;
 	private String nombre;
 	private String area;
 	private Double consumo;
@@ -9,7 +10,7 @@ public class Dispositivo{
 	private Boolean encendido;
 	
 	
-
+	/*
 	public Dispositivo(String nombre, String area, Double consumo, Double temperatura, Double calidadaire, Boolean encendido) {
 	    this.nombre = nombre;
 	    this.area = area;
@@ -18,7 +19,14 @@ public class Dispositivo{
 	    this.calidadaire = calidadaire;
 	    this.encendido = encendido;
 	}
+	*/
 	
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
 	public Double getTemperatura() {
 		return temperatura;
 	}

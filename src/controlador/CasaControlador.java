@@ -21,6 +21,7 @@ import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXTextField;
 
+import bbdd.MariaDB;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -255,13 +256,14 @@ public class CasaControlador implements Initializable{
         if (usuario != null) {
             actualizarCasaUsuario(usuario, casa);
             guardarUsuario(usuario);
-            limpiarArchivos();
+            
             
         } else {
             // Manejo de error si el usuario no se encuentra
         }
     }
-
+    
+    /*
     private List<Areas> cargarAreas() {
         try (Reader reader = new FileReader("Areas.json")) {
             Gson gson = new Gson();
@@ -271,8 +273,13 @@ public class CasaControlador implements Initializable{
             e.printStackTrace();
             return Collections.emptyList();
         }
+    } */
+    
+    private List<Areas> cargarAreas(){
+    	MariaDB mariadb = new MariaDB();
+    	return mariadb.obtenerAreas();
     }
-
+    /*
     private List<Dispositivo> cargarDispositivos() {
         try (Reader reader = new FileReader("Dispositivos.json")) {
             Gson gson = new Gson();
@@ -283,7 +290,12 @@ public class CasaControlador implements Initializable{
             return Collections.emptyList();
         }
     }
-
+	*/
+    private List<Dispositivo> cargarDispositivos() {
+        MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
+        return mariaDB.obtenerDispositivos(); // Llamar al método desde la instancia
+    }
+    /*
     private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         if (areas == null || dispositivos == null) return;
 
@@ -302,8 +314,12 @@ public class CasaControlador implements Initializable{
                 }
             }
         }
+    }*/
+    private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
+        MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
+        mariaDB.asociarDispositivosConAreas(areas, dispositivos); // Llamar al método desde la instancia
     }
-    
+    /*
     private Usuario cargarUsuario(String email) {
         try (Reader reader = new FileReader("Usuario.json")) {
             Gson gson = new Gson();
@@ -319,7 +335,11 @@ public class CasaControlador implements Initializable{
         }
         return null; // Considera devolver un nuevo usuario si no existe
     }
-    
+    */
+    private Usuario cargarUsuario(String email) {
+        MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
+        return mariaDB.obtenerUsuario(email); // Llamar al método desde la instancia
+    }
     private void guardarUsuario(Usuario usuarioActualizado) {
         try (Reader reader = new FileReader("Usuario.json")) {
             Gson gson = new Gson();
@@ -348,7 +368,7 @@ public class CasaControlador implements Initializable{
             e.printStackTrace();
         }
     }
-  
+    /*
     private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
         List<Casa> casas = usuario.getCasa();
         if (casas == null) {
@@ -369,16 +389,10 @@ public class CasaControlador implements Initializable{
         }
 
         usuario.setCasa(casas);
-    }
-    
-    private void limpiarArchivos() {
-        try {
-            new PrintWriter("Areas.json").close();
-            new PrintWriter("Dispositivos.json").close();
-            actualizarListViewsDespuesDeLimpiar();
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+    }*/
+    private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
+        MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
+        mariaDB.actualizarCasaUsuario(usuario, nuevaCasa); // Llamar al método desde la instancia
     }
     
     private void actualizarListViewsDespuesDeLimpiar() {

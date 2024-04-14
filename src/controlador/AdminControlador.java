@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.google.gson.JsonObject;
 
+import bbdd.MariaDB;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
+import pojo.Admin;
 
 public class AdminControlador {
 	
@@ -21,12 +23,9 @@ public class AdminControlador {
 
     private Stage stage;
     
-
     @FXML
     private MenuItem cerrarSesionButton;
-
     
-
     public void setStage(Stage stage) {
         this.stage = stage;
     }
@@ -35,6 +34,19 @@ public class AdminControlador {
         return stage;
     }
     
+    public void setDatosAdmin(String email) {
+        // Crear una instancia de TuClase
+        MariaDB mariadb = new MariaDB();
+
+        // Llamar al método obtenerNombreAdmin para obtener el nombre del administrador
+        String nombreAdmin = mariadb.obtenerNombreAdmin(email);
+
+        // Mostrar el nombre del administrador en el objeto lblNombreAdmin
+        Label lblNombreAdmin = new Label();
+        lblNombreAdmin.setText("¡Bienvenido " + nombreAdmin + "!");
+        // Asegúrate de agregar el objeto lblNombreAdmin a tu escena
+    }
+/*    
     private JsonObject datosAdmin;
 
     public void setDatosAdmin(JsonObject datosAdmin) {
@@ -44,6 +56,7 @@ public class AdminControlador {
         String email = datosAdmin.get("email").getAsString();
         lblNombreAdmin.setText("¡Bienvenido " + nombre + "!");
     }
+*/
     
     //Funcion Para cerrar sesion
     @FXML

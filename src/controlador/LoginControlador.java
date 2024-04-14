@@ -171,7 +171,7 @@ public class LoginControlador {
          loader.setController(controlAdmin);
          Parent root = loader.load();
          
-         controlAdmin.setDatosAdmin(admin);
+         //controlAdmin.setDatosAdmin(admin);
 
          Node source = (Node) event.getSource();
          stage = (Stage) source.getScene().getWindow();
