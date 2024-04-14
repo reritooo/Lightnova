@@ -10,21 +10,23 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8.0.171">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <GridPane layoutX="200.0" layoutY="92.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
-            <RowConstraints maxHeight="127.0" minHeight="10.0" prefHeight="25.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="226.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="103.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="127.0" minHeight="10.0" prefHeight="96.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="113.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="113.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="116.0" minHeight="10.0" prefHeight="116.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <JFXTextField fx:id="textInquilino" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Nombre Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-            <JFXButton fx:id="botonFormulario" onAction="#agregarInquilino" prefHeight="57.0" prefWidth="133.0" styleClass="optionBtn" stylesheets="@../../bin/Vistas/vistasVentanas.css" text="Boton" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <JFXButton fx:id="botonFormulario" onAction="#agregarInquilino" prefHeight="57.0" prefWidth="133.0" styleClass="optionBtn" stylesheets="@../../bin/Vistas/vistasVentanas.css" text="Boton" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
             <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                <GridPane.margin>
                   <Insets right="30.0" />
@@ -33,6 +35,9 @@
                   <Image url="@Logo_LightNova_Editado.png" />
                </image>
             </ImageView>
+            <JFXTextField fx:id="emailInquilino" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Email Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+            <JFXTextField fx:id="apellidoInquilino" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Apellido Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <JFXTextField fx:id="userNameInq" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Username Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
          </children>
       </GridPane>
    </children>

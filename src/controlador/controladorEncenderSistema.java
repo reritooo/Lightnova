@@ -9,7 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import pojo.Dispositivo;
-
+import bbdd.MariaDB;
 public class controladorEncenderSistema {
 
     @FXML
@@ -24,6 +24,11 @@ public class controladorEncenderSistema {
     @FXML
     void encenderSistema(ActionEvent event) {
     	
+    	MariaDB mariadb = new MariaDB();
+    	
+    	 mariadb.encenderSistema();
+      	 Stage stage = (Stage) encenderSistemaButton.getScene().getWindow();
+         stage.close();
     }
 
 	public void setStage(Stage primaryStage) {

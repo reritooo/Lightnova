@@ -86,6 +86,8 @@ public class controladorVistaPrincipal implements Initializable {
     
     private Usuario usuario;
     
+    //Variable que nos dice si esta en bajo consumo ya o no.
+    static boolean bajoConsumo = false;
 
 
 
@@ -280,6 +282,8 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML
     void activarBajoConsumo(ActionEvent event) {
     	try {
+    		
+    		if(bajoConsumo ==false) {
     		Node source = (Node) event.getSource();
     		
     		Stage primaryStage = (Stage) source.getScene().getWindow();
@@ -296,16 +300,18 @@ public class controladorVistaPrincipal implements Initializable {
 			
 			nuevaStage.setScene(new Scene(root));
 			nuevaStage.show();
+    		
+			bajoConsumo = true;
+			
+    		}
+    			
+    		
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
     }
     
 
-    
-
-	
-		
 
 	
     @FXML
@@ -524,6 +530,7 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML
     void activarAltoConsumo(ActionEvent event) {
     	try {
+    		if(bajoConsumo == true) {
     		Node source = (Node) event.getSource();
     		
     		Stage primaryStage = (Stage) source.getScene().getWindow();
@@ -543,9 +550,13 @@ public class controladorVistaPrincipal implements Initializable {
 			
 			nuevaStage.setScene(new Scene(root));
 			nuevaStage.show();
+			bajoConsumo = false;
+			
+    		}
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+		
     }
     
 	@Override

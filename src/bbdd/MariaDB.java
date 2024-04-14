@@ -8,10 +8,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
+
+import pojo.Areas;
 
 public class MariaDB {
     static final String USER = "root";
     static final String PASS = "";
+    static int userIdActual = -1;
+    static int casaIdActual = -1;
 
     // Esta función se va a encargar de buscar el usuario en la bd y confirmar la contraseña.
     // Si todo va bien, el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
@@ -21,7 +26,7 @@ public class MariaDB {
         PreparedStatement stmt = null;
         ResultSet rs = null;
         int resultadoRol = -3; // Valor por defecto en caso de fallo
-
+        
         try {
             conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
             
@@ -33,6 +38,9 @@ public class MariaDB {
 
             if (rs.next()) {
                 int user_id = rs.getInt("user_id");
+                userIdActual = user_id;
+                casaIdActual = obtenerCasaID(user_id);
+                
                 rs.close();
                 stmt.close();
                 
@@ -71,7 +79,179 @@ public class MariaDB {
 
         return resultadoRol;
     }
-
+    
+    public static int obtenerCasaID(int userId){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "SELECT casa_id FROM miembroscasa WHERE user_id =?";
+        	stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, userId);
+            rs = stmt.executeQuery();
+            
+            if(rs.next()) {
+        
+	        	int resultado = rs.getInt("casa_id");
+	        	return resultado;
+        	
+            }
+        }
+        	catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+		return -1;
+        
+    }
+   
+    
+    //Funcion que agrega un inquilino a la base de datos
+    public static void agregarInquilinoPrincipal(String nombre,String apellido,String email,String username){
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"');";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+    }
+    
+    //Funcion que pone todos los sensores de la casa que se esta manejando como encendidos
+    public static void encenderSistema() {
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "UPDATE sensores JOIN areas ON sensores.area_id = areas.area_id SET sensores.encendido ="+1+" WHERE areas.casaAreas_id ="+casaIdActual+";";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+    }
+    
+    //Funcion que pone todos los sensores de la casa que se esta manejando como apagados
+    public static void apagarSistema() {
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "UPDATE sensores JOIN areas ON sensores.area_id = areas.area_id SET sensores.encendido ="+0+" WHERE areas.casaAreas_id ="+casaIdActual+";";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+    }
+    
+    public static void activarBajoConsumo() {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "UPDATE datosAreas da\r\n"
+        			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
+        			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
+        			+ "SET da.consumo = da.consumo / 2\r\n"
+        			+ "WHERE c.casa_id =?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, casaIdActual);
+        	stmt.executeQuery();
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+    }
+    
+    public static void activarAltoConsumo(){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	String sql = "UPDATE datosAreas da\r\n"
+        			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
+        			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
+        			+ "SET da.consumo = da.consumo * 2\r\n"
+        			+ "WHERE c.casa_id =?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, casaIdActual);
+        	stmt.executeQuery();
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
     // Método para hashear un string usando SHA-256
     // Usamos esta función cuando queramos hacer un login de cualquier usuario.
     public static String hashString(String input) {

@@ -9,7 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import pojo.Casa;
-
+import bbdd.MariaDB;
 public class controladorLowMode {
 
     @FXML
@@ -32,6 +32,9 @@ public class controladorLowMode {
     @FXML
     void bajoConsumo(ActionEvent event) {
     	
+    	MariaDB mariadb = new MariaDB();
+    	
+    	mariadb.activarBajoConsumo();
     	//Cerrar Ventana
         Stage stage = (Stage) bajoConsumoButton.getScene().getWindow();
         stage.close();

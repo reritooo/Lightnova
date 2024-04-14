@@ -165,13 +165,13 @@ public class LoginControlador {
          controlRegister.setStage(nuevaStage);
     }
 
-    private void abrirVentanaAdmin(JsonObject admin, ActionEvent event) throws IOException {
+    private void abrirVentanaAdmin(ActionEvent event) throws IOException {
     	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
          AdminControlador controlAdmin = new AdminControlador();
          loader.setController(controlAdmin);
          Parent root = loader.load();
          
-         controlAdmin.setDatosAdmin(admin);
+         //controlAdmin.setDatosAdmin(admin);
 
          Node source = (Node) event.getSource();
          stage = (Stage) source.getScene().getWindow();

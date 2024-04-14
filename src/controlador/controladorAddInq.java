@@ -8,7 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
-
+import bbdd.MariaDB;
 public class controladorAddInq {
 
     @FXML
@@ -16,6 +16,17 @@ public class controladorAddInq {
 
     @FXML
     private JFXButton botonFormulario;
+    
+    @FXML
+    private JFXTextField emailInquilino;
+    
+    @FXML
+    private JFXTextField apellidoInquilino;
+
+
+    @FXML
+    private JFXTextField userNameInq;
+
     
     public String getNombre() {
 		return nombre;
@@ -36,8 +47,15 @@ public class controladorAddInq {
     	controladorVistaPrincipal controladorPrincipal = new controladorVistaPrincipal();
     	
     	String nombre = textInquilino.getText();
+    	String email = emailInquilino.getText();
+    	String apellido = apellidoInquilino.getText();
+    	String username = userNameInq.getText();
     	
-    	controladorPrincipal.setNombreInquilino(nombre);
+    	MariaDB mariadb = new MariaDB();
+    	
+    	mariadb.agregarInquilinoPrincipal(nombre,apellido,email,username);
+    	
+    	//controladorPrincipal.setNombreInquilino(nombre);
     	
         Stage stage = (Stage) botonFormulario.getScene().getWindow();
         stage.close();
