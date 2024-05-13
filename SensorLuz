@@ -1,0 +1,34 @@
+// Incluye la librería necesaria para el sensor KY-018
+#include <Arduino.h>
+#include <Wire.h>
+#include <BH1750.h>
+
+// Declara el pin al que está conectado el sensor KY-018 (puede variar según la conexión física)
+#define LIGHT_SENSOR_PIN 4
+
+// Crea una instancia del objeto BH1750 para controlar el sensor
+BH1750 lightSensor;
+
+void setup() {
+  // Inicializa la comunicación serial para la visualización de resultados
+  Serial.begin(9600);
+  
+  // Inicializa el sensor de luz con una dirección I2C predeterminada (0x23)
+  lightSensor.begin();
+  
+  // Configura el modo de medición (HIGH_RES_MODE)
+  lightSensor.setMode(BH1750::ONE_TIME_HIGH_RES_MODE);
+}
+
+void loop() {
+  // Lee la intensidad de luz en lux
+  uint16_t lightIntensity = lightSensor.readLightLevel();
+  
+  // Muestra los resultados en el monitor serie
+  Serial.print("Intensidad de luz: ");
+  Serial.print(lightIntensity);
+  Serial.println(" lux");
+  
+  // Espera un breve período de tiempo antes de la próxima lectura
+  delay(1000);
+}
