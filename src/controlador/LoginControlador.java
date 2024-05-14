@@ -111,9 +111,9 @@ public class LoginControlador {
         
         if(resultado == 1) {
         	abrirVentanaAdmin(event); //Abre la ventana de Administrador
-        }else if( resultado == 2) {//Abre la ventana de Usuario-Propietario
+        }else if( resultado == 2) { //Abre la ventana de Usuario-Propietario
         	abrirVentanaMain(event);
-        }else if(resultado == 3) {
+        }else if(resultado == 3) { //Abrir la venta de Usuario-Inquilino
         	abrirVentanaMain(event);
         }else {
         	lblMensaje.setText("Credenciales incorrectas.");
@@ -182,7 +182,6 @@ public class LoginControlador {
          nuevaStage.show();
          controlAdmin.setStage(nuevaStage);
     }
-
     @FXML
     void btnEntrarClicked(ActionEvent event) throws IOException {
         String email = EditTextEmail.getText();
@@ -193,9 +192,7 @@ public class LoginControlador {
         } else {
             verificarTipoUsuarioPorEmail(email, password, event);
         }
-    }
-    
-    
+    }    
     //NUEVO -- SQL
 
     

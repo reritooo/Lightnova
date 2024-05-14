@@ -12,6 +12,7 @@ import com.google.gson.JsonObject;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 
+import bbdd.MariaDB;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -59,6 +60,7 @@ public class RegisterControlador {
 
     @FXML
     void abrirVentanaLogin(ActionEvent event) {
+    	/*
         String nombre = EditTextNombre.getText();
         String apellido = EditTextApellido.getText();
         String usuario = EditTextUsuario.getText();
@@ -157,5 +159,20 @@ public class RegisterControlador {
                 e.printStackTrace();
             }
         }
-    }
+        */
+        String nombre = EditTextNombre.getText();
+        String apellido = EditTextApellido.getText();
+        String usuario = EditTextUsuario.getText();
+        String password = EditTextPassword.getText();
+        String email = EditTextEmail.getText();
+    	
+    	 MariaDB mariadb = new MariaDB();
+    	 boolean registroCorrecto = mariadb.registrarUsuario(email, nombre, apellido, password, usuario);
+    	
+    	 if(registroCorrecto) {
+    		 lblMensaje.setText("Registro exitoso. Usuario guardado correctamente.");
+    	 }else {
+    		 lblMensaje.setText("Ya existe una cuenta con ese email.");
+    	 }
+    }   
 }

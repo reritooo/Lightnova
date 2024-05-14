@@ -84,6 +84,48 @@ public class MariaDB {
         return resultadoRol;
     }
     
+    public static boolean registrarUsuario(String correo, String nombre, String apellido
+    		, String password,String userName ) {
+    	Connection conn = null;
+    	Statement stmt = null;
+    	Statement stmt2 = null;
+    	ResultSet rs = null;
+    	
+    	try {
+    		conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+    		String sql = "SELECT email FROM usuarios WHERE email= '"+correo+"';";
+    		stmt = conn.createStatement();
+    		rs = stmt.executeQuery(sql);
+    		
+    		if(rs.next()) {
+    			return false; //Devolvemos false, si ya hay un correo identico
+    		}else {
+    			try {
+    				sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+correo+"','"+nombre+"','"+apellido+"',"+2+",'"+userName+"');";
+        			stmt2 = conn.createStatement();
+        			stmt2.executeQuery(sql);
+    			}catch (SQLException se) {
+    	            se.printStackTrace();
+    	        }
+    			
+    		}
+    	}catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    	
+		return true;
+    	
+    	
+    }
+    
     public static int obtenerCasaID(int userId){
         Connection conn = null;
         PreparedStatement stmt = null;
