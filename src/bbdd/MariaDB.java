@@ -19,9 +19,9 @@ import pojo.Usuario;
 
 
 public class MariaDB {
-	static final String DB_URL = "jdbc:mariadb://127.0.0.1:3307/pruebasproyecto";
-    static final String USER = "root";
-    static final String PASS = "";
+	static final String DB_URL = "jdbc:mariadb://195.235.211.197:3306/BaseDeDatos";
+    static final String USER = "piilightnova";
+    static final String PASS = "lightnova";
     static int userIdActual = -1;
     static int casaIdActual = -1;
 
