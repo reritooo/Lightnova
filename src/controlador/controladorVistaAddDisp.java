@@ -161,7 +161,7 @@ public ObservableList<String> Lista;
                 if (dispositivos == null) {
                     dispositivos = new ArrayList<>();
                     area.setDispositivo(dispositivos);
-                }
+                }	
                 //dispositivos.add(new Dispositivo(nombre, nombreArea, consumoAdicional, temperaturaAdicional, calidadAdicional, true));
                 
                 double consumoTotal = dispositivos.stream().mapToDouble(Dispositivo::getConsumo).sum();

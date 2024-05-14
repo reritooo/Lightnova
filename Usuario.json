@@ -350,7 +350,6 @@
                 "nombre": "a",
                 "area": "Salon",
                 "consumo": 1.0,
-                "temperatura": 1.0,
                 "calidadaire": 1.0,
                 "encendido": true
               },
@@ -410,5 +409,8 @@
   },
   {
     "email": "godiefra@gmail.com"
+  },
+  {
+    "email": "aa@gmail.com"
   }
 ]

@@ -47,79 +47,7 @@ public class Main extends Application {
 		//Descomentar esta linea
 
 		launch(args);
-		/*
-
-		//launch(args);
-
-		System.out.println("prueba");
-		Connection conn = null;
-		Statement stmt = null;
-		String sql;
 		
-		try {
-			Class.forName("org.mariadb.jdbc.Driver");
-			System.out.println("Connecting to a selected database...");
-			
-            conn = DriverManager.getConnection(
-                    "jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
-            System.out.println("Connectado a la Base de Datos...");
-            
-            sql = "SELECT * FROM usuarios";	
-
-            sql = "SELECT username FROM usuarios where user_id =" + String.valueOf(numero);
-
-            stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
-
-            while(rs.next()) {
-            	int id = rs.getInt("user_id");
-            	String email = rs.getString("email");
-            	String nombre = rs.getString("nombre");
-            	String apellido = rs.getString("apellido");
-            	
-				System.out.print( "ID = " + id );
-				System.out.print( ", email = " + email );
-				System.out.print( ", nombre = " + nombre);
-				System.out.println( ", apellido= " + apellido );
-            }
-
-            
-            if(rs.next()) {
-            	String username = rs.getString("username");
-            	System.out.println(username);
-            }else {
-            	System.out.println("No hay datos");
-            }
-            
-
-            rs.close();
-            stmt.close();
-		}catch (SQLException se) {
-            //Handle errors for JDBC
-            se.printStackTrace();
-        } catch (Exception e) {
-            //Handle errors for Class.forName
-            e.printStackTrace();
-        } finally {
-            //finally block used to close resources
-            try {
-                if (stmt != null) {
-                    conn.close();
-                }
-            } catch (SQLException se) {
-            }// do nothing
-            try {
-                if (conn != null) {
-                    conn.close();
-                }
-            } catch (SQLException se) {
-                se.printStackTrace();
-            }//end finally try
-        }//end try
-
-        */
-       //System.out.println("Fin Codigo!");
-
         
         System.out.println("Fin Codigo!");
 
