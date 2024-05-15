@@ -19,7 +19,7 @@ import pojo.Usuario;
 
 
 public class MariaDB {
-	static final String DB_URL = "jdbc:mariadb://195.235.211.197:3306/BaseDeDatos";
+	static final String DB_URL = "jdbc:mariadb://195.235.211.197:3306/piilightnova";
     static final String USER = "piilightnova";
     static final String PASS = "lightnova";
     static int userIdActual = -1;
@@ -92,7 +92,7 @@ public class MariaDB {
     	ResultSet rs = null;
     	
     	try {
-    		conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+    		conn = DriverManager.getConnection(DB_URL, USER, PASS);
     		String sql = "SELECT email FROM usuarios WHERE email= '"+correo+"';";
     		stmt = conn.createStatement();
     		rs = stmt.executeQuery(sql);
@@ -132,7 +132,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "SELECT casa_id FROM miembroscasa WHERE user_id =?";
         	stmt = conn.prepareStatement(sql);
             stmt.setInt(1, userId);
@@ -168,7 +168,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"');";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
@@ -194,7 +194,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "UPDATE sensores JOIN areas ON sensores.area_id = areas.area_id SET sensores.encendido ="+1+" WHERE areas.casaAreas_id ="+casaIdActual+";";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
@@ -220,7 +220,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "UPDATE sensores JOIN areas ON sensores.area_id = areas.area_id SET sensores.encendido ="+0+" WHERE areas.casaAreas_id ="+casaIdActual+";";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
@@ -245,7 +245,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "UPDATE datosAreas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
@@ -275,7 +275,7 @@ public class MariaDB {
         ResultSet rs = null;
         
         try {
-        	conn = DriverManager.getConnection("jdbc:mariadb://127.0.0.1:3307/pruebasproyecto", USER, PASS);
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "UPDATE datosAreas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
