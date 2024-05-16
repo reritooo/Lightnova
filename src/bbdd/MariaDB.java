@@ -289,7 +289,7 @@ public class MariaDB {
         
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = "UPDATE datosAreas da\r\n"
+        	String sql = "UPDATE datosareas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
         			+ "SET da.consumo = da.consumo / 2\r\n"
@@ -319,7 +319,7 @@ public class MariaDB {
         
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = "UPDATE datosAreas da\r\n"
+        	String sql = "UPDATE datosareas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
         			+ "SET da.consumo = da.consumo * 2\r\n"

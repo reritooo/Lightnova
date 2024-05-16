@@ -112,9 +112,11 @@ public class LoginControlador {
         if(resultado == 1) {
         	abrirVentanaAdmin(event); //Abre la ventana de Administrador
         }else if( resultado == 2) { //Abre la ventana de Usuario-Propietario
-        	abrirVentanaMain(event);
+        	abrirVentanaMain(event); //LINEA ORIGINAL
+        	//abrirVentanaAdmin(event); //Esta linea es solo para probar
         }else if(resultado == 3) { //Abrir la venta de Usuario-Inquilino
-        	abrirVentanaMain(event);
+        	abrirVentanaMain(event); //LINEA ORIGINAL
+        	//abrirVentanaAdmin(event); // ESTA linea es solo para probar
         }else {
         	lblMensaje.setText("Credenciales incorrectas.");
         }
