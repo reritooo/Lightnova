@@ -84,6 +84,7 @@ public class MariaDB {
         return resultadoRol;
     }
     
+    
     public static boolean registrarUsuario(String correo, String nombre, String apellido
     		, String password,String userName ) {
     	Connection conn = null;
@@ -116,6 +117,7 @@ public class MariaDB {
                 if (rs != null) rs.close();
                 if (stmt != null) stmt.close();
                 if (conn != null) conn.close();
+                if(guardarPassword(password,correo)); //Llamamos a la funcion que guarda la contraseña hasheada
             } catch (SQLException e) {
                 e.printStackTrace();
             }
@@ -124,6 +126,47 @@ public class MariaDB {
 		return true;
     	
     	
+    }
+    
+    //Funcion para guardar las contraseñas al registrarse
+    
+    public static boolean guardarPassword(String password,String email){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        String passwordCifrado = hashString(password);
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT user_id FROM usuarios WHERE email =?";
+        	stmt = conn.prepareStatement(sql);
+            stmt.setString(1, email);
+            rs = stmt.executeQuery();
+            
+            if(rs.next()) {
+            	int user_id = rs.getInt("user_id"); //Recogemos el user_id asociado al correo
+            	sql = "INSERT INTO contrasenas(user_id,contrasenaCifrada) Values('"+ user_id+"','"+passwordCifrado+"');" ;
+            	stmt = conn.prepareStatement(sql);
+            	stmt.executeQuery(sql);
+            	
+            }else {
+            	return false; //Ocurrio un fallo
+            }
+ 
+        }catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return true;
     }
     
     public static int obtenerCasaID(int userId){

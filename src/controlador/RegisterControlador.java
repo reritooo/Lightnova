@@ -16,6 +16,7 @@ import bbdd.MariaDB;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -59,7 +60,7 @@ public class RegisterControlador {
     }
 
     @FXML
-    void abrirVentanaLogin(ActionEvent event) {
+    void abrirVentanaLogin(ActionEvent event) throws IOException {
     	/*
         String nombre = EditTextNombre.getText();
         String apellido = EditTextApellido.getText();
@@ -168,11 +169,30 @@ public class RegisterControlador {
     	
     	 MariaDB mariadb = new MariaDB();
     	 boolean registroCorrecto = mariadb.registrarUsuario(email, nombre, apellido, password, usuario);
-    	
+    	 //boolean registroCorrecto = true;
     	 if(registroCorrecto) {
     		 lblMensaje.setText("Registro exitoso. Usuario guardado correctamente.");
-    	 }else {
+    		 
+             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+             LoginControlador loginControlador = new LoginControlador();
+             loader.setController(loginControlador);
+             Parent root = loader.load();
+             
+             Node source = (Node) event.getSource();
+             stage = (Stage) source.getScene().getWindow();
+             stage.close();
+             
+             
+             Stage nuevaStage = new Stage();
+             nuevaStage.setScene(new Scene(root));
+             nuevaStage.show();
+             loginControlador.setStage(nuevaStage);
+    		 
+    	 }else if(!registroCorrecto) {
     		 lblMensaje.setText("Ya existe una cuenta con ese email.");
+
+    	 }else {
+    		 lblMensaje.setText("Ha ocurrido un error, intentelo de nuevo.");
     	 }
     }   
 }
