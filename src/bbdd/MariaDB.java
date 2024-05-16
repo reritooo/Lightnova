@@ -22,8 +22,9 @@ public class MariaDB {
 	static final String DB_URL = "jdbc:mariadb://195.235.211.197:3306/piilightnova";
     static final String USER = "piilightnova";
     static final String PASS = "lightnova";
-    static int userIdActual = -1;
-    static int casaIdActual = -1;
+    public static int userIdActual = -1;
+    public static int casaIdActual = -1;
+    public static boolean bajoConsumoActivado = false;
 
     // Esta función se va a encargar de buscar el usuario en la bd y confirmar la contraseña.
     // Si todo va bien, el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
@@ -47,6 +48,7 @@ public class MariaDB {
                 int user_id = rs.getInt("user_id");
                 userIdActual = user_id;
                 casaIdActual = obtenerCasaID(user_id);
+                bajoConsumoActivado = bajoConsumoActivado();
                 
                 rs.close();
                 stmt.close();
@@ -168,6 +170,60 @@ public class MariaDB {
         
         return true;
     }
+    
+    //Revisamos si la variable bajoConsumo ya esta activada en la casa
+    public static boolean bajoConsumoActivado() {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        PreparedStatement stmt2 = null;
+        ResultSet rs = null;
+        ResultSet rs2 = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT area_id FROM areas WHERE casaAreas_id =?";
+        	stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, casaIdActual);
+            rs = stmt.executeQuery();
+            
+            if(rs.next()) {
+            	int area_id = rs.getInt("area_id"); 
+            	String sql2 = "SELECT BajoConsumo from datosareas WHERE areaDatos_id =?";
+            	stmt2 = conn.prepareStatement(sql2);
+            	stmt2.setInt(1, area_id);
+            	rs2 = stmt2.executeQuery();
+            	
+            	if(rs2.next()) {
+            		int encendidoComprobante = rs2.getInt("BajoConsumo");
+            		if(encendidoComprobante == 0) {
+            			return false; //Devolvemos false si esta apagado el bajoConsumo
+            		}else {
+            			return true; //Devolvemos true si esta encendido el bajoConsumo
+            		}
+            	}
+            	
+            }else {
+            	return false; //Ocurrio un fallo
+            }
+ 
+        }catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+                if (rs2 != null) rs.close();
+                if (stmt2 != null) stmt.close();
+                
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return true;
+    }
+    
     
     public static int obtenerCasaID(int userId){
         Connection conn = null;
@@ -292,11 +348,13 @@ public class MariaDB {
         	String sql = "UPDATE datosareas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
-        			+ "SET da.consumo = da.consumo / 2\r\n"
+        			+ "SET da.consumo = da.consumo / 2,da.BajoConsumo = 1\r\n"
         			+ "WHERE c.casa_id =?;";
         	stmt = conn.prepareStatement(sql);
         	stmt.setInt(1, casaIdActual);
         	stmt.executeQuery();
+        	bajoConsumoActivado = false;
+        	
         	
         } catch (SQLException se) {
             se.printStackTrace();
@@ -322,12 +380,12 @@ public class MariaDB {
         	String sql = "UPDATE datosareas da\r\n"
         			+ "JOIN areas a ON da.areaDatos_id = a.area_id\r\n"
         			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
-        			+ "SET da.consumo = da.consumo * 2\r\n"
+        			+ "SET da.consumo = da.consumo * 2,da.BajoConsumo = 0\r\n"
         			+ "WHERE c.casa_id =?;";
         	stmt = conn.prepareStatement(sql);
         	stmt.setInt(1, casaIdActual);
         	stmt.executeQuery();
-        	
+        	bajoConsumoActivado = true;;
         } catch (SQLException se) {
             se.printStackTrace();
         } finally {

@@ -37,6 +37,7 @@ import pojo.Areas;
 import pojo.Casa;
 import pojo.Dispositivo;
 import pojo.Usuario;
+import bbdd.MariaDB;
 
 public class controladorVistaPrincipal implements Initializable {
 
@@ -86,8 +87,11 @@ public class controladorVistaPrincipal implements Initializable {
     
     private Usuario usuario;
     
+    //Creamos el objeto MariaDB para llamar a las funciones
+    static MariaDB mariadb = new MariaDB();
+    
     //Variable que nos dice si esta en bajo consumo ya o no.
-    static boolean bajoConsumo = false;
+    static boolean bajoConsumo = mariadb.bajoConsumoActivado;
 
 
 
