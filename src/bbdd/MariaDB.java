@@ -466,14 +466,32 @@ public class MariaDB {
         return nombre;
     }
     
+    //Funcion que nos devuelve la lista de areas correspondientes al id de la casa
     public List<Areas> obtenerAreas() {
         List<Areas> areas = new ArrayList<>();
-        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
-             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM areas");
-             ResultSet rs = stmt.executeQuery()) {
+        
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = 	"SELECT a.nombreArea, da.consumo, da.humedad, da.temperatura, da.caaire\r\n"
+             		+ "FROM areas a\r\n"
+             		+ "JOIN datosareas da ON a.area_id = da.areaDatos_id\r\n"
+             		+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
+             		+ "WHERE c.casa_id = ?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, casaIdActual);
+        	rs = stmt.executeQuery();
             while (rs.next()) {
                 Areas area = new Areas();
                 area.setNombre(rs.getString("nombreArea"));
+                area.setConsumoMedio(rs.getFloat("consumo"));
+                area.setTemperatura(rs.getFloat("temperatura"));
+                area.setCalidadAire(rs.getFloat("caaire"));
+                area.setHumedad(rs.getFloat("humedad"));
                 // Añadir más campos según la estructura de tu tabla
                 areas.add(area);
             }

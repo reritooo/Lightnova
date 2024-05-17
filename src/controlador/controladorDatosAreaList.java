@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.chart.XYChart.Series;
 import javafx.scene.control.Label;
 import pojo.Areas;
 
@@ -49,17 +50,17 @@ public class controladorDatosAreaList implements Initializable{
 			}
 		}
 		
-        XYChart.Series<String,Double> series1 = new XYChart.Series();
-        XYChart.Series<String,Double>  series2 = new XYChart.Series();
-        XYChart.Series<String,Double>  series3 = new XYChart.Series();
+        XYChart.Series<String,Double> series1 = new Series<String, Double>();
+        XYChart.Series<String,Double>  series2 = new Series<String, Double>();
+        XYChart.Series<String,Double>  series3 = new Series<String, Double>();
 
         series1.setName("Consumo");
         series2.setName("Temperatura");
         series3.setName("Calidad del aire");
            
-        series1.getData().add(new XYChart.Data(nombreArea, consumoMedio));
-        series3.getData().add(new XYChart.Data(nombreArea, temperatura));
-        series2.getData().add(new XYChart.Data(nombreArea, temperatura));
+        series1.getData().add(new XYChart.Data<String, Double>(nombreArea, consumoMedio));
+        series3.getData().add(new XYChart.Data<String, Double>(nombreArea, temperatura));
+        series2.getData().add(new XYChart.Data<String, Double>(nombreArea, temperatura));
         
         
         graficoAreaConsumo.getData().add(series1);

@@ -20,8 +20,8 @@
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="223.0" vgrow="SOMETIMES" />
             <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="70.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="277.0" minHeight="10.0" prefHeight="214.0" vgrow="SOMETIMES" />

@@ -9,6 +9,7 @@ public class Areas{
 	private Double consumoMedio;
 	private Double calidadAire;
 	private Double temperatura;
+	private Float humedad;
 	private List<Dispositivo> Dispositivo;
 	
 	public int getId() {
@@ -20,14 +21,14 @@ public class Areas{
 	public Double getTemperatura() {
 		return temperatura;
 	}
-	public void setTemperatura(Double temperatura) {
-		this.temperatura = temperatura;
+	public void setTemperatura(float f) {
+		this.temperatura = (double) f;
 	}
 	public Double getCalidadAire() {
 		return calidadAire;
 	}
-	public void setCalidadAire(Double calidadAire) {
-		this.calidadAire = calidadAire;
+	public void setCalidadAire(float f) {
+		this.calidadAire = (double) f;
 	}
 	
 	public String getNombre() {
@@ -46,13 +47,19 @@ public class Areas{
 	public Double getConsumoMedio() {
 		return consumoMedio;
 	}
-	public void setConsumoMedio(Double consumoMedio) {
-		this.consumoMedio = consumoMedio;
+	public void setConsumoMedio(float f) {
+		this.consumoMedio = (double) f;
 	}
 	public List<Dispositivo> getDispositivo() {
 		return Dispositivo;
 	}
 	public void setDispositivo(List<Dispositivo> dispositivo) {
 		Dispositivo = dispositivo;
+	}
+	public Float getHumedad() {
+		return humedad;
+	}
+	public void setHumedad(Float humedad) {
+		this.humedad = humedad;
 	}
 }

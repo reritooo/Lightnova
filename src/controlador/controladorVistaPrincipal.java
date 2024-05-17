@@ -384,12 +384,12 @@ public class controladorVistaPrincipal implements Initializable {
     
     //Metodo para agregar elementos a la ListView de Areas
     public void setListaAreas() {
-    	List<Areas> areasLista = areasList;
+    	areasList = mariadb.obtenerAreas();
     	
 
     	//Creamos una lista apartir de la lista de Dispositivos
     	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
-    	for (Areas area: areasLista) {
+    	for (Areas area: areasList) {
     		nombresAreas.add(area.getNombre());
     	}
     	//Actualizamos el ListView
@@ -570,7 +570,7 @@ public class controladorVistaPrincipal implements Initializable {
 		//setListaDisp();
 		
 		
-		
+		setListaAreas();
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento
