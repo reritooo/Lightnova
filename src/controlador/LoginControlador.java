@@ -63,48 +63,7 @@ public class LoginControlador {
     }
     
     private void verificarTipoUsuarioPorEmail(String email, String password, ActionEvent event) throws IOException {
-        /*
-    	Gson gson = new Gson();
-        JsonArray jsonArrayUsuario;
-        JsonArray jsonArrayAdmin;
 
-        // Leer Usuario.json
-        try {
-            File fileUsuario = new File("Usuario.json");
-            if (fileUsuario.exists() && fileUsuario.isFile()) {
-                jsonArrayUsuario = gson.fromJson(new FileReader(fileUsuario), JsonArray.class);
-                for (JsonElement elemento : jsonArrayUsuario) {
-                    JsonObject usuario = elemento.getAsJsonObject();
-                    if (usuario.get("email").getAsString().equals(email) && usuario.get("password").getAsString().equals(password)) {
-
-                    	
-                    	abrirVentanaMain(usuario, event);
-                        return;
-                    }
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-
-        // Leer Admin.json
-        try {
-            File fileAdmin = new File("Admin.json");
-            if (fileAdmin.exists() && fileAdmin.isFile()) {
-                jsonArrayAdmin = gson.fromJson(new FileReader(fileAdmin), JsonArray.class);
-                for (JsonElement elemento : jsonArrayAdmin) {
-                    JsonObject admin = elemento.getAsJsonObject();
-                    if (admin.get("email").getAsString().equals(email) && admin.get("password").getAsString().equals(password)) {
-                        abrirVentanaAdmin(admin, event);
-                        return;
-                    }
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        */
         MariaDB mariadb = new MariaDB();
     	
         int resultado = mariadb.loginPrincipal(email, password);
