@@ -205,14 +205,14 @@ public class MariaDB {
    
     
     //Funcion que agrega un inquilino a la base de datos
-    public static void agregarInquilinoPrincipal(String nombre,String apellido,String email,String username){
+    public static void agregarInquilinoPrincipal(String nombre,String apellido,String email,String username,String contraseña){
         Connection conn = null;
         Statement stmt = null;
         ResultSet rs = null;
         
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"');";
+        	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username,contraseña) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"','"+contraseña+"');";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
         	

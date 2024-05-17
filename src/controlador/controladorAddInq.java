@@ -2,6 +2,7 @@ package controlador;
 
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
@@ -26,6 +27,9 @@ public class controladorAddInq {
 
     @FXML
     private JFXTextField userNameInq;
+    
+    @FXML
+    private JFXPasswordField contraseñaInq;
 
     
     public String getNombre() {
@@ -50,10 +54,12 @@ public class controladorAddInq {
     	String email = emailInquilino.getText();
     	String apellido = apellidoInquilino.getText();
     	String username = userNameInq.getText();
+    	String contraseña = contraseñaInq.getText();
+    
     	
     	MariaDB mariadb = new MariaDB();
     	
-    	mariadb.agregarInquilinoPrincipal(nombre,apellido,email,username);
+    	mariadb.agregarInquilinoPrincipal(nombre,apellido,email,username,contraseña);
     	
     	//controladorPrincipal.setNombreInquilino(nombre);
     	
