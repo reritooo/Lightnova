@@ -139,7 +139,7 @@ public ObservableList<String> Lista;
             labelAddDisp.setText("Error al guardar el dispositivo: " + e.getMessage());
         }
     }
-
+    /*
     private void actualizarArea(String nombre, String nombreArea, double consumoAdicional, double temperaturaAdicional, double calidadAdicional) {
         if (nombreArea == null || nombreArea.isEmpty()) {
             labelAddDisp.setText("El nombre de área no puede ser nulo o vacío.");
@@ -181,7 +181,8 @@ public ObservableList<String> Lista;
             labelAddDisp.setText("Error al actualizar el área: " + e.getMessage());
         }
     }
-
+    
+    */
     private void cerrarVentana(ActionEvent event) {
     	cargarListaAreas();
         Node source = (Node) event.getSource();

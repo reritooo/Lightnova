@@ -106,10 +106,9 @@
                         </ImageView>
                         <MenuBar maxHeight="30.0" maxWidth="80.0" minHeight="30.0" minWidth="50.0" prefHeight="32.0" prefWidth="50.0" styleClass="menuBton" stylesheets="@vistasVentanas.css" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                           <menus>
-                            <Menu fx:id="menuBar" mnemonicParsing="false" onAction="#addInquilino" text="Menu">
+                            <Menu fx:id="menuBar" mnemonicParsing="false" text="Menu">
                               <items>
-                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" text="Cerrar Sesion" />
-                                    <MenuItem mnemonicParsing="false" text="Añadir Inquilino" />
+                                <MenuItem fx:id="cerrarSesionButton" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesion" />
                               </items>
                             </Menu>
                           </menus>

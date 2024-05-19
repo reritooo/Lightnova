@@ -1,69 +1,61 @@
 package controlador;
-import com.jfoenix.controls.JFXButton;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.ListView;
-import javafx.stage.Modality;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 
 public class controladorVistaPrincipalInq {
 
-    @FXML 
-    public ListView<String> dispositivosLista;
+    @FXML
+    private Menu menuBar;
 
     @FXML
-    private JFXButton shutdownButton;
+    private MenuItem cerrarSesionButton;
 
+	public void setStage(Stage nuevaStage) {
+		// TODO Auto-generated method stub
+		
+	}
+	
     @FXML
-    private JFXButton showRoutineButton;
-    
-    @FXML
-    private JFXButton showNotificationsButton;
+    void cerrarSesion(ActionEvent event) {	
+        try {
+            // Obtén el MenuItem que desencadenó el evento
+            MenuItem menuItem = (MenuItem) event.getSource();
 
-    @FXML
-    public ListView<String> areasLista;
+            // Obtén el Node que contiene el MenuItem
+            Node node = menuItem.getParentPopup().getOwnerNode();
 
-    @FXML
-    void shutdownSystem(ActionEvent event) {
-    	try {
-    		FXMLLoader loaderApagarSistInq = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistemaInq.fxml"));
-    		
-    		controladorApagarSistInq controladorApagarSistInq = new controladorApagarSistInq();
-    		loaderApagarSistInq.setController(controladorApagarSistInq);
-    		
-    		Parent vistaApagarSistInq = loaderApagarSistInq.load();
-    		
-    		
-    		
-    		Stage stageApagarSistInq = new Stage();
-    		
-    		//Iniciamos la modalidad para evitar sobrecarga de pantallas
-    		
-    		stageApagarSistInq.initModality(Modality.WINDOW_MODAL);
-    		stageApagarSistInq.initOwner(((Node)(event.getSource())).getScene().getWindow());
-    		
-    		stageApagarSistInq.setScene(new Scene(vistaApagarSistInq));
-    		stageApagarSistInq.show();
-    		
-    	}catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
+            // Obtén la escena desde el Node
+            Scene scene = node.getScene();
 
+            // Obtén el Stage desde la Scene
+            Stage primaryStage = (Stage) scene.getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/LoginGUI.fxml"));
+
+            LoginControlador control = new LoginControlador();
+            
+            control.setStage(primaryStage);
+            loader.setController(control);
+
+            Parent root = loader.load();
+            
+            Stage nuevaStage = new Stage();
+            
+            primaryStage.close();
+            nuevaStage.setScene(new Scene(root));
+            nuevaStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+	}
    
-    
-    //Metodo para agregar elementos a la ListView de Dispositivos
-    public void setListaDisp(String item) {
-    	dispositivosLista.getItems().add(item);
-    }
-    
-    																																																				
 
 }
-
-

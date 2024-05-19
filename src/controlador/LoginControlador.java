@@ -74,7 +74,7 @@ public class LoginControlador {
         	abrirVentanaMain(event); //LINEA ORIGINAL
         	//abrirVentanaAdmin(event); //Esta linea es solo para probar
         }else if(resultado == 3) { //Abrir la venta de Usuario-Inquilino
-        	abrirVentanaMain(event); //LINEA ORIGINAL
+        	abrirVentanaInquilino(event); //LINEA ORIGINAL
         	//abrirVentanaAdmin(event); // ESTA linea es solo para probar
         }else {
         	lblMensaje.setText("Credenciales incorrectas.");
@@ -143,6 +143,25 @@ public class LoginControlador {
          nuevaStage.show();
          controlAdmin.setStage(nuevaStage);
     }
+    
+    
+    private void abrirVentanaInquilino(ActionEvent event) throws IOException {
+   	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaInquilino.fxml"));
+        controladorVistaPrincipalInq controlInquilino = new controladorVistaPrincipalInq();
+        loader.setController(controlInquilino);
+        Parent root = loader.load();
+        
+        //controlAdmin.setDatosAdmin(admin);
+
+        Node source = (Node) event.getSource();
+        stage = (Stage) source.getScene().getWindow();
+        stage.close();
+
+        Stage nuevaStage = new Stage();
+        nuevaStage.setScene(new Scene(root));
+        nuevaStage.show();
+        controlInquilino.setStage(nuevaStage);
+   }
     @FXML
     void btnEntrarClicked(ActionEvent event) throws IOException {
         String email = EditTextEmail.getText();

@@ -4,14 +4,16 @@
 <?import com.jfoenix.controls.JFXPasswordField?>
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="600.0" styleClass="parent" stylesheets="@vistasVentanas.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <GridPane layoutX="200.0" layoutY="92.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
@@ -24,12 +26,13 @@
             <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
             <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
             <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="103.0" vgrow="SOMETIMES" />
           <RowConstraints maxHeight="116.0" minHeight="10.0" prefHeight="116.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <JFXTextField fx:id="textInquilino" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Nombre Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-            <JFXButton fx:id="botonFormulario" onAction="#agregarInquilino" prefHeight="57.0" prefWidth="133.0" styleClass="optionBtn" stylesheets="@../../bin/Vistas/vistasVentanas.css" text="Registrar" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
-            <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+            <JFXButton fx:id="botonFormulario" onAction="#agregarInquilino" prefHeight="57.0" prefWidth="133.0" styleClass="optionBtn" stylesheets="@../../bin/Vistas/vistasVentanas.css" text="Registrar" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER" />
+            <ImageView fitHeight="48.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                <GridPane.margin>
                   <Insets right="30.0" />
                </GridPane.margin>
@@ -41,6 +44,13 @@
             <JFXTextField fx:id="apellidoInquilino" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Apellido Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
             <JFXTextField fx:id="userNameInq" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Username Inquilino" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
             <JFXPasswordField fx:id="contraseñaInq" maxHeight="15.0" maxWidth="250.0" prefHeight="15.0" prefWidth="250.0" promptText="Contraseña" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+            <JFXButton fx:id="volverButton" contentDisplay="CENTER" onAction="#cargarPantallaUsuario" prefHeight="32.0" prefWidth="77.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="VOLVER" textAlignment="CENTER" GridPane.halignment="RIGHT" GridPane.rowIndex="7">
+               <GridPane.margin>
+                  <Insets right="30.0" />
+               </GridPane.margin>
+            </JFXButton>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="FORMULARIO AGREGAR INQUILINO" GridPane.halignment="CENTER" />
+            <Label fx:id="labelMensajeAviso" prefHeight="21.0" prefWidth="313.0" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
          </children>
       </GridPane>
    </children>

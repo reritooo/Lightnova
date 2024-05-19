@@ -260,17 +260,23 @@ public class MariaDB {
     }
    
     
-    //Funcion que agrega un inquilino a la base de datos
+    //Funcion que agrega un inquilino a la base de datos -- MENU AGREGAR INQUILINO
     public static void agregarInquilinoPrincipal(String nombre,String apellido,String email,String username,String contraseña){
         Connection conn = null;
         Statement stmt = null;
+        PreparedStatement stmt2 = null;
         ResultSet rs = null;
         
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username,contraseña) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"','"+contraseña+"');";
+        	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"');";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
+        	
+        	
+        	guardarPassword(contraseña, email);
+            
+        	
         	
         } catch (SQLException se) {
             se.printStackTrace();
