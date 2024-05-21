@@ -25,11 +25,12 @@ public class MariaDB {
     public static int userIdActual = -1;
     public static int casaIdActual = -1;
     public static boolean bajoConsumoActivado = false;
+    public static boolean sistemaApagado = false;
 
     // Esta función se va a encargar de buscar el usuario en la bd y confirmar la contraseña.
     // Si todo va bien, el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
     // del usuario, por lo cual, dependiendo de este, abrirá una u otra ventana.
-    public int loginPrincipal(String email, String password) {
+     public int loginPrincipal(String email, String password) {
         Connection conn = null;
         PreparedStatement stmt = null;
         ResultSet rs = null;
@@ -171,7 +172,7 @@ public class MariaDB {
         return true;
     }
     
-    //Revisamos si la variable bajoConsumo ya esta activada en la casa
+    //Revisamos si la variable bajoConsumo(controladorPrincipal) ya esta activada en la casa
     public static boolean bajoConsumoActivado() {
         Connection conn = null;
         PreparedStatement stmt = null;
@@ -224,6 +225,59 @@ public class MariaDB {
         return true;
     }
     
+    
+    //Revisamos si la variable sistemaApagado(controladorPrincipal)
+    public static boolean sistemaApagado() {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        PreparedStatement stmt2 = null;
+        ResultSet rs = null;
+        ResultSet rs2 = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT area_id FROM areas WHERE casaAreas_id =?";
+        	stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, casaIdActual);
+            rs = stmt.executeQuery();
+            
+            if(rs.next()) {
+            	int area_id = rs.getInt("area_id"); 
+            	String sql2 = "SELECT encendido from sensores WHERE area_id =?";
+            	stmt2 = conn.prepareStatement(sql2);
+            	stmt2.setInt(1, area_id);
+            	rs2 = stmt2.executeQuery();
+            	
+            	if(rs2.next()) {
+            		int apagadoComprobante = rs2.getInt("encendido");
+            		if(apagadoComprobante == 0) {
+            			return true; //Devolvemos true si esta apagado 
+            		}else {
+            			return false; //Devolvemos false si esta encendido 
+            		}
+            	}
+            	
+            }else {
+            	return false; //Ocurrio un fallo
+            }
+ 
+        }catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+                if (rs2 != null) rs.close();
+                if (stmt2 != null) stmt.close();
+                
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return true;
+    }
     
     public static int obtenerCasaID(int userId){
         Connection conn = null;

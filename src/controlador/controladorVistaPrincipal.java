@@ -41,6 +41,8 @@ import bbdd.MariaDB;
 
 public class controladorVistaPrincipal implements Initializable {
 
+//Elementos FXML
+//--------------------------------------------------------------------
     @FXML 
     public ListView<String> dispositivosLista;
 
@@ -69,7 +71,21 @@ public class controladorVistaPrincipal implements Initializable {
     @FXML
     private JFXButton highModeButton;
     
+	@FXML
+    private Menu menuBar;
+	
+    private Usuario usuario;
+    
+    @FXML
+   // private BarChart<?, ?> graficoAreas;
+    
+    private Stage stage;
+    
+//Variable Globales
+  //--------------------------------------------------------------------
     String nombreInquilino;
+    
+	controladorAddInq controladorInquilino = new controladorAddInq();
     
     public String getNombreInquilino() {
 		return nombreInquilino;
@@ -78,60 +94,70 @@ public class controladorVistaPrincipal implements Initializable {
 	public void setNombreInquilino(String nombreInquilino) {
 		this.nombreInquilino = nombreInquilino;
 	}
-
-	@FXML
-    private Menu menuBar;
-    
-    private List<MenuItem> inquilinosMenu = new ArrayList<>();
- 
-    
-    private Usuario usuario;
-    
-    //Creamos el objeto MariaDB para llamar a las funciones
-    static MariaDB mariadb = new MariaDB();
-    
-    //Variable que nos dice si esta en bajo consumo ya o no.
-    static boolean bajoConsumo = mariadb.bajoConsumoActivado;
-
-
-
-	
-	public List<Casa> getCasasList() {
-		return casasList;
-	}
-
-	public void setCasasList(List<Casa> casasList) {
-		this.casasList = casasList;
-	}
-
-	public List<Areas> getAreasList() {
-		return areasList;
-	}
-
-	public void setAreasList(List<Areas> areasList) {
-		this.areasList = areasList;
-	}
-
-	public List<Dispositivo> getDispositivosList() {
-		return dispositivosList;
-	}
-
-	public void setDispositivosList(List<Dispositivo> dispositivosList) {
-		this.dispositivosList = dispositivosList;
-	}
-
-	controladorAddInq controladorInquilino = new controladorAddInq();
-    
+  
 	public List<Casa> casasList = new ArrayList<>() ;
 
 	public List<Areas> areasList = new ArrayList<>();
     
     public List<Dispositivo> dispositivosList = new ArrayList<>();
     
+    private List<MenuItem> inquilinosMenu = new ArrayList<>();
     
-    
+    //Creamos el objeto MariaDB para llamar a las funciones
+    static MariaDB mariadb = new MariaDB();    
+    //Variable que nos dice si esta en bajo consumo ya o no.
+    static boolean bajoConsumo = mariadb.bajoConsumoActivado; //true si esta activado el bajo consumo
+    //Variable que nos dice si el sistema esta apagado o no.
+    static boolean sistemaApagado = mariadb.sistemaApagado; //true si esta apagado el sistema
 
+	private JsonObject datosUsuario;
+	
+	
+//Getters y Setters
+ //--------------------------------------------------------------------
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
     
+    public Stage getStage() {
+        return stage;
+    }
+    
+    //Setter y Getter de Usuario
+    public Usuario getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(Usuario usuario) {
+		this.usuario = usuario;
+	}
+
+	public void setDispositivosList(List<Dispositivo> dispositivosList) {
+		this.dispositivosList = dispositivosList;
+	}
+
+	public List<Dispositivo> getDispositivosList() {
+		return dispositivosList;
+	}
+
+	public void setAreasList(List<Areas> areasList) {
+		this.areasList = areasList;
+	}
+	
+	public List<Areas> getAreasList() {
+		return areasList;
+	}
+
+	public void setCasasList(List<Casa> casasList) {
+		this.casasList = casasList;
+	}
+	
+	public List<Casa> getCasasList() {
+		return casasList;
+	}
+
+//Botones
+	 //--------------------------------------------------------------------
     //IMPORTANTE FUNCION PARA LEER EL EMAILs
     public void setDatosUsuario(JsonObject datosUsuario) {
         this.datosUsuario = datosUsuario;
@@ -178,7 +204,7 @@ public class controladorVistaPrincipal implements Initializable {
             System.out.println("¡Se hizo clic en un MenuItem!");
         }
     };
-    
+  //-------------------------------------------------
     public void setInquilino() {
 		 MenuItem nuevoItem = new MenuItem(getNombreInquilino());
     	
@@ -190,7 +216,7 @@ public class controladorVistaPrincipal implements Initializable {
     	menuBar.getItems().add(nuevoItem);
     }
     
-    
+  //-------------------------------------------------
     //Funcion boton para MenuBar
     @FXML
     void agregarInquilino(ActionEvent event) {
@@ -220,69 +246,46 @@ public class controladorVistaPrincipal implements Initializable {
     	setInquilino();
     	
     }
-    
+  //-------------------------------------------------
     //Funcion MenuBar
     @FXML
     void addInquilino(ActionEvent event) {
     	
     }
-    
-    
-    
-    @FXML
-   // private BarChart<?, ?> graficoAreas;
-    
-    private Stage stage;
-    
-    public void setStage(Stage stage) {
-        this.stage = stage;
-    }
-    
-    public Stage getStage() {
-        return stage;
-    }
-    
-    //Setter y Getter de Usuario
-    public Usuario getUsuario() {
-		return usuario;
-	}
-
-	public void setUsuario(Usuario usuario) {
-		this.usuario = usuario;
-	}
-
-
-
-	private JsonObject datosUsuario;
-    
-    
-
-    
+   
+  //-------------------------------------------------
     @FXML
     void apagarSistema(ActionEvent event) {
     	try {
-    		Node source = (Node) event.getSource();
-    		
-    		Stage primaryStage = (Stage) source.getScene().getWindow();
-    		
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
-			
-			controladorApagarSistema control = new controladorApagarSistema();
-			
-			control.setStage(primaryStage);
-			loader.setController(control);
+    		if(!sistemaApagado) {
+        		Node source = (Node) event.getSource();
+        		
+        		Stage primaryStage = (Stage) source.getScene().getWindow();
+        		
+    			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaApagarSistema.fxml"));
+    			
+    			controladorApagarSistema control = new controladorApagarSistema();
+    			
+    			control.setStage(primaryStage);
+    			loader.setController(control);
 
-			Parent root = loader.load();
-			Stage nuevaStage = new Stage();
-			
-			nuevaStage.setScene(new Scene(root));
-			nuevaStage.show();
+    			Parent root = loader.load();
+    			Stage nuevaStage = new Stage();
+    			
+    			nuevaStage.setScene(new Scene(root));
+    			nuevaStage.show();
+    			
+    			
+    		}
+
 		} catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			sistemaApagado = true;
 		}
     }
 	
-
+  //-------------------------------------------------
     @FXML
     void activarBajoConsumo(ActionEvent event) {
     	try {
@@ -305,19 +308,19 @@ public class controladorVistaPrincipal implements Initializable {
 			nuevaStage.setScene(new Scene(root));
 			nuevaStage.show();
     		
-			bajoConsumo = true;
+			
 			
     		}
     			
     		
 		} catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			bajoConsumo = true;
 		}
     }
     
-
-
-	
+  //-------------------------------------------------
     @FXML
     void addArea(ActionEvent event) {
     	try {
@@ -344,7 +347,7 @@ public class controladorVistaPrincipal implements Initializable {
     	}
     }
     
-
+  //-------------------------------------------------
     //Al pulsar el boton Añadir Dispositivo, nos despliega una nueva pantalla, con varios TextField
     @FXML
     void addDisp(ActionEvent event) {
@@ -373,7 +376,7 @@ public class controladorVistaPrincipal implements Initializable {
     	}
     }
     
-    
+  //-------------------------------------------------
     //Prueba para actualizar la vista principal pulsando el boton de actualizar
     void updateView(ActionEvent event) {
     	setListaAreas();
@@ -381,7 +384,7 @@ public class controladorVistaPrincipal implements Initializable {
     	//datosGrafico();
     }
     
-    
+  //-------------------------------------------------
     //Metodo para agregar elementos a la ListView de Areas
     public void setListaAreas() {
     	areasList = mariadb.obtenerAreas();
@@ -395,12 +398,14 @@ public class controladorVistaPrincipal implements Initializable {
     	//Actualizamos el ListView
     	updateListaAreas(nombresAreas);
     }
-    
+  
+    //-------------------------------------------------
     public void updateListaAreas(ObservableList<String> items) {
     	areasLista.setItems(items);
     	areasLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
     }
     
+    //-------------------------------------------------
 	//Funcion que abre la ventana con los datos de cada dispositivo seleccionado en el ListviewArea
 	public void openArea(String selectedItem) {
 		try {
@@ -435,7 +440,9 @@ public class controladorVistaPrincipal implements Initializable {
 	        e.printStackTrace();
 	    }
 	}
-	
+
+	//-------------------------------------------------
+	//Funcion MenuList-Boton Cerrar Sesion
     @FXML
     void cerrarSesion(ActionEvent event) {	
         try {
@@ -471,8 +478,8 @@ public class controladorVistaPrincipal implements Initializable {
 
 	}
     	
-	
-
+    //--------------------------------------------------
+    //Funcion del boton Mas Opciones
     @FXML
     void masOpciones(ActionEvent event) {
     	try {
@@ -504,33 +511,43 @@ public class controladorVistaPrincipal implements Initializable {
      	
     }
     
+    //-------------------------------------------------
+    //Funcion para encender el sistema
     @FXML
     void EncenderSistema(ActionEvent event) {
     	try {
-    		Node source = (Node) event.getSource();
     		
-    		Stage primaryStage = (Stage) source.getScene().getWindow();
-    		
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaEncenderSistema.fxml"));
-			
-			controladorEncenderSistema control = new controladorEncenderSistema();
-			
-			control.setStage(primaryStage);
-			loader.setController(control);
+    		if(sistemaApagado) {
+        		Node source = (Node) event.getSource();
+        		
+        		Stage primaryStage = (Stage) source.getScene().getWindow();
+        		
+    			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaEncenderSistema.fxml"));
+    			
+    			controladorEncenderSistema control = new controladorEncenderSistema();
+    			
+    			control.setStage(primaryStage);
+    			loader.setController(control);
 
-			Parent root = loader.load();
-			
-			
-			control.pasarDatos(dispositivosList);
-			Stage nuevaStage = new Stage();
-			
-			nuevaStage.setScene(new Scene(root));
-			nuevaStage.show();
+    			Parent root = loader.load();
+    			
+    			
+    			control.pasarDatos(dispositivosList);
+    			Stage nuevaStage = new Stage();
+    			
+    			nuevaStage.setScene(new Scene(root));
+    			nuevaStage.show();
+    			
+    		}
+
 		} catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			sistemaApagado = false;
 		}
     }
-
+    //-------------------------------------------------
+    //Funcion Para activar el consumo Normal
     @FXML
     void activarAltoConsumo(ActionEvent event) {
     	try {
@@ -554,15 +571,18 @@ public class controladorVistaPrincipal implements Initializable {
 			
 			nuevaStage.setScene(new Scene(root));
 			nuevaStage.show();
-			bajoConsumo = false;
+			
 			
     		}
 		} catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			bajoConsumo = false;
 		}
 		
     }
     
+    //Inicializador que inicia las listView
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
