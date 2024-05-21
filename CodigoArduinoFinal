@@ -1,0 +1,146 @@
+#include "DHT.h"
+#include <cstdlib>
+
+#define DHTPIN 5 // Pin del DHT
+#define DHTTYPE DHT11 // DHT 11
+DHT dht(DHTPIN, DHTTYPE);
+
+const int LDRPin = A0; // Pin LDR
+//char ssid[] = "wireless-uem";
+//char pass[] = "";
+
+//char ssid[] = "Bari";
+//char pass[] = "batingo.";
+
+char ssid[] = "MOVISTAR_0370";
+char pass[] = "aVJKEkcm83XfeQNWriHL";
+
+
+char user[] = "piilightnova";
+char password[] = "lightnova";
+
+#if ! (ESP8266 || ESP32 )
+  #error This code is intended to run on the ESP8266/ESP32 platform! Please check your Tools->Board setting
+#endif
+
+#define MYSQL_DEBUG_PORT      Serial
+
+// Debug Level from 0 to 4
+#define MYSQL_LOGLEVEL      1
+
+#include <MySQL_Generic.h>
+
+#define USING_HOST_NAME     false
+
+#if USING_HOST_NAME
+  // Optional using hostname, and Ethernet built-in DNS lookup
+  char server[] = "your_account.ddns.net"; // change to your server's hostname/URL
+#else
+  IPAddress server(195, 235, 211, 197);
+#endif
+
+uint16_t server_port = 3306;    //3306;
+
+char default_database[] = "piilightnova";           //"test_arduino";
+char default_table[]    = "medida";          //"test_arduino";
+
+
+// Crear una cadena vacía para almacenar los valores
+String valores = "";
+
+
+
+MySQL_Connection conn((Client *)&client);
+
+MySQL_Query *query_mem;
+
+void setup()
+{
+  Serial.begin(115200);
+   dht.begin();
+  pinMode(LDRPin, INPUT);
+  
+  delay(1000); //Esperar para estabilizar los datos
+  while (!Serial && millis() < 5000); // wait for serial port to connect
+
+  MYSQL_DISPLAY1("\nStarting Basic_Insert_ESP on", ARDUINO_BOARD);
+  MYSQL_DISPLAY(MYSQL_MARIADB_GENERIC_VERSION);
+
+  // Begin WiFi section
+  MYSQL_DISPLAY1("Connecting to", ssid);
+  
+  WiFi.begin(ssid, pass);
+  
+  while (WiFi.status() != WL_CONNECTED) 
+  {
+    delay(500);
+    MYSQL_DISPLAY0(".");
+  }
+
+
+  // print out info about the connection:
+  MYSQL_DISPLAY1("Connected to network. My IP address is:", WiFi.localIP());
+
+  MYSQL_DISPLAY3("Connecting to SQL Server @", server, ", Port =", server_port);
+  MYSQL_DISPLAY5("User =", user, ", PW =", password, ", DB =", default_database);
+}
+
+void runInsert(int value, int sensor_id)
+{
+  // Sample query
+  String INSERT_SQL = String("INSERT INTO ") + default_database + "." + default_table +
+                     " (valor, sensor_id) VALUES ('" + String(value) + "', " + String(sensor_id) + ")";
+  // Initiate the query class instance
+  MySQL_Query query_mem = MySQL_Query(&conn);
+
+  if (conn.connected())
+  {
+    MYSQL_DISPLAY(INSERT_SQL);
+    
+    // Execute the query
+    // KH, check if valid before fetching
+    if ( !query_mem.execute(INSERT_SQL.c_str()) )
+    {
+      MYSQL_DISPLAY("Insert error");
+    }
+    else
+    {
+      MYSQL_DISPLAY("Data Inserted.");
+    }
+  }
+  else
+  {
+    MYSQL_DISPLAY("Disconnected from Server. Can't insert.");
+  }
+}
+
+void loop()
+{
+  // Realizar las mediciones
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+  int ldrValue1 = analogRead(LDRPin);
+  int ldrValue = ldrValue1 * 1500 / 4096;
+
+  MYSQL_DISPLAY("Connecting...");
+  
+  if (conn.connectNonBlocking(server, server_port, user, password) != RESULT_FAIL)
+  {
+    delay(500);
+    runInsert(int(h), 1); // Insert humidity with sensor_id 1
+    delay(500);
+    runInsert(int(t), 2); // Insert temperature with sensor_id 2
+    delay(500);
+    runInsert(ldrValue, 3); // Insert LDR value with sensor_id 3
+    conn.close(); // close the connection
+  } 
+  else 
+  {
+    MYSQL_DISPLAY("\nConnect failed. Trying again on next iteration.");
+  }
+
+  MYSQL_DISPLAY("\nSleeping...");
+  MYSQL_DISPLAY("================================================");
+ 
+  delay(20000);
+}
