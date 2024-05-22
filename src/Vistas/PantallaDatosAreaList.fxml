@@ -57,7 +57,7 @@
                         <NumberAxis side="LEFT" tickLabelFill="WHITE" />
                     </yAxis>
                 </BarChart>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CONSUMO" textAlignment="CENTER" wrappingWidth="123.6708984375" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="HUMEDAD" textAlignment="CENTER" wrappingWidth="123.6708984375" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="TEMPERATURA" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CALIDAD DEL AIRE" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader2" text="DATOS ÁREA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">

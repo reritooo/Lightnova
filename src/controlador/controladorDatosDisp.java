@@ -4,159 +4,33 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import com.google.gson.Gson;
 import com.jfoenix.controls.JFXButton;
 
+import bbdd.MariaDB;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.ListView;
 import javafx.stage.Stage;
-import pojo.Dispositivo;
+import pojo.*;
 
-/*
-public class controladorDatosDisp implements Initializable {
-	
-	
-    @FXML
-    private Label labelNombreDisp;
-
-    @FXML
-    private Label labelPropietarioDisp;
-
-    @FXML
-    private Label labelAreaDisp;
-
-    @FXML
-    private Label labelConsumoDisp;
-    
-    private static controladorDatosDisp instancia;
-
-    public static controladorDatosDisp getInstancia() {
-        return instancia;
-    }
-    
-	private Stage stage;
-	
-	public void setStage(Stage stage) {
-	    this.stage = stage;
-	}
-
-    
-    public controladorDatosDisp() {
-        instancia = this; // Almacena la instancia actual en la variable estática
-    }
-    
-    // Función para buscar un Dispositivo según el nombre en el Json de Dispositivos
-    public void buscarDispositivo(String nombreDispositivo) {
-        try (Reader reader = new FileReader("Dispositivos.json")) {
-            Gson gson = new Gson();
-            Dispositivo[] dispositivos = gson.fromJson(reader, Dispositivo[].class);
-
-            for (Dispositivo dispositivo : dispositivos) {
-                if (dispositivo.getNombre().equals(nombreDispositivo)) {
-                    // Llama a la función que muestra los datos del objeto
-                	
-                    mostrarDatosDispositivo(dispositivo);
-                    return;
-                     // Importante salir del bucle cuando se encuentra el dispositivo
-                }
-            }
-
-            // Si llegamos aquí, significa que no se encontró el dispositivo
-            System.out.println("Dispositivo no encontrado");
-        } catch (IOException e) {
-        	
-            e.printStackTrace();
-        }
-    }
-
-    
-    // Función para mostrar los datos del dispositivo en las etiquetas
-    public void mostrarDatosDispositivo(Dispositivo dispositivo) {
-    	labelNombreDisp.setText(dispositivo.getNombre());
-    	labelPropietarioDisp.setText(dispositivo.getPropietario());
-    	labelAreaDisp.setText(dispositivo.getArea());
-    	labelConsumoDisp.setText(String.valueOf(dispositivo.getConsumo()));
-    }
-    
-	public void initData(String selectedItem) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	
-
-    @FXML
-    private BarChart<?, ?> graficoDisp;
-    
-    @FXML
-    private BarChart<?, ?> graficoAire;
-
-    @FXML
-    private BarChart<?, ?> graficoTmp;
-    
-	private Stage stage;
-	
-	public void setStage(Stage stage) {
-	    this.stage = stage;
-	}
-	
-
-    @FXML
-    private JFXButton volverButton;
-
-    
-
-    @FXML
-    void cargarPantallaUsuario(ActionEvent event) {
-		
-    }
-    
-    public void setGrafica() {
-    	XYChart.Series series1 = new XYChart.Series<>();
-    	series1.setName("Consumo Total");
-    	
-		try (Reader reader = new FileReader("Dispositivos.json")) {
-            Gson gson = new Gson();
-            Dispositivo[] dispositivos = gson.fromJson(reader, Dispositivo[].class);
-            
-            
-            Double consumoTotal = 0.0;
-            for (Dispositivo dispositivo: dispositivos) {
-            	consumoTotal = consumoTotal + dispositivo.getConsumo();
-            }
-
-            series1.getData().add(new XYChart.Data<>("Consumo Total", consumoTotal));
-            graficoDisp.getData().addAll(series1);
-            System.out.println();
-            return;
-
-            // Si llegamos aquí, significa que no se encontró el dispositivo
-           
-        } catch (IOException e) {
-        	
-            e.printStackTrace();
-        }
-    }
-
-	@Override
-	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
-		setGrafica();
-	}
-
-}
-
-*/
 
 public class controladorDatosDisp {
 
     @FXML
     private JFXButton volverButton;
+    
+    @FXML
+    public ListView<String> listaDispositivos;
 
     @FXML
     void cargarPantallaUsuario(ActionEvent event) {
@@ -167,5 +41,44 @@ public class controladorDatosDisp {
 		// TODO Auto-generated method stub
 		
 	}
+	
 
+	
+    //Creamos el objeto MariaDB para llamar a las funciones
+    static MariaDB mariadb = new MariaDB(); 
+	
+	
+	 List<Dispositivo> listaDisp;
+	
+	
+	public void setListaDisp(List<Dispositivo> disps) {
+		//listaDisp = mariadb.obtenerDispositivos();
+		this.listaDisp = disps;
+
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
+    	for (Dispositivo disp: listaDisp) {
+    		nombresDisp.add(disp.getNombre());
+    		
+    	}
+    	//Actualizamos el ListView
+    	
+    	updateListaDisp(nombresDisp);
+	}
+
+	public void updateListaDisp(ObservableList<String> items) {
+    	listaDispositivos.setItems(items);
+    	listaDispositivos.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
+    }
+	
+
+
+	
+	
+	private void initialize() {
+		// TODO Auto-generated method stub
+		
+		//setListaDisp();
+		//System.out.println(listaDisp);
+	}
 }

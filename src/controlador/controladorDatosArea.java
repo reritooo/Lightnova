@@ -77,11 +77,11 @@ public class controladorDatosArea implements Initializable{
 	}
 	
 	//Crear Lista Area
-	List<Casa> casasList;
+	List<Dispositivo> dispositivosList;
 	List<Areas> areasList;
 	
-	public void pasarDatos(List<Casa> casas, List<Areas> areas) {
-		this.casasList = casas;
+	public void pasarDatos(List<Dispositivo> disps, List<Areas> areas) {
+		this.dispositivosList = disps;
 		this.areasList = areas;
 		
         XYChart.Series<String,Double> series1 = new XYChart.Series();

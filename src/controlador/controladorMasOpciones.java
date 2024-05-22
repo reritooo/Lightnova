@@ -14,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import pojo.Areas;
 import pojo.Casa;
+import pojo.Dispositivo;
 import pojo.Usuario;
 
 
@@ -41,7 +42,7 @@ public class controladorMasOpciones {
 	    this.stage = stage;
 	}
 	
-	List<Casa> casasList;
+	List<Dispositivo> dispositivosList;
 	List<Areas> areasList;
 	
     @FXML
@@ -49,8 +50,8 @@ public class controladorMasOpciones {
     	cerrarVentana(event);
     }
     
-    public void pasarDatosUsuarioAreas(List<Casa> casas, List<Areas> areas) {
-    	this.casasList = casas;
+    public void pasarDatosUsuarioAreas(List<Dispositivo> disps, List<Areas> areas) {
+    	this.dispositivosList = disps;
     	this.areasList = areas;
     	
     }
@@ -73,6 +74,7 @@ public class controladorMasOpciones {
 			loader.setController(control);
 
 			Parent root = loader.load();
+			control.setListaDisp(dispositivosList);
 			Stage nuevaStage = new Stage();
 			
 			nuevaStage.setScene(new Scene(root));
@@ -95,10 +97,10 @@ public class controladorMasOpciones {
 			
 			control.setStage(primaryStage);
 			loader.setController(control);
-
+			
 			Parent root = loader.load();
 			
-			control.pasarDatos(casasList, areasList);
+			control.pasarDatos(dispositivosList, areasList);
 			
 			Stage nuevaStage = new Stage();
 			

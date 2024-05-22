@@ -2,6 +2,7 @@
 
 <?import com.jfoenix.controls.JFXButton?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -17,9 +18,9 @@
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="94.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="485.0" minHeight="10.0" prefHeight="217.0" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="474.0" minHeight="10.0" prefHeight="116.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="408.0" minHeight="10.0" prefHeight="99.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="485.0" minHeight="10.0" prefHeight="409.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="474.0" minHeight="10.0" prefHeight="117.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader2" text="Datos Dispositivos" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
@@ -31,16 +32,16 @@
                   <Insets right="50.0" />
                </GridPane.margin>
             </ImageView>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textHeader" text="CONSUMO MEDIO" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
-               <GridPane.margin>
-                  <Insets bottom="25.0" />
-               </GridPane.margin>
-            </Text>
             <JFXButton fx:id="volverButton" onAction="#cargarPantallaUsuario" prefHeight="35.0" prefWidth="84.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="VOLVER" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                <GridPane.margin>
                   <Insets right="40.0" />
                </GridPane.margin>
             </JFXButton>
+            <ListView fx:id="listaDispositivos" prefHeight="417.0" prefWidth="500.0" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets left="150.0" right="150.0" />
+               </GridPane.margin>
+            </ListView>
          </children>
       </GridPane>
    </children>

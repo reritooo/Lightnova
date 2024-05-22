@@ -388,7 +388,7 @@ public class controladorVistaPrincipal implements Initializable {
     //Metodo para agregar elementos a la ListView de Areas
     public void setListaAreas() {
     	areasList = mariadb.obtenerAreas();
-    	
+    	dispositivosList = mariadb.obtenerDispositivos();
 
     	//Creamos una lista apartir de la lista de Dispositivos
     	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
@@ -410,7 +410,7 @@ public class controladorVistaPrincipal implements Initializable {
 	public void openArea(String selectedItem) {
 		try {
 
-	        // Verifica que el valor no sea nulo antes de intentar abrir la ventana
+	        // Verifica que el valor no sea nulo antess de intentar abrir la ventana
 	        if (selectedItem != null && !selectedItem.isEmpty()) {
 	            FXMLLoader loaderActualizarApp = new FXMLLoader(
 	                    getClass().getResource("/Vistas/PantallaDatosAreaList.fxml"));
@@ -497,7 +497,7 @@ public class controladorVistaPrincipal implements Initializable {
 			Parent root = loader.load();
 			
 			
-			control.pasarDatosUsuarioAreas(casasList, areasList);
+			control.pasarDatosUsuarioAreas(dispositivosList, areasList);
 			Stage nuevaStage = new Stage();
 			
 			

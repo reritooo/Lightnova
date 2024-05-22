@@ -564,9 +564,21 @@ public class MariaDB {
     // Método para cargar y actualizar listas de dispositivos desde la base de datos
     public List<Dispositivo> obtenerDispositivos() {
         List<Dispositivo> dispositivos = new ArrayList<>();
-        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
-             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM sensores");
-             ResultSet rs = stmt.executeQuery()) {
+        Connection conn = null;
+        ResultSet rs = null;
+        PreparedStatement stmt = null;
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT sensores.sensor_id, sensores.sensorNombre\r\n"
+        			+ "FROM sensores\r\n"
+        			+ "INNER JOIN areas ON sensores.area_id = areas.area_id\r\n"
+        			+ "INNER JOIN casas ON areas.casaAreas_id = casas.casa_id\r\n"
+        			+ "WHERE casas.casa_id = ?;\r\n"
+        			+ "";
+             		
+            stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1,casaIdActual);
+            rs = stmt.executeQuery(); 
             while (rs.next()) {
                 Dispositivo dispositivo = new Dispositivo();
                 dispositivo.setNombre(rs.getString("sensorNombre"));
@@ -575,7 +587,16 @@ public class MariaDB {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        }finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
+
         return dispositivos;
     }
 
