@@ -326,10 +326,19 @@ public class MariaDB {
         	String sql = "INSERT INTO usuarios (email,nombre,apellido,rol,username) VALUES('"+email+"','"+nombre+"','"+apellido+"',"+3+",'"+username+"');";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
-        	
-        	
+
         	guardarPassword(contraseña, email);
             
+        	String sql2 = "SELECT user_id FROM usuarios WHERE email =?;";
+        	stmt2 = conn.prepareStatement(sql2);
+        	stmt2.setString(1, email);
+        	rs = stmt2.executeQuery();
+        	
+        	if(rs.next()) {
+        		int user_id = rs.getInt("user_id");
+        		asociarUsuarioCasa(user_id, casaIdActual);
+        	}
+        	
         	
         	
         } catch (SQLException se) {
@@ -561,6 +570,40 @@ public class MariaDB {
         return areas;
     }
     
+    //Metodo para el admin, sacar la lista de casa a las que esta asociado
+    public List<Casa> Obtenercasas(){
+    	List<Casa> casas = new ArrayList<>();
+        
+    	Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT casas.casa_id, casas.nombreCasa, casas.propietario\r\n"
+        			+ "FROM casas\r\n"
+        			+ "INNER JOIN miembroscasa ON casas.casa_id = miembroscasa.casa_id\r\n"
+        			+ "WHERE miembroscasa.user_id = ?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, userIdActual);
+        	rs = stmt.executeQuery();
+            while (rs.next()) {
+                Casa casa = new Casa();
+                casa.setId(rs.getInt("casa_id"));
+                casa.setNombre(rs.getString("nombreCasa"));
+                casa.setPropietario(rs.getString("propietario"));
+                // Añadir más campos según la estructura de tu tabla
+                casas.add(casa);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return casas;
+    }
+    
+    
     // Método para cargar y actualizar listas de dispositivos desde la base de datos
     public List<Dispositivo> obtenerDispositivos() {
         List<Dispositivo> dispositivos = new ArrayList<>();
@@ -618,7 +661,33 @@ public class MariaDB {
         }
         return usuario;
     }
+     
+    //Funcion que asocia inquilino a la casa del usuario que lo ha creado
+    public static void asociarUsuarioCasa(int user_id, int casa_id) {
+        Connection conn = null;
+        Statement stmt = null;
+        PreparedStatement stmt2 = null;
+        ResultSet rs = null;
         
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO miembroscasa(user_id, casa_id) VALUES(" + user_id + ", " + casa_id+ ");";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
  // Método para asociar dispositivos con áreas desde la base de datos
     public void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         // Realiza las operaciones SQL necesarias para asociar dispositivos con áreas

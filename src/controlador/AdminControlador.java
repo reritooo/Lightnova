@@ -1,27 +1,43 @@
 package controlador;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
 
 import com.google.gson.JsonObject;
 
 import bbdd.MariaDB;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 import pojo.Admin;
+import pojo.Areas;
+import pojo.Casa;
+import bbdd.MariaDB;
 
-public class AdminControlador {
+public class AdminControlador implements Initializable {
 	
 	@FXML
 	private Label lblNombreAdmin;
 
     private Stage stage;
+    
+    @FXML
+    private ListView<String> casasLista;
+    
+    public List<Casa> casasList = new ArrayList<>() ;
     
     @FXML
     private MenuItem cerrarSesionButton;
@@ -34,29 +50,24 @@ public class AdminControlador {
         return stage;
     }
     
+    static String adminemail;
+    
+    static MariaDB mariadb = new MariaDB();  
+    
     public void setDatosAdmin(String email) {
         // Crear una instancia de TuClase
         MariaDB mariadb = new MariaDB();
 
         // Llamar al método obtenerNombreAdmin para obtener el nombre del administrador
         String nombreAdmin = mariadb.obtenerNombreAdmin(email);
-
+        
+        
         // Mostrar el nombre del administrador en el objeto lblNombreAdmin
         Label lblNombreAdmin = new Label();
         lblNombreAdmin.setText("¡Bienvenido " + nombreAdmin + "!");
         // Asegúrate de agregar el objeto lblNombreAdmin a tu escena
     }
-/*    
-    private JsonObject datosAdmin;
 
-    public void setDatosAdmin(JsonObject datosAdmin) {
-        this.datosAdmin = datosAdmin;
-        // Suponiendo que el nombre del usuario se guarda en la clave "nombre" en el JSON
-        String nombre = datosAdmin.get("nombre").getAsString();
-        String email = datosAdmin.get("email").getAsString();
-        lblNombreAdmin.setText("¡Bienvenido " + nombre + "!");
-    }
-*/
     
     //Funcion Para cerrar sesion
     @FXML
@@ -93,6 +104,30 @@ public class AdminControlador {
          }
     }
     
+    //Funciones ListView de Casas
+    //--------------------------------------------------------------------
+    public void setListaCasas() {
+    	casasList = mariadb.Obtenercasas();
+    	
+
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresCasas= FXCollections.observableArrayList();
+    	for (Casa casas: casasList) {
+    		nombresCasas.add(casas.getNombre());
+    	}
+    	//Actualizamos el ListView
+    	updateListaAreas(nombresCasas);
+    }
+    public void updateListaAreas(ObservableList<String> items) {
+    	casasLista.setItems(items);
+    	casasLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
+    }
+    
+    
+    
+    //Funcion para crear una nueva casa
+  //--------------------------------------------------------------------
+    
     @FXML
     void CrearCasa(ActionEvent event) throws IOException {
     	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/CrearCasaGUI.fxml"));
@@ -109,4 +144,11 @@ public class AdminControlador {
         nuevaStage.show();
         controlCasa.setStage(nuevaStage);
     }
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+    	
+    	setListaCasas();
+	}
 }

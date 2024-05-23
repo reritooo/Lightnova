@@ -243,7 +243,7 @@ public class controladorVistaPrincipal implements Initializable {
 			e.printStackTrace();
 		}
     	
-    	setInquilino();
+    	//setInquilino();
     	
     }
   //-------------------------------------------------

@@ -132,6 +132,7 @@ public class LoginControlador {
          loader.setController(controlAdmin);
          Parent root = loader.load();
          
+         
          //controlAdmin.setDatosAdmin(admin);
 
          Node source = (Node) event.getSource();

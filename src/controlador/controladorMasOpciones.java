@@ -37,10 +37,7 @@ public class controladorMasOpciones {
 	private JsonObject jsonUsuario;
 
 	private Usuario datosUsuario;
-	
-	public void setStage(Stage stage) {
-	    this.stage = stage;
-	}
+
 	
 	List<Dispositivo> dispositivosList;
 	List<Areas> areasList;
@@ -59,7 +56,15 @@ public class controladorMasOpciones {
    
     
     
-    @FXML
+    public Stage getStage() {
+		return stage;
+	}
+
+	public void setStage(Stage stage) {
+		this.stage = stage;
+	}
+
+	@FXML
     void mostrarPantallaDispositivos(ActionEvent event) {
     	try {
     		Node source = (Node) event.getSource();

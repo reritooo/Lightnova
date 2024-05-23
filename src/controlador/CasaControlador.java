@@ -66,12 +66,7 @@ public class CasaControlador implements Initializable{
     private JFXTextField EditTextNombreCasa;
     
     
-    @Override
-	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
-    	setListas();
-	}
-    
+
     ObservableList<String> ListaAreas2;
     ObservableList<String> ListaDisp2;
     
@@ -200,6 +195,7 @@ public class CasaControlador implements Initializable{
         }
     }
 
+    //SIGUE USANDO JSON CAMBIAR URGENTE!!!
     private void cargarYActualizarListasAreas() throws IOException {
         ObservableList<String> nombresAreas = FXCollections.observableArrayList();
         try (Reader reader = new FileReader("Areas.json")) {
@@ -214,7 +210,7 @@ public class CasaControlador implements Initializable{
         }
         ListaAreas.setItems(nombresAreas);
     }
-
+  //SIGUE USANDO JSON CAMBIAR URGENTE!!!
     private void cargarYActualizarListasDispositivos() throws IOException {
         ObservableList<String> nombresDisp = FXCollections.observableArrayList();
         try (Reader reader = new FileReader("Dispositivos.json")) {
@@ -263,79 +259,23 @@ public class CasaControlador implements Initializable{
         }
     }
     
-    /*
-    private List<Areas> cargarAreas() {
-        try (Reader reader = new FileReader("Areas.json")) {
-            Gson gson = new Gson();
-            Type tipoListaAreas = new TypeToken<List<Areas>>(){}.getType();
-            return gson.fromJson(reader, tipoListaAreas);
-        } catch (IOException e) {
-            e.printStackTrace();
-            return Collections.emptyList();
-        }
-    } */
+
     
     private List<Areas> cargarAreas(){
     	MariaDB mariadb = new MariaDB();
     	return mariadb.obtenerAreas();
     }
-    /*
-    private List<Dispositivo> cargarDispositivos() {
-        try (Reader reader = new FileReader("Dispositivos.json")) {
-            Gson gson = new Gson();
-            Type tipoListaDispositivos = new TypeToken<List<Dispositivo>>(){}.getType();
-            return gson.fromJson(reader, tipoListaDispositivos);
-        } catch (IOException e) {
-            e.printStackTrace();
-            return Collections.emptyList();
-        }
-    }
-	*/
+
     private List<Dispositivo> cargarDispositivos() {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         return mariaDB.obtenerDispositivos(); // Llamar al método desde la instancia
     }
-    /*
-    private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
-        if (areas == null || dispositivos == null) return;
 
-        for (Areas area : areas) {
-            if (area.getDispositivo() == null) {
-                area.setDispositivo(new ArrayList<>());
-            }
-        }
-
-        for (Dispositivo dispositivo : dispositivos) {
-            if (dispositivo.getArea() == null) continue;
-
-            for (Areas area : areas) {
-                if (dispositivo.getArea().equals(area.getNombre())) {
-                    area.getDispositivo().add(dispositivo);
-                }
-            }
-        }
-    }*/
     private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         mariaDB.asociarDispositivosConAreas(areas, dispositivos); // Llamar al método desde la instancia
     }
-    /*
-    private Usuario cargarUsuario(String email) {
-        try (Reader reader = new FileReader("Usuario.json")) {
-            Gson gson = new Gson();
-            Type tipoListaUsuarios = new TypeToken<List<Usuario>>(){}.getType();
-            List<Usuario> usuarios = gson.fromJson(reader, tipoListaUsuarios);
-            for (Usuario usuario : usuarios) {
-                if (usuario.getEmail().equals(email)) {
-                    return usuario;
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null; // Considera devolver un nuevo usuario si no existe
-    }
-    */
+
     private Usuario cargarUsuario(String email) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         return mariaDB.obtenerUsuario(email); // Llamar al método desde la instancia
@@ -368,28 +308,7 @@ public class CasaControlador implements Initializable{
             e.printStackTrace();
         }
     }
-    /*
-    private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
-        List<Casa> casas = usuario.getCasa();
-        if (casas == null) {
-            casas = new ArrayList<>();
-        }
 
-        boolean casaExistenteActualizada = false;
-        for (Casa casa : casas) {
-            if (casa.getNombre().equals(nuevaCasa.getNombre())) {
-                casa.setAreas(nuevaCasa.getAreas());
-                casaExistenteActualizada = true;
-                break;
-            }
-        }
-
-        if (!casaExistenteActualizada) {
-            casas.add(nuevaCasa);
-        }
-
-        usuario.setCasa(casas);
-    }*/
     private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         mariaDB.actualizarCasaUsuario(usuario, nuevaCasa); // Llamar al método desde la instancia
@@ -422,5 +341,11 @@ public class CasaControlador implements Initializable{
          controlAdmin.setStage(nuevaStage);
     }
 
+    @Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
+    	setListas();
+	}
+    
 
 }

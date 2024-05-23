@@ -6,6 +6,7 @@ public class Casa {
 	
 	private int id;
 	private String nombre;
+	private String propietario;
 	private List<Areas> Areas;
 
 	public int getId() {
@@ -22,6 +23,12 @@ public class Casa {
 	}
 	public List<Areas> getAreas() {
 		return Areas;
+	}
+	public String getPropietario() {
+		return propietario;
+	}
+	public void setPropietario(String propietario) {
+		this.propietario = propietario;
 	}
 	public void setAreas(List<Areas> areas) {
 		Areas = areas;

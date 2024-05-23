@@ -17,6 +17,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.ListView;
@@ -34,12 +35,12 @@ public class controladorDatosDisp {
 
     @FXML
     void cargarPantallaUsuario(ActionEvent event) {
-
+    	cerrarVentana(event);
     }
-
-	public void setStage(Stage primaryStage) {
-		// TODO Auto-generated method stub
-		
+    private Stage stage;
+	
+	public void setStage(Stage stage) {
+	   
 	}
 	
 
@@ -71,14 +72,12 @@ public class controladorDatosDisp {
     	listaDispositivos.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
     }
 	
-
-
+    //Funcion Para cerrar ventana
+    private void cerrarVentana(ActionEvent event) {
+        Node source = (Node) event.getSource();
+        stage = (Stage) source.getScene().getWindow();
+        stage.close();
+    }
 	
-	
-	private void initialize() {
-		// TODO Auto-generated method stub
-		
-		//setListaDisp();
-		//System.out.println(listaDisp);
-	}
+
 }
