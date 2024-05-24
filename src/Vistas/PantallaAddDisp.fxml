@@ -37,7 +37,7 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <JFXTextField fx:id="inputNombreDisp" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Nombre Dispositivo" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                  <JFXTextField fx:id="inputNombreDisp" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="334.0" promptText="Nombre Dispositivo" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="70.0" right="70.0" />
                      </GridPane.margin>
@@ -46,24 +46,16 @@
                      <GridPane.margin>
                         <Insets bottom="10.0" />
                      </GridPane.margin></JFXButton>
-                  <JFXTextField fx:id="inputConsumo" layoutX="80.0" layoutY="170.0" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Consumo" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-                     <GridPane.margin>
-                        <Insets left="70.0" right="70.0" />
-                     </GridPane.margin>
-                  </JFXTextField>
                   <Label fx:id="labelAddDisp" prefHeight="21.0" prefWidth="269.0" stylesheets="@vistasVentanas.css" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
-                  <ChoiceBox fx:id="selectArea" maxHeight="28.0" maxWidth="182.0" prefHeight="28.0" prefWidth="182.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                  <ChoiceBox fx:id="selectArea" maxHeight="28.0" maxWidth="182.0" prefHeight="28.0" prefWidth="182.0" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <JFXButton fx:id="BtnSalir" onAction="#VolverPantallaAddCasa" prefHeight="35.0" prefWidth="68.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="Salir" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER">
+                     <GridPane.margin>
+                        <Insets right="25.0" />
+                     </GridPane.margin>
+                  </JFXButton>
+                  <ChoiceBox fx:id="selectTipoDisp" maxHeight="28.0" maxWidth="281.0" prefHeight="28.0" prefWidth="281.0" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tipo Dispositivo" textAlignment="CENTER" wrappingWidth="116.52604103088379" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Áreas" textAlignment="CENTER" wrappingWidth="89.52604103088379" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-                  <JFXTextField fx:id="inputTemperatura" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Temperatura" GridPane.rowIndex="3">
-                     <GridPane.margin>
-                        <Insets left="70.0" right="70.0" />
-                     </GridPane.margin>
-                  </JFXTextField>
-                  <JFXTextField fx:id="inputCalidad" maxHeight="30.0" maxWidth="530.0" prefHeight="30.0" prefWidth="530.0" promptText="Calidad del aire" GridPane.rowIndex="4">
-                     <GridPane.margin>
-                        <Insets left="70.0" right="70.0" />
-                     </GridPane.margin>
-                  </JFXTextField>
                </children>
             </GridPane>
          </children>

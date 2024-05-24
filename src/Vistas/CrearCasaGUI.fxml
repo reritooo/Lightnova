@@ -34,9 +34,9 @@
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     </columnConstraints>
                     <rowConstraints>
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="269.0" minHeight="10.0" prefHeight="269.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="356.0" minHeight="10.0" prefHeight="340.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="287.0" minHeight="10.0" prefHeight="97.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <padding>
                         <Insets top="25.0" />
@@ -62,8 +62,11 @@
                               <Insets left="30.0" right="30.0" />
                            </GridPane.margin>
                         </JFXTextField>
-                        <JFXButton fx:id="BtnAñadirCasa" onAction="#addCasa" text="Añadir Casa" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                        <JFXButton fx:id="BtnSalirCasa" onAction="#VolverPantallaAdmin" text="Salir" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+                        <JFXButton fx:id="BtnAñadirCasa" onAction="#addCasa" prefHeight="43.0" prefWidth="118.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="Añadir Casa" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                        <JFXButton fx:id="BtnSalirCasa" onAction="#VolverPantallaAdmin" prefHeight="46.0" prefWidth="80.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="Salir" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                           <GridPane.margin>
+                              <Insets right="50.0" />
+                           </GridPane.margin></JFXButton>
                         <JFXButton fx:id="BtnAñadirArea" onAction="#addAreas" text="Añadir Area" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
                         <JFXButton fx:id="BtnAñadirDispositivo" onAction="#addDispositivos" text="Añadir dispositivo" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
                      </children>

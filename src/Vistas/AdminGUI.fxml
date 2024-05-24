@@ -50,7 +50,6 @@
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
                                     <JFXButton fx:id="CrearCasa" onAction="#CrearCasa" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="CREAR CASA" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -61,11 +60,7 @@
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="masOpcionesButton" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="MÁS OPCIONES" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-                                       <GridPane.margin>
-                                          <Insets bottom="60.0" top="60.0" />
-                                       </GridPane.margin></JFXButton>
-                                    <JFXButton fx:id="shutdownButton" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                                    <JFXButton fx:id="shutdownButton" prefHeight="80.0" prefWidth="320.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="APAGAR SISTEMA" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin>

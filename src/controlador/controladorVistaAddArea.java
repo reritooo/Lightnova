@@ -19,7 +19,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import pojo.Areas;
@@ -47,79 +50,56 @@ public class controladorVistaAddArea {
     public void setStage(Stage stage) {
         this.stage = stage;
     }
-
+    
+    
+    //Funcio que devuelve un objeto nuevo de tipo Areas
     @FXML	
-    public ObservableList<String> updateList() {
-        Vector<Areas> areas = new Vector<Areas>();
-
-        try (Reader reader = new FileReader("Areas.json")) {
-            Gson gson2 = new Gson();
-            Type tipoListaAreas = new TypeToken<Vector<Areas>>(){}.getType();
-            areas = gson2.fromJson(reader, tipoListaAreas);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Verificar si 'areas' es null
-        if (areas == null) {
-            areas = new Vector<Areas>(); // Inicializa 'areas' como una lista vacía si es null
-        }
-
-        // Creamos una lista a partir de la lista de Áreas
-        ObservableList<String> nombresAreas = FXCollections.observableArrayList();
-        for (Areas area2 : areas) {
-            nombresAreas.add(area2.getNombre());
-        }
-
-        // Devolvemos el ObservableList
-        Lista = nombresAreas;
-        return Lista;
+    public Areas updateList(Areas area) {
+		
+    	return area;
+        
     }
 
 
     @FXML
     void updateListArea(ActionEvent event) {
-        String nombre = inputNombreArea.getText();
+    	String nombreArea = inputNombreArea.getText();
+    	if(!nombreArea.equals("")) {
+        	
+        	Areas areaNueva = new Areas();
+        	areaNueva.setNombre(nombreArea);
+        	
+        	CasaControlador controladorcasa = CasaControlador.getInstance();
+       
+        	
+        	controladorcasa.areasList.add(areaNueva);
+        	
+        	controladorcasa.setListaAreas();
+        	//System.out.println(areaNueva.getNombre());
+        	
+            // Obtiene el nodo que disparó el evento
+            Node source = (Node) event.getSource();
+            // Obtiene la ventana (Stage) a partir del nodo
+            Stage stage = (Stage) source.getScene().getWindow();
+            // Cierra la ventana
+            stage.close();
+    	}else {
+    		labelAdvise.setText("Debe introducir un nombre para el area");
+    	}
 
-        if (nombre.isEmpty()) {
-            labelAdvise.setText("Debe rellenar correctamente los campos.");
-        } else {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            JsonArray jsonArray;
+    	
+    	
+    }
 
-            // Verificar la existencia del archivo
-            File file = new File("Areas.json");
-            if (file.exists() && file.isFile()) {
-                try (Reader reader = new FileReader(file)) {
-                    jsonArray = gson.fromJson(reader, JsonArray.class);
-                    if (jsonArray == null) {
-                        jsonArray = new JsonArray();
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    labelAdvise.setText("Error al leer el archivo JSON: " + e.getMessage());
-                    return;
-                }
-            } else {
-                jsonArray = new JsonArray();
-            }
-
-            JsonObject jsonObject = new JsonObject();
-            jsonObject.addProperty("nombre", nombre);
-
-            jsonArray.add(jsonObject);
-
-            try (FileWriter fileWriter = new FileWriter("Areas.json")) {
-                fileWriter.write(gson.toJson(jsonArray));
-                labelAdvise.setText("Registro exitoso. Archivo JSON guardado.");
-
-                // Cerrar la ventana
-                Node source = (Node) event.getSource();
-                stage = (Stage) source.getScene().getWindow();
-                stage.close();
-            } catch (IOException e) {
-                labelAdvise.setText("Error al guardar el archivo JSON: " + e.getMessage());
-            }
-        }
+    
+    //Boton de Salir de la pantalla
+    @FXML
+    void VolverPantallaAddCasa(ActionEvent event) {
+        // Obtiene el nodo que disparó el evento
+        Node source = (Node) event.getSource();
+        // Obtiene la ventana (Stage) a partir del nodo
+        Stage stage = (Stage) source.getScene().getWindow();
+        // Cierra la ventana
+        stage.close();
     }
 }

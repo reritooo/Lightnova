@@ -8,7 +8,7 @@ public class Dispositivo{
 	private Double temperatura;
 	private Double calidadaire;
 	private Boolean encendido;
-	
+	private String tipo;
 	
 	/*
 	public Dispositivo(String nombre, String area, Double consumo, Double temperatura, Double calidadaire, Boolean encendido) {
@@ -21,6 +21,12 @@ public class Dispositivo{
 	}
 	*/
 	
+	public String getTipo() {
+		return tipo;
+	}
+	public void setTipo(String tipo) {
+		this.tipo = tipo;
+	}
 	public int getId() {
 		return id;
 	}

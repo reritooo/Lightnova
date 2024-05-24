@@ -37,7 +37,7 @@ public class AdminControlador implements Initializable {
     @FXML
     private ListView<String> casasLista;
     
-    public List<Casa> casasList = new ArrayList<>() ;
+    public List<Casa> casasList = new ArrayList<>();
     
     @FXML
     private MenuItem cerrarSesionButton;
@@ -131,10 +131,13 @@ public class AdminControlador implements Initializable {
     @FXML
     void CrearCasa(ActionEvent event) throws IOException {
     	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/CrearCasaGUI.fxml"));
-        CasaControlador controlCasa = new CasaControlador();
+        CasaControlador controlCasa = CasaControlador.getInstance();
+
+      
+        
         loader.setController(controlCasa);
         Parent root = loader.load();
-
+        
         Node source = (Node) event.getSource();
         stage = (Stage) source.getScene().getWindow();
         stage.close();

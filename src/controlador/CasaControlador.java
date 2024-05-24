@@ -44,6 +44,19 @@ public class CasaControlador implements Initializable{
 	
 	private Stage stage;
     
+	
+	private static CasaControlador instance = null;
+	 
+	public static CasaControlador getInstance() {
+	        if (instance == null) {
+	            instance = new CasaControlador();
+	        }
+	        return instance;
+	    }
+	
+    private CasaControlador() {
+        // Constructor privado para evitar instanciación externa
+    }
 
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -66,10 +79,30 @@ public class CasaControlador implements Initializable{
     private JFXTextField EditTextNombreCasa;
     
     
-
-    ObservableList<String> ListaAreas2;
-    ObservableList<String> ListaDisp2;
+    //Listas para listView
     
+    public List<Areas> areasList;
+    public List<Dispositivo> dispList;
+    
+    //Getter y setters Listas
+    public List<Areas> getAreasList() {
+		return areasList;
+	}
+
+	public void setAreasList(List<Areas> areasList) {
+		this.areasList = areasList;
+	}
+
+	public List<Dispositivo> getDispList() {
+		return dispList;
+	}
+
+	public void setDispList(List<Dispositivo> dispList) {
+		this.dispList = dispList;
+	}
+    
+	
+	
     //Funcion Para cerrarSesion
 
     @FXML
@@ -106,7 +139,54 @@ public class CasaControlador implements Initializable{
         }
     }
     
+    //Funciones Para ListView Areas
+    //-----------------------------------------------
+    public void setListaDisp() {
+
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresDisp= FXCollections.observableArrayList();
+    	for (Dispositivo disp: dispList) {
+    		nombresDisp.add(disp.getNombre() + " - " + disp.getTipo() + " - " + disp.getArea());
+    	}
+    	//Actualizamos el ListView
+    	updateListaDisp(nombresDisp);
+    }
     
+    public void updateListaDisp(ObservableList<String> items) {
+    	ListaDispositivos.setItems(items);
+    	ListaDispositivos.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
+    }
+
+
+	//Funciones ListView de Casas
+    //--------------------------------------------------------------------
+    public void setListaAreas() {
+
+    	//Creamos una lista apartir de la lista de Dispositivos
+    	ObservableList<String> nombresAreas= FXCollections.observableArrayList();
+    	for (Areas area: areasList) {
+    		nombresAreas.add(area.getNombre());
+    	}
+    	//Actualizamos el ListView
+    	updateListaAreas(nombresAreas);
+    }
+    
+    public void updateListaAreas(ObservableList<String> items) {
+    	ListaAreas.setItems(items);
+    	ListaAreas.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
+    }
+    
+  //Boton de añadir CASA
+  //--------------------------------
+      @FXML
+      void addCasa(ActionEvent event) {
+          for (Areas area : areasList) {
+              System.out.println(area.getNombre());
+          }
+      }
+ 
+      //Boton de Añadir Area
+//----------------------------------------------------------
     @FXML
     //Abre la ventana para añadir Area
     void addAreas(ActionEvent event) {
@@ -118,8 +198,9 @@ public class CasaControlador implements Initializable{
     		
     		Parent vistaAddDisp = loaderAddDisp.load();
     		
-    		ListaAreas2 = controladorAddArea.updateList();
-    		updateListasAreas(ListaAreas2);
+    		//ListaAreas2 = controladorAddArea.updateList();
+    		//updateListasAreas(ListaAreas2);
+    		
     		
     		Stage stageAddDisp = new Stage();
     		
@@ -137,9 +218,11 @@ public class CasaControlador implements Initializable{
     	
 }
     
+    
+    //Boton de Añadir Dispositivo
+//----------------------------------------------------------
     @FXML
-    //Abre la ventana para añadir Dispositivos
-    void addDispositivos(ActionEvent event) {
+    public void addDispositivos(ActionEvent event) {
     	try {
     		FXMLLoader loaderAddDisp = new FXMLLoader(getClass().getResource("/Vistas/PantallaAddDisp.fxml"));
     		
@@ -162,8 +245,8 @@ public class CasaControlador implements Initializable{
     		
     		stageAddDisp.show();
     		
-    		ListaDisp2 = controladorAddDisp.updateList();
-    		updateListasDisp(ListaDisp2);
+    		//ListaDisp2 = controladorAddDisp.updateList();
+    		//updateListasDisp(ListaDisp2);
     		
     	}catch(Exception e) {
     		e.printStackTrace();
@@ -171,105 +254,7 @@ public class CasaControlador implements Initializable{
     	
     	
     }
-    
-    
-    public void updateListasAreas(ObservableList<String> items) {  	
-    	ListaAreas.setItems(items);
-    	ListaAreas.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
-    
-    }
-    
-    public void updateListasDisp(ObservableList<String> items) {  	
-    	ListaDispositivos.setItems(items);
-    	ListaDispositivos.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
-    
-    }
-    
-    //Funcion que settea las listas en la ventana de CrearcasaGUI
-    public void setListas() {
-        try {
-            cargarYActualizarListasAreas();
-            cargarYActualizarListasDispositivos();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    //SIGUE USANDO JSON CAMBIAR URGENTE!!!
-    private void cargarYActualizarListasAreas() throws IOException {
-        ObservableList<String> nombresAreas = FXCollections.observableArrayList();
-        try (Reader reader = new FileReader("Areas.json")) {
-            Gson gson = new Gson();
-            Type tipoListaAreas = new TypeToken<Vector<Areas>>() {}.getType();
-            Vector<Areas> areas = gson.fromJson(reader, tipoListaAreas);
-            if (areas != null) {
-                for (Areas area : areas) {
-                    nombresAreas.add(area.getNombre());
-                }
-            }
-        }
-        ListaAreas.setItems(nombresAreas);
-    }
-  //SIGUE USANDO JSON CAMBIAR URGENTE!!!
-    private void cargarYActualizarListasDispositivos() throws IOException {
-        ObservableList<String> nombresDisp = FXCollections.observableArrayList();
-        try (Reader reader = new FileReader("Dispositivos.json")) {
-            Gson gson = new Gson();
-            Type tipoListaDispositivos = new TypeToken<Vector<Dispositivo>>() {}.getType();
-            Vector<Dispositivo> dispositivos = gson.fromJson(reader, tipoListaDispositivos);
-            if (dispositivos != null) {
-                for (Dispositivo dispositivo : dispositivos) {
-                    nombresDisp.add(dispositivo.getNombre());
-                }
-            }
-        }
-        ListaDispositivos.setItems(nombresDisp);
-    }
-
-    
-    public void updateListas(ObservableList<String> items1, ObservableList<String> items2) {
-    	updateListasAreas(items1);
-    	updateListasDisp(items2);
-    }
-    
-    @FXML
-    void addCasa(ActionEvent event) {
-        String email = EditTextEmailCasa.getText();
-        String nombreCasa = EditTextNombreCasa.getText();
-
-        // Cargar áreas y dispositivos
-        List<Areas> areas = cargarAreas();
-        List<Dispositivo> dispositivos = cargarDispositivos();
-        asociarDispositivosConAreas(areas, dispositivos);
-
-        // Crear la casa y asociar las áreas
-        Casa casa = new Casa();
-        casa.setNombre(nombreCasa);
-        casa.setAreas(areas);
-
-        // Cargar el usuario y actualizar su información
-        Usuario usuario = cargarUsuario(email);
-        if (usuario != null) {
-            actualizarCasaUsuario(usuario, casa);
-            guardarUsuario(usuario);
-            
-            
-        } else {
-            // Manejo de error si el usuario no se encuentra
-        }
-    }
-    
-
-    
-    private List<Areas> cargarAreas(){
-    	MariaDB mariadb = new MariaDB();
-    	return mariadb.obtenerAreas();
-    }
-
-    private List<Dispositivo> cargarDispositivos() {
-        MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
-        return mariaDB.obtenerDispositivos(); // Llamar al método desde la instancia
-    }
+        
 
     private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
@@ -280,50 +265,17 @@ public class CasaControlador implements Initializable{
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         return mariaDB.obtenerUsuario(email); // Llamar al método desde la instancia
     }
-    private void guardarUsuario(Usuario usuarioActualizado) {
-        try (Reader reader = new FileReader("Usuario.json")) {
-            Gson gson = new Gson();
-            Type tipoListaUsuarios = new TypeToken<List<Usuario>>(){}.getType();
-            List<Usuario> usuarios = gson.fromJson(reader, tipoListaUsuarios);
 
-            if (usuarios == null) usuarios = new ArrayList<>();
-
-            boolean usuarioEncontrado = false;
-            for (int i = 0; i < usuarios.size(); i++) {
-                if (usuarios.get(i).getEmail().equals(usuarioActualizado.getEmail())) {
-                    usuarios.set(i, usuarioActualizado);
-                    usuarioEncontrado = true;
-                    break;
-                }
-            }
-
-            if (!usuarioEncontrado) usuarios.add(usuarioActualizado);
-
-            try (Writer writer = new FileWriter("Usuario.json")) {
-                gson = new GsonBuilder().setPrettyPrinting().create();
-                gson.toJson(usuarios, writer);
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
     private void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         mariaDB.actualizarCasaUsuario(usuario, nuevaCasa); // Llamar al método desde la instancia
     }
     
-    private void actualizarListViewsDespuesDeLimpiar() {
-        // Crear listas vacías
-        ObservableList<String> listaVaciaAreas = FXCollections.observableArrayList();
-        ObservableList<String> listaVaciaDispositivos = FXCollections.observableArrayList();
 
-        // Actualizar los ListView
-        ListaAreas.setItems(listaVaciaAreas);
-        ListaDispositivos.setItems(listaVaciaDispositivos);
-    }
     
+    //Funcion para cerrar ventana
+    //------------------------------------
     @FXML
     void VolverPantallaAdmin(ActionEvent event) throws IOException {
     	 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/AdminGUI.fxml"));
@@ -344,7 +296,11 @@ public class CasaControlador implements Initializable{
     @Override
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
-    	setListas();
+    	areasList = new ArrayList<>();
+    	dispList = new ArrayList<>();
+    	setListaAreas();
+    	setListaDisp();
+    	
 	}
     
 
