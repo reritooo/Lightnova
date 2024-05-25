@@ -8,6 +8,13 @@ public class Usuario {
 	private String usuario;
 	private String password;
 	private String email;
+	private int usuario_id;
+	public int getUsuario_id() {
+		return usuario_id;
+	}
+	public void setUsuario_id(int usuario_id) {
+		this.usuario_id = usuario_id;
+	}
 	private List<Casa> casa;
 	
 	public List<Casa> getCasa() {

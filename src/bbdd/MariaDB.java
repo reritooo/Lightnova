@@ -653,6 +653,9 @@ public class MariaDB {
                 if (rs.next()) {
                     usuario = new Usuario();
                     usuario.setEmail(rs.getString("email"));
+                    usuario.setNombre(rs.getString("nombre"));
+                    usuario.setUsuario(rs.getString("username"));
+                    usuario.setUsuario_id(rs.getInt("user_id"));
                     // Añadir más campos según la estructura de tu tabla
                 }
             }
@@ -662,6 +665,112 @@ public class MariaDB {
         return usuario;
     }
      
+    public static int obtenerCasaIDEmail(String email) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT c.casa_id, c.propietario\r\n"
+        			+ "FROM casas c\r\n"
+        			+ "JOIN usuarios u ON u.username = c.propietario\r\n"
+        			+ "WHERE u.email =?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setString(1, email);
+        	rs = stmt.executeQuery();
+        	
+        	if(!rs.next()) {
+        		 return -1; //si ha ocurrido un fallo
+        	}else {
+        		 int casaID = rs.getInt("casa_id"); 
+        		 return casaID; //Devolvemos el id de la casa
+        	}
+        	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        return -1; //-1 si no encuentra el idcasa
+        
+    }
+    
+    //Funcion que comprueba que el email del usuario no está previamente asiganado a una casa
+    //------------------------------------------------------------------
+    public static boolean comprobarUsuarioEmail(String email) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT mc.user_id, mc.casa_id\r\n"
+        			+ "FROM miembroscasa mc\r\n"
+        			+ "JOIN usuarios u ON mc.user_id = u.user_id\r\n"
+        			+ "WHERE u.email = ?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setString(1, email);
+        	rs = stmt.executeQuery();
+        	
+        	if(!rs.next()) {
+        		return true; //devuelve true si el usuario email, no esta asignado a una casa previamente
+        	}else {
+        		return false; //devuelve false si no se cumple la condicion del usuario email
+        	}
+        	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        return false;
+    }
+    
+    //Funcion que crea una nueva casa
+    public static void crearCasaNueva(String email, String usuario, String nombreCasa) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO casas(nombreCasa,propietario) VALUES(?,?)";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setString(1, nombreCasa);
+        	stmt.setString(2, usuario);
+        	rs = stmt.executeQuery();
+        	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+    }
+    
+    //------------------------------------------------------------------
     //Funcion que asocia inquilino a la casa del usuario que lo ha creado
     public static void asociarUsuarioCasa(int user_id, int casa_id) {
         Connection conn = null;
@@ -674,6 +783,164 @@ public class MariaDB {
         	String sql = "INSERT INTO miembroscasa(user_id, casa_id) VALUES(" + user_id + ", " + casa_id+ ");";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    //Funcion para crear las nuevas areas cuando se crea la casa
+    public static void crearAreas(Areas areas,int casa_id) {
+        Connection conn = null;
+        Statement stmt = null;
+        PreparedStatement stmt2 = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO areas(casaAreas_id, nombreArea) VALUES(" + casa_id + ", " + areas.getNombre()+ ");";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    
+    }
+    
+    public static int obtenerIDAreas(int casa_id, String nombreArea) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT a.area_id, a.nombreArea, a.casaAreas_id\r\n"
+        			+ "FROM areas a\r\n"
+        			+ "JOIN casas c ON c.casa_id = a.casaAreas_id\r\n"
+        			+ "WHERE c.casa_id = ? AND  a.nombreArea = ?;";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, casa_id);
+        	stmt.setString(2, nombreArea);
+        	rs = stmt.executeQuery();
+        	
+        	if(!rs.next()) {
+        		 return -1; //si ha ocurrido un fallo
+        	}else {
+        		 int casaID = rs.getInt("area_id"); 
+        		 return casaID; //Devolvemos el id de la casa
+        	}
+        	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        return -1; //-1 si no encuentra el idcasa  
+    }
+    
+    //Funcion para crear un nuevo registro para datosareas
+    
+    public static void crearDatosAreas(int area_id) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO datosareas(areaDatos_id) VALUES(?);";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, area_id);
+
+        	rs = stmt.executeQuery();
+        	
+        	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+       
+    }
+    
+    //Funcion para agregar un nuevo sensor y asociarlo a sensorescategoria 
+    public static void crearDispositivo(int area_id,Dispositivo disp ) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        ResultSet rs2 = null;
+        Statement stmt2 = null;
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO sensores(area_id,sensorNombre) \r\n"
+        			+ "VALUES(?,?);";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, area_id);
+        	stmt.setString(2, disp.getNombre());
+        	
+        	rs = stmt.executeQuery();
+        	
+        	if(rs.next()) {
+        		sql = "SELECT * FROM sensores \r\n"
+        				+ "ORDER BY sensor_id \r\n"
+        				+ "DESC LIMIT 1;";
+        		stmt2 = conn.createStatement();
+        		rs2 = stmt2.executeQuery(sql);
+        		
+        		if(rs2.next()) {
+        			int sensor_id = rs2.getInt("sensor_id");
+        			String tipoSensor = disp.getTipo();
+        			int opcion = -1;
+        			
+        			if(tipoSensor.equals("Sensor de Luz")) {
+        				opcion = 4; //Luz
+        			}else if (tipoSensor.equals("Temperatura y Humedad")) {
+        				opcion = 3; //Temp y humedad
+        			}else {
+        				opcion = 1; //Calidad del aire
+        			}
+        			
+        			sql = "INSERT INTO sensorescategoria(sensor_id,categoria_id) \r\n"
+                			+ "VALUES(?,?);";
+                	stmt = conn.prepareStatement(sql);
+                	stmt.setInt(1, sensor_id);
+                	stmt.setInt(2, opcion);
+        			
+        		}
+        		
+        	}
+        	
 
         } catch (SQLException se) {
             se.printStackTrace();
@@ -706,6 +973,7 @@ public class MariaDB {
             e.printStackTrace();
         }
     }
+   
     
     // Método para actualizar un usuario en la base de datos
     public void actualizarCasaUsuario(Usuario usuario, Casa nuevaCasa) {

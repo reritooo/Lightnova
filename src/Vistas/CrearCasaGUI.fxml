@@ -69,6 +69,11 @@
                            </GridPane.margin></JFXButton>
                         <JFXButton fx:id="BtnAñadirArea" onAction="#addAreas" text="Añadir Area" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
                         <JFXButton fx:id="BtnAñadirDispositivo" onAction="#addDispositivos" text="Añadir dispositivo" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <Label fx:id="labelAdvise" prefHeight="21.0" prefWidth="567.0" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+                           <GridPane.margin>
+                              <Insets bottom="35.0" />
+                           </GridPane.margin>
+                        </Label>
                      </children>
                   </GridPane>
                </center>

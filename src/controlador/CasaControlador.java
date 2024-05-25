@@ -1,23 +1,11 @@
 package controlador;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.Reader;
-import java.io.Writer;
-import java.lang.reflect.Type;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Vector;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXTextField;
 
@@ -31,8 +19,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import pojo.Areas;
@@ -78,6 +66,10 @@ public class CasaControlador implements Initializable{
     @FXML
     private JFXTextField EditTextNombreCasa;
     
+    @FXML
+    private Label labelAdvise;
+    
+    static MariaDB mariadb = new MariaDB();
     
     //Listas para listView
     
@@ -180,9 +172,47 @@ public class CasaControlador implements Initializable{
   //--------------------------------
       @FXML
       void addCasa(ActionEvent event) {
-          for (Areas area : areasList) {
-              System.out.println(area.getNombre());
-          }
+          String emailUsuario = EditTextEmailCasa.getText();
+          String nombreCasa = EditTextNombreCasa.getText();
+          
+          if(emailUsuario.equals("")) {
+        	  labelAdvise.setText("Debe de introducir un email válido, para crear la casa");
+          }else {
+        	  if(nombreCasa.equals("") || nombreCasa.length()>30) {
+        		  labelAdvise.setText("Debe de introducir un nombre válido, para crear la casa");
+        	  }else {
+                  boolean comprobacionEmail = MariaDB.comprobarUsuarioEmail(emailUsuario);
+                  if(!comprobacionEmail) {
+                	  labelAdvise.setText("El email, ya esta previamente asignado a una casa. Intentelo de nuevo");
+                  }else {//Bloque de codigo que crea la casa finalmente
+                	Usuario propietario = mariadb.obtenerUsuario(emailUsuario);
+                	String usuario = propietario.getUsuario();
+                	
+                	mariadb.crearCasaNueva(emailUsuario, usuario, nombreCasa);
+                	int casa_id = mariadb.obtenerCasaIDEmail(emailUsuario);
+                	int user_id = propietario.getUsuario_id();
+                	
+                	mariadb.asociarUsuarioCasa(user_id, casa_id); //asociamos el usuario a la nueva casa
+                	
+                	List<Integer> areas_id = new ArrayList<>();
+                	//Agregamos 1 por 1 las nuevas areas
+                	for(Areas area:areasList ) {
+                		mariadb.crearAreas(area, casa_id);
+                		int areaNuevaID = mariadb.obtenerIDAreas(casa_id, area.getNombre());
+                		mariadb.crearDatosAreas(areaNuevaID);
+                		areas_id.add(areaNuevaID); //Agreamos el ID al array de areas_id
+                		//Agregamos 1 por 1 los nuevos dispositivos por areas
+                	}
+                	
+                	
+                	
+
+                  }//comprobacion email
+        	  }//comprobacion nombreCasa
+          }//comprobacionNombreUsuario
+          
+
+          
       }
  
       //Boton de Añadir Area
@@ -263,6 +293,7 @@ public class CasaControlador implements Initializable{
 
     private Usuario cargarUsuario(String email) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
+        
         return mariaDB.obtenerUsuario(email); // Llamar al método desde la instancia
     }
 
