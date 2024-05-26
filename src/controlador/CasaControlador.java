@@ -203,8 +203,22 @@ public class CasaControlador implements Initializable{
                 		areas_id.add(areaNuevaID); //Agreamos el ID al array de areas_id
                 		//Agregamos 1 por 1 los nuevos dispositivos por areas
                 	}
+                	//Agregamos los dispositivos
+                	for(Dispositivo disp: dispList) {
+                		String nombreArea = disp.getArea();
+                		
+                		for(int cont = 0; cont< areasList.size(); cont++) {
+                			if(areasList.get(cont).getNombre().equals(nombreArea)) {
+                				int area_id = areas_id.get(cont);
+                				mariadb.crearDispositivo(area_id, disp);
+                			}
+                			
+                		}
+                	}
                 	
-                	
+                    Node source = (Node) event.getSource();
+                    stage = (Stage) source.getScene().getWindow();
+                    stage.close();
                 	
 
                   }//comprobacion email

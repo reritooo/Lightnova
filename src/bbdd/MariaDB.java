@@ -926,7 +926,7 @@ public class MariaDB {
         
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = "INSERT INTO areas(casaAreas_id, nombreArea) VALUES(" + casa_id + ", " + areas.getNombre()+ ");";
+        	String sql = "INSERT INTO areas(casaAreas_id, nombreArea) VALUES(" + casa_id + ", '" + areas.getNombre()+ "');";
         	stmt = conn.createStatement();
         	stmt.executeUpdate(sql);
 
@@ -1032,35 +1032,86 @@ public class MariaDB {
         	rs = stmt.executeQuery();
         	
         	if(rs.next()) {
-        		sql = "SELECT * FROM sensores \r\n"
-        				+ "ORDER BY sensor_id \r\n"
-        				+ "DESC LIMIT 1;";
-        		stmt2 = conn.createStatement();
-        		rs2 = stmt2.executeQuery(sql);
-        		
-        		if(rs2.next()) {
-        			int sensor_id = rs2.getInt("sensor_id");
-        			String tipoSensor = disp.getTipo();
-        			int opcion = -1;
-        			
-        			if(tipoSensor.equals("Sensor de Luz")) {
-        				opcion = 4; //Luz
-        			}else if (tipoSensor.equals("Temperatura y Humedad")) {
-        				opcion = 3; //Temp y humedad
-        			}else {
-        				opcion = 1; //Calidad del aire
-        			}
-        			
-        			sql = "INSERT INTO sensorescategoria(sensor_id,categoria_id) \r\n"
-                			+ "VALUES(?,?);";
-                	stmt = conn.prepareStatement(sql);
-                	stmt.setInt(1, sensor_id);
-                	stmt.setInt(2, opcion);
-        			
-        		}
-        		
+        		sensorTipo(disp);
         	}
         	
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    //Funcion que busca el id del sensor para asociarlo a una categoria
+    public static void  sensorTipo(Dispositivo disp) {
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT * FROM sensores \r\n"
+    				+ "ORDER BY sensor_id \r\n"
+    				+ "DESC LIMIT 1;";
+        	stmt = conn.createStatement();
+        	rs = stmt.executeQuery(sql);
+
+        	if(rs.next()) {
+        		
+        		int sensor_id =  rs.getInt("sensor_id");
+        		String tipoSensor = disp.getTipo();
+    			int opcion = -1;
+    			
+    			if(tipoSensor.equals("Sensor de Luz")) {
+    				opcion = 4; //Luz
+    				asociarUsuarioCasa(opcion, sensor_id);
+    			}else if (tipoSensor.equals("Temperatura y Humedad")) {
+    				opcion = 3; //Temp y humedad
+    				asociarUsuarioCasa(opcion, sensor_id);
+    			}else if (tipoSensor.equals("Calidad del Aire")){
+    				opcion = 1; //Calidad del aire
+    				asociarUsuarioCasa(opcion, sensor_id);
+    			}else {
+    				opcion = -1;
+    			}
+
+        	}
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    //Funcion que asocia la categoria segun el sensor_id
+    public void asociarDispCategoria(int tipoSensor, int sensor_id) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "INSERT INTO sensorescategoria(sensor_id,categoria_id) \r\n"
+        			+ "VALUES(?,?);";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, sensor_id);
+        	stmt.setInt(2, tipoSensor);
+        	
+        	rs = stmt.executeQuery();
 
         } catch (SQLException se) {
             se.printStackTrace();
