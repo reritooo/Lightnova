@@ -9,6 +9,7 @@ import controlador.LoginControlador;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
+import pojo.UserInfo;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -38,6 +39,17 @@ public class Main extends Application {
 	
     static final String USER = "root";
     static final String PASS = "";
+    
+    private static UserInfo usuarioActual;
+
+    public static void setUsuarioActual(UserInfo userInfo) {
+        usuarioActual = userInfo;
+    }
+
+    public static UserInfo getUsuarioActual() {
+        return usuarioActual;
+    }
+
     
 	//Estos es una prueba
 	public static void main(String[] args) {

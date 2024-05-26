@@ -15,6 +15,7 @@ import java.util.List;
 import pojo.Areas;
 import pojo.Casa;
 import pojo.Dispositivo;
+import pojo.UserInfo;
 import pojo.Usuario;
 
 
@@ -30,11 +31,12 @@ public class MariaDB {
     // Esta función se va a encargar de buscar el usuario en la bd y confirmar la contraseña.
     // Si todo va bien, el valor int que devuelve es uno entre 1 y 3 que corresponde al rol
     // del usuario, por lo cual, dependiendo de este, abrirá una u otra ventana.
-     public int loginPrincipal(String email, String password) {
+    public UserInfo loginPrincipal(String email, String password) {
         Connection conn = null;
         PreparedStatement stmt = null;
         ResultSet rs = null;
         int resultadoRol = -3; // Valor por defecto en caso de fallo
+        UserInfo usuarioInfo = null;
         
         try {
             conn = DriverManager.getConnection(DB_URL, USER, PASS);
@@ -64,6 +66,7 @@ public class MariaDB {
 
                 if (rs.next()) {
                     resultadoRol = rs.getInt("rol");
+                    usuarioInfo = new UserInfo(resultadoRol, user_id);
                 } else {
                     // La contraseña no coincide
                     resultadoRol = -2;
@@ -71,6 +74,64 @@ public class MariaDB {
             } else {
                 // El usuario no está registrado
                 resultadoRol = -1;
+            }	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return usuarioInfo;
+    }
+    
+    public void anadirMensaje(String receptor, String mensaje, String emisor) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+
+        try {
+            conn = DriverManager.getConnection(DB_URL, USER, PASS);
+
+            String sql = "INSERT INTO mensajes (emisor, receptor, mensaje) VALUES (?, ?, ?)";
+            stmt = conn.prepareStatement(sql);
+            stmt.setString(1, emisor);
+            stmt.setString(2, receptor);
+            stmt.setString(3, mensaje);
+            stmt.executeUpdate();
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    public List<Usuario> cargarUsuariosPorTipo() {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        List<Usuario> usuarios = new ArrayList<>();
+
+        try {
+            conn = DriverManager.getConnection(DB_URL, USER, PASS);
+
+            String sql = "SELECT usuario FROM usuarios";
+            stmt = conn.prepareStatement(sql);
+            rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String usuario = rs.getString("usuario");
+                usuarios.add(new Usuario());
             }
         } catch (SQLException se) {
             se.printStackTrace();
@@ -84,9 +145,68 @@ public class MariaDB {
             }
         }
 
-        return resultadoRol;
+        return usuarios;
     }
     
+    public List<String> obtenerMensajes(String emisor, String receptor) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        List<String> mensajes = new ArrayList<>();
+
+        try {
+            conn = DriverManager.getConnection(DB_URL, USER, PASS);
+
+            String sql = "SELECT mensaje FROM mensajes WHERE (emisor = ? AND receptor = ?) OR (emisor = ? AND receptor = ?)";
+            stmt = conn.prepareStatement(sql);
+            stmt.setString(1, emisor);
+            stmt.setString(2, receptor);
+            stmt.setString(3, receptor);
+            stmt.setString(4, emisor);
+            rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String mensaje = rs.getString("mensaje");
+                mensajes.add(mensaje);
+            }
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return mensajes;
+    }
+    
+    public static String getMensajes(int id_emisor, int id_receptor) {
+    	String cadena = "";
+    	Connection conn = null;
+    	PreparedStatement stmt = null;
+        ResultSet rs = null;
+        String sql;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	sql = "SELECT * FROM mensajes WHERE id_usuario1= " + id_emisor + " AND id_usuario2= " + id_receptor + ";";
+        	stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, casaIdActual);
+            rs = stmt.executeQuery();
+            while (rs.next()) {
+				cadena = cadena + rs.getString("mensaje") + "\n";
+			}
+		} catch (Exception e) {
+			
+		}
+    	
+		return cadena;
+    	
+    }
     
     public static boolean registrarUsuario(String correo, String nombre, String apellido
     		, String password,String userName ) {

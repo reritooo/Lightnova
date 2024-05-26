@@ -16,6 +16,7 @@ import com.google.gson.JsonParser;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 
+import application.Main;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +27,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import pojo.UserInfo;
 import bbdd.MariaDB;
 
 public class LoginControlador {
@@ -63,24 +65,25 @@ public class LoginControlador {
     }
     
     private void verificarTipoUsuarioPorEmail(String email, String password, ActionEvent event) throws IOException {
-
         MariaDB mariadb = new MariaDB();
-    	
-        int resultado = mariadb.loginPrincipal(email, password);
-        
-        if(resultado == 1) {
-        	abrirVentanaAdmin(event); //Abre la ventana de Administrador
-        }else if( resultado == 2) { //Abre la ventana de Usuario-Propietario
-        	abrirVentanaMain(event); //LINEA ORIGINAL
-        	//abrirVentanaAdmin(event); //Esta linea es solo para probar
-        }else if(resultado == 3) { //Abrir la venta de Usuario-Inquilino
-        	abrirVentanaInquilino(event); //LINEA ORIGINAL
-        	//abrirVentanaAdmin(event); // ESTA linea es solo para probar
-        }else {
-        	lblMensaje.setText("Credenciales incorrectas.");
+        UserInfo usuarioInfo = mariadb.loginPrincipal(email, password);
+
+        if (usuarioInfo != null) {
+            Main.setUsuarioActual(usuarioInfo); // Guardar UserInfo en Main
+
+            int resultado = usuarioInfo.getRol();
+            if (resultado == 1) {
+                abrirVentanaAdmin(event); // Abre la ventana de Administrador
+            } else if (resultado == 2) { // Abre la ventana de Usuario-Propietario
+                abrirVentanaMain(event); // LINEA ORIGINAL
+            } else if (resultado == 3) { // Abrir la ventana de Usuario-Inquilino
+                abrirVentanaInquilino(event); // LINEA ORIGINAL
+            } else {
+                lblMensaje.setText("Tipo de usuario desconocido.");
+            }
+        } else {
+            lblMensaje.setText("Credenciales incorrectas.");
         }
-        
-        //lblMensaje.setText("Credenciales incorrectas.");
     }
     
     private void abrirVentanaMain(ActionEvent event) throws IOException {
