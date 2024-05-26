@@ -49,18 +49,13 @@
                                 <rowConstraints>
                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <JFXButton alignment="CENTER" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="ACTUALIZAR TEMPERATURA" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                    <JFXButton fx:id="vercasabtn" alignment="CENTER" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="VER CASA" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
-                                    <JFXButton alignment="CENTER" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="CERRAR SESIÓN" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
-                                       <GridPane.margin>
-                                          <Insets bottom="60.0" top="60.0" />
-                                       </GridPane.margin></JFXButton>
-                                    <JFXButton prefHeight="55.0" prefWidth="169.0" styleClass="cerrarButton" stylesheets="@vistasVentanas.css" text="VOLVER" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                    <JFXButton fx:id="verareasbtn" alignment="CENTER" prefHeight="55.0" prefWidth="255.0" styleClass="optionBtn" stylesheets="@vistasVentanas.css" text="VER ÁREAS" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
                                        <GridPane.margin>
                                           <Insets bottom="60.0" top="60.0" />
                                        </GridPane.margin></JFXButton>
@@ -70,7 +65,7 @@
                         </VBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
                            <children>
-                              <ListView prefHeight="502.0" prefWidth="411.0">
+                              <ListView fx:id="listaView" prefHeight="502.0" prefWidth="411.0">
                                  <VBox.margin>
                                     <Insets bottom="85.0" left="7.5" right="7.5" top="85.0" />
                                  </VBox.margin>
