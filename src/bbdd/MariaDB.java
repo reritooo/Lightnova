@@ -501,6 +501,64 @@ public class MariaDB {
         
     }
     
+    public static void encenderSistemaAdmin() {
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "UPDATE sensores s\r\n"
+        			+ "JOIN areas a ON s.area_id = a.area_id\r\n"
+        			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
+        			+ "JOIN miembroscasa mc ON c.casa_id = mc.casa_id\r\n"
+        			+ "SET s.encendido = 1\r\n"
+        			+ "WHERE mc.user_id =" + userIdActual +";";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    public static void apagarSistemaAdmin() {
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "UPDATE sensores s\r\n"
+        			+ "JOIN areas a ON s.area_id = a.area_id\r\n"
+        			+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
+        			+ "JOIN miembroscasa mc ON c.casa_id = mc.casa_id\r\n"
+        			+ "SET s.encendido = 0\r\n"
+        			+ "WHERE mc.user_id =" + userIdActual +";";
+        	stmt = conn.createStatement();
+        	stmt.executeUpdate(sql);
+        	
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
     //Funcion que pone todos los sensores de la casa que se esta manejando como apagados
     public static void apagarSistema() {
         Connection conn = null;
@@ -917,6 +975,39 @@ public class MariaDB {
         }
     }
     
+    //Funcion que asocia el admin a la nueva casa creada
+    
+    public static void asociarAdminNuevaCasa(int user_id) {
+        Connection conn = null;
+        Statement stmt = null;
+        PreparedStatement stmt2 = null;
+        ResultSet rs = null;
+        int casa_id = -1;
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT casa_id FROM miembroscasa ORDER BY casa_id DESC LIMIT 1;";
+        	stmt = conn.createStatement();
+        	rs = stmt.executeQuery(sql);
+        	
+        	if(rs.next()) {
+        		 casa_id = rs.getInt("casa_id");
+        	}
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+                asociarUsuarioCasa(user_id, casa_id);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
     //Funcion para crear las nuevas areas cuando se crea la casa
     public static void crearAreas(Areas areas,int casa_id) {
         Connection conn = null;
@@ -1032,7 +1123,7 @@ public class MariaDB {
         	rs = stmt.executeQuery();
         	
         	if(rs.next()) {
-        		sensorTipo(disp);
+        		
         	}
         	
 
@@ -1043,6 +1134,7 @@ public class MariaDB {
                 if (rs != null) rs.close();
                 if (stmt != null) stmt.close();
                 if (conn != null) conn.close();
+                sensorTipo(disp);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
@@ -1054,7 +1146,9 @@ public class MariaDB {
         Connection conn = null;
         Statement stmt = null;
         ResultSet rs = null;
-
+        int sensor_id = -1;
+        int opcion = -1;
+       
         try {
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
         	String sql = "SELECT * FROM sensores \r\n"
@@ -1062,22 +1156,22 @@ public class MariaDB {
     				+ "DESC LIMIT 1;";
         	stmt = conn.createStatement();
         	rs = stmt.executeQuery(sql);
-
+        	
+        	
         	if(rs.next()) {
         		
-        		int sensor_id =  rs.getInt("sensor_id");
+        		 sensor_id =  rs.getInt("sensor_id");
         		String tipoSensor = disp.getTipo();
-    			int opcion = -1;
+    			opcion = -1;
     			
     			if(tipoSensor.equals("Sensor de Luz")) {
     				opcion = 4; //Luz
-    				asociarUsuarioCasa(opcion, sensor_id);
     			}else if (tipoSensor.equals("Temperatura y Humedad")) {
     				opcion = 3; //Temp y humedad
-    				asociarUsuarioCasa(opcion, sensor_id);
+    				//asociarUsuarioCasa(opcion, sensor_id);
     			}else if (tipoSensor.equals("Calidad del Aire")){
     				opcion = 1; //Calidad del aire
-    				asociarUsuarioCasa(opcion, sensor_id);
+    				//asociarUsuarioCasa(opcion, sensor_id);
     			}else {
     				opcion = -1;
     			}
@@ -1091,6 +1185,7 @@ public class MariaDB {
                 if (rs != null) rs.close();
                 if (stmt != null) stmt.close();
                 if (conn != null) conn.close();
+                asociarDispCategoria(opcion, sensor_id);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
@@ -1098,7 +1193,7 @@ public class MariaDB {
     }
     
     //Funcion que asocia la categoria segun el sensor_id
-    public void asociarDispCategoria(int tipoSensor, int sensor_id) {
+    public static void asociarDispCategoria(int tipoSensor, int sensor_id) {
         Connection conn = null;
         PreparedStatement stmt = null;
         ResultSet rs = null;
@@ -1120,6 +1215,7 @@ public class MariaDB {
                 if (rs != null) rs.close();
                 if (stmt != null) stmt.close();
                 if (conn != null) conn.close();
+                asociarAdminNuevaCasa(userIdActual);
             } catch (SQLException e) {
                 e.printStackTrace();
             }

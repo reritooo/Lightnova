@@ -215,15 +215,21 @@ public class CasaControlador implements Initializable{
                 			
                 		}
                 	}
+                	try {
+						VolverPantallaAdmin(event);
+					} catch (IOException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
                 	
-                    Node source = (Node) event.getSource();
-                    stage = (Stage) source.getScene().getWindow();
-                    stage.close();
+
                 	
 
                   }//comprobacion email
         	  }//comprobacion nombreCasa
           }//comprobacionNombreUsuario
+          
+          
           
 
           
@@ -298,8 +304,10 @@ public class CasaControlador implements Initializable{
     	
     	
     }
-        
+    //Funcion que asocia el admin a la nueva casa creada
+    
 
+    
     private void asociarDispositivosConAreas(List<Areas> areas, List<Dispositivo> dispositivos) {
         MariaDB mariaDB = new MariaDB(); // Crear una instancia de MariaDB
         mariaDB.asociarDispositivosConAreas(areas, dispositivos); // Llamar al método desde la instancia

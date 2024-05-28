@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import com.google.gson.JsonObject;
+import com.jfoenix.controls.JFXButton;
 
 import bbdd.MariaDB;
 import javafx.collections.FXCollections;
@@ -22,10 +22,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
-import pojo.Admin;
-import pojo.Areas;
 import pojo.Casa;
-import bbdd.MariaDB;
 
 public class AdminControlador implements Initializable {
 	
@@ -41,6 +38,12 @@ public class AdminControlador implements Initializable {
     
     @FXML
     private MenuItem cerrarSesionButton;
+    
+    @FXML
+    private JFXButton EncenderButton;
+
+    @FXML
+    private JFXButton shutdownButton;
     
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -123,7 +126,62 @@ public class AdminControlador implements Initializable {
     	casasLista.getStylesheets().addAll(getClass().getResource("/vistas/vistasListas.css").toExternalForm());
     }
     
-    
+    @FXML
+    void encenderSistema(ActionEvent event) {
+    	try {
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaAdminOpciones.fxml"));
+            controladorAdminOpciones controlOpciones = new controladorAdminOpciones();
+
+          
+            
+            loader.setController(controlOpciones);
+            controlOpciones.accionTipo("Encender Sistema");
+            Parent root = loader.load();
+            
+            
+            /*
+            Node source = (Node) event.getSource();
+            stage = (Stage) source.getScene().getWindow();
+            stage.close();
+			*/
+            Stage nuevaStage = new Stage();
+            nuevaStage.setScene(new Scene(root));
+            nuevaStage.show();
+            controlOpciones.setStage(nuevaStage);
+    	
+    	
+    	}catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    @FXML
+    void apagarSistema(ActionEvent event) {
+    	try {
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vistas/PantallaAdminOpciones.fxml"));
+            controladorAdminOpciones controlOpciones = new controladorAdminOpciones();
+
+          
+            
+            loader.setController(controlOpciones);
+            controlOpciones.accionTipo("Apagar Sistema");
+            Parent root = loader.load();
+            /*
+            Node source = (Node) event.getSource();
+            stage = (Stage) source.getScene().getWindow();
+            stage.close();
+             */
+            Stage nuevaStage = new Stage();
+            nuevaStage.setScene(new Scene(root));
+            nuevaStage.show();
+            controlOpciones.setStage(nuevaStage);
+    	
+    	
+    	}catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
     
     //Funcion para crear una nueva casa
   //--------------------------------------------------------------------
