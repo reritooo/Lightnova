@@ -398,6 +398,12 @@ public class controladorVistaPrincipal implements Initializable {
     	//Actualizamos el ListView
     	updateListaAreas(nombresAreas);
     }
+    
+    //Metodo para obtener los dispositivos de toda la casa
+    public void setListaDisp() {
+    	dispositivosList = mariadb.obtenerDispositivos();
+    	
+    }
   
     //-------------------------------------------------
     public void updateListaAreas(ObservableList<String> items) {
@@ -431,8 +437,18 @@ public class controladorVistaPrincipal implements Initializable {
 
 	            stageActualizarApp.setScene(new Scene(vistaActualizarApp));
 	            
-	            controlador.buscarArea(selectedItem,areasList);
+	            float[] medias = {0,0,0};
+	            float[] ultimos = {0,0,0};
 	            
+	    		for(Areas area: areasList) {
+	    			if(area.getNombre().equals(selectedItem)) {
+	    				medias = mariadb.obtenerMediasAreas(area);
+	    				ultimos = mariadb.obtenerUltimoValorAreas(area);
+	    			}
+	    			
+	    		}
+	    		
+	    		controlador.buscarArea(selectedItem,areasList, dispositivosList,medias,ultimos);
 	            stageActualizarApp.show();
 	            
 	        }
@@ -591,6 +607,7 @@ public class controladorVistaPrincipal implements Initializable {
 		
 		
 		setListaAreas();
+		setListaDisp();
 		areasLista.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 		    if (newValue != null) {
 		        // Abre la nueva ventana cuando se selecciona un elemento

@@ -31,7 +31,7 @@
 
             <children>
 
-                <BarChart fx:id="graficoAreaConsumo" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                <BarChart fx:id="graficoAreaConsumo" maxWidth="400.0" prefHeight="215.0" prefWidth="263.0" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                     <xAxis>
                         <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
                     </xAxis>
@@ -40,7 +40,7 @@
                     </yAxis>
                 </BarChart>
 
-                <BarChart fx:id="graficoAreaTmp" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+                <BarChart fx:id="graficoAreaTmp" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="LEFT" GridPane.rowIndex="5" GridPane.valignment="CENTER">
                     <xAxis>
                         <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
                     </xAxis>
@@ -49,7 +49,7 @@
                     </yAxis>
                 </BarChart>
 
-                <BarChart fx:id="graficoAreaAire" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                <BarChart fx:id="graficoAreaAire" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="LEFT" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <xAxis>
                         <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
                     </xAxis>
@@ -66,6 +66,30 @@
                </GridPane.margin>
             </Text>
             <Label fx:id="labelNombreArea" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <BarChart fx:id="graficoAreaConsumoUltimo" maxWidth="400.0" prefHeight="215.0" prefWidth="263.0" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+               <xAxis>
+                  <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis side="LEFT" tickLabelFill="WHITE" />
+               </yAxis>
+            </BarChart>
+            <BarChart fx:id="graficoAreaTmpUltimo" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="RIGHT" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+               <xAxis>
+                  <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis side="LEFT" tickLabelFill="WHITE" />
+               </yAxis>
+            </BarChart>
+            <BarChart fx:id="graficoAreaAireUltimo" maxWidth="400.0" prefWidth="250.0" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+               <xAxis>
+                  <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis side="LEFT" tickLabelFill="WHITE" />
+               </yAxis>
+            </BarChart>
             </children>
         </GridPane>
     </children>

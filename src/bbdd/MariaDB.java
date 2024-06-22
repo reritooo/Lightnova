@@ -724,7 +724,7 @@ public class MariaDB {
         try {
         	
         	conn = DriverManager.getConnection(DB_URL, USER, PASS);
-        	String sql = 	"SELECT a.nombreArea, da.consumo, da.humedad, da.temperatura, da.caaire\r\n"
+        	String sql = 	"SELECT a.area_id,a.nombreArea, da.consumo, da.humedad, da.temperatura, da.caaire\r\n"
              		+ "FROM areas a\r\n"
              		+ "JOIN datosareas da ON a.area_id = da.areaDatos_id\r\n"
              		+ "JOIN casas c ON a.casaAreas_id = c.casa_id\r\n"
@@ -734,6 +734,7 @@ public class MariaDB {
         	rs = stmt.executeQuery();
             while (rs.next()) {
                 Areas area = new Areas();
+                area.setId(rs.getInt("area_id"));
                 area.setNombre(rs.getString("nombreArea"));
                 area.setConsumoMedio(rs.getFloat("consumo"));
                 area.setTemperatura(rs.getFloat("temperatura"));
@@ -1254,4 +1255,140 @@ public class MariaDB {
             e.printStackTrace();
         }
     }
+    
+    //METODOS NUEVOS PARA MEDIAS
+    
+    public float[] obtenerMediasAreas(Areas area) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        int area_id = area.getId();
+        float [] medias = {0,0,0};
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT \r\n"
+        			+ "    s.area_id, \r\n"
+        			+ "    c.categoriaNombre, \r\n"
+        			+ "    AVG(m.valor) AS media_valor\r\n"
+        			+ "FROM \r\n"
+        			+ "    medida m\r\n"
+        			+ "JOIN \r\n"
+        			+ "    sensores s ON m.sensor_id = s.sensor_id\r\n"
+        			+ "JOIN \r\n"
+        			+ "    sensorescategoria sc ON s.sensor_id = sc.sensor_id\r\n"
+        			+ "JOIN \r\n"
+        			+ "    categorias c ON sc.categoria_id = c.categoria_id\r\n"
+        			+ "WHERE \r\n"
+        			+ "    s.area_id = ?  \r\n"
+        			+ "GROUP BY \r\n"
+        			+ "    s.area_id, c.categoriaNombre\r\n"
+        			+ "ORDER BY c.categoria_id asc ;\r\n"
+        			+ "";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, area_id);
+        	
+        	
+        	rs = stmt.executeQuery();
+        	int contador = 0;
+        	while(rs.next()) {
+        		medias[contador] = rs.getFloat("media_valor"); 
+        		contador++;
+        	}
+
+        	return medias;
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+                
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return medias;
+    }
+    
+    public float[] obtenerUltimoValorAreas(Areas area) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        
+        int area_id = area.getId();
+        float [] ultimos = {0,0,0};
+        
+        try {
+        	conn = DriverManager.getConnection(DB_URL, USER, PASS);
+        	String sql = "SELECT \r\n"
+        			+ "    s.area_id, \r\n"
+        			+ "    c.categoriaNombre, \r\n"
+        			+ "    m.valor AS ultimo_valor\r\n"
+        			+ "FROM \r\n"
+        			+ "    (SELECT \r\n"
+        			+ "         m1.sensor_id, \r\n"
+        			+ "         m1.valor, \r\n"
+        			+ "         m1.horaregistro\r\n"
+        			+ "     FROM \r\n"
+        			+ "         medida m1\r\n"
+        			+ "     JOIN \r\n"
+        			+ "         (SELECT \r\n"
+        			+ "              sensor_id, \r\n"
+        			+ "              MAX(horaregistro) AS ultima_horaregistro\r\n"
+        			+ "          FROM \r\n"
+        			+ "              medida\r\n"
+        			+ "          GROUP BY \r\n"
+        			+ "              sensor_id) m2 \r\n"
+        			+ "     ON \r\n"
+        			+ "         m1.sensor_id = m2.sensor_id \r\n"
+        			+ "         AND m1.horaregistro = m2.ultima_horaregistro) m\r\n"
+        			+ "JOIN \r\n"
+        			+ "    sensores s ON m.sensor_id = s.sensor_id\r\n"
+        			+ "JOIN \r\n"
+        			+ "    sensorescategoria sc ON s.sensor_id = sc.sensor_id\r\n"
+        			+ "JOIN \r\n"
+        			+ "    categorias c ON sc.categoria_id = c.categoria_id\r\n"
+        			+ "WHERE \r\n"
+        			+ "    s.area_id = ?  \r\n"
+        			+ "GROUP BY \r\n"
+        			+ "    s.area_id, c.categoriaNombre, m.valor\r\n"
+        			+ "ORDER BY c.categoria_id asc;"
+        			+ "";
+        	stmt = conn.prepareStatement(sql);
+        	stmt.setInt(1, area_id);
+        	
+        	
+        	rs = stmt.executeQuery();
+        	int contador = 0;
+        	while(rs.next()) {
+        		ultimos[contador] = rs.getFloat("ultimo_valor"); 
+        		contador++;
+        	}
+
+        	return ultimos;
+
+        } catch (SQLException se) {
+            se.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (stmt != null) stmt.close();
+                if (conn != null) conn.close();
+                
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+        return ultimos;
+    }
+    
+    
+    
+    
 }
